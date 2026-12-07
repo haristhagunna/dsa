@@ -274,6 +274,8 @@ function llHTML(list, opts) {
 
 /* ---------- the player ---------- */
 var ICON = {
+  expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21v-2H6.41l4.5-4.5-1.41-1.41-4.5 4.5V14H3v7h7m4.5-10.09 4.5-4.5V10h2V3h-7v2h3.59l-4.5 4.5 1.41 1.41Z"/></svg>',
+  collapse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 3.09 15 7.59V4h-2v7h7V9h-3.59l4.5-4.5-1.41-1.41M4 13v2h3.59l-4.5 4.5 1.41 1.41 4.5-4.5V20h2v-7H4Z"/></svg>',
   first: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>',
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
@@ -296,6 +298,7 @@ Player.prototype.build = function () {
   var sp = this.spec, self = this, uid = this.uid;
   var h = '<div class="sim-card" tabindex="-1">' +
     '<div class="sim-head"><span class="sim-badge">Simulation</span><h4 class="sim-title">' + esc(sp.title) + "</h4>" +
+    '<button type="button" class="sim-btn sim-icon sim-expand" aria-label="Focus mode: enlarge this simulation" aria-pressed="false" title="Focus mode (F)">' + ICON.expand + "</button>" +
     (sp.sub ? '<p class="sim-sub">' + esc(sp.sub) + "</p>" : "") + "</div>";
   h += '<form class="sim-inputs" novalidate>';
   (sp.inputs || []).forEach(function (inp, k) {
@@ -350,12 +353,24 @@ Player.prototype.build = function () {
     Object.keys(vals).forEach(function (k) { var f = self.el.querySelector('[data-key="' + k + '"]'); if (f) f.value = vals[k]; });
     self.stop(); self.run();
   });
+  var xb = q(".sim-expand"), card = q(".sim-card");
+  this.toggleFull = function (on) {
+    var full = on === undefined ? !card.classList.contains("is-full") : on;
+    card.classList.toggle("is-full", full);
+    document.documentElement.classList.toggle("sim-full-open", full);
+    xb.setAttribute("aria-pressed", full ? "true" : "false");
+    xb.setAttribute("aria-label", full ? "Leave focus mode" : "Focus mode: enlarge this simulation");
+    xb.innerHTML = full ? ICON.collapse : ICON.expand;
+    if (full) card.focus({ preventScroll: true }); else xb.focus({ preventScroll: true });
+  };
+  xb.addEventListener("click", function () { self.toggleFull(); });
   this.el.querySelectorAll("[data-act]").forEach(function (b) {
     b.addEventListener("click", function () { self.act(b.getAttribute("data-act")); });
   });
   this.scrub.addEventListener("input", function () { self.stop(); self.show(+self.scrub.value); });
   this.speedEl.addEventListener("input", function () { if (self.timer) { self.stop(); self.play(); } });
   q(".sim-card").addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && card.classList.contains("is-full")) { ev.preventDefault(); ev.stopPropagation(); self.toggleFull(false); return; }
     var t = ev.target.tagName;
     if (t === "INPUT" && ev.target.type === "text" || t === "SELECT" || t === "TEXTAREA") return;
     if (ev.key === " " || ev.key === "k") { ev.preventDefault(); self.act("play"); }
@@ -363,6 +378,7 @@ Player.prototype.build = function () {
     else if (ev.key === "ArrowLeft") { ev.preventDefault(); self.act("back"); }
     else if (ev.key === "Home") { ev.preventDefault(); self.act("first"); }
     else if (ev.key === "End") { ev.preventDefault(); self.act("last"); }
+    else if (ev.key === "f" || ev.key === "F") { ev.preventDefault(); ev.stopPropagation(); self.toggleFull(); }
   });
   /* remember completed tasks */
   this.el.querySelectorAll("[data-task]").forEach(function (cb) {
@@ -434,26 +450,55 @@ Player.prototype.act = function (a) {
   else if (a === "last") this.show(this.frames.length - 1);
 };
 
-var LIVE = [];
+var LIVE = [], OBS = null;
 function initSims() {
   LIVE.forEach(function (p) { p.stop(); });
   LIVE = [];
-  document.querySelectorAll(".sim[data-sim]").forEach(function (el) {
+  /* Build each simulator only when it is about to be seen: near the viewport, or when its hub entry opens.
+     A page with many simulators (the hub has 52) then loads as fast as a page with none. */
+  function mount(el) {
     if (el.getAttribute("data-ready") === "1" && el.querySelector(".sim-card")) return;
     el.setAttribute("data-ready", "1");
     var p = new Player(el);
     if (p.frames) LIVE.push(p);
+  }
+  if (OBS) OBS.disconnect();
+  OBS = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { OBS.unobserve(e.target); mount(e.target); } });
+  }, { rootMargin: "600px 0px" }) : null;
+  document.querySelectorAll(".sim[data-sim]").forEach(function (el) {
+    if (el.getAttribute("data-ready") === "1" && el.querySelector(".sim-card")) return;
+    el.innerHTML = '<div class="sim-skel" aria-hidden="true"></div>';
+    var d = el.closest("details");
+    if (d && !d.open) d.addEventListener("toggle", function () { if (d.open) mount(el); }, { once: true });
+    else if (OBS) OBS.observe(el);
+    else mount(el);
   });
   /* simulations hub filter */
   var f = document.getElementById("sim-filter");
   if (f && !f.getAttribute("data-ready")) {
     f.setAttribute("data-ready", "1");
-    f.addEventListener("input", function () {
-      var q = f.value.toLowerCase();
+    var unit = "", chips = document.querySelector(".hub-chips"), count = document.querySelector(".hub-count");
+    var apply = function () {
+      var q = f.value.toLowerCase().trim(), shown = 0;
       document.querySelectorAll(".sim-hub-item").forEach(function (it) {
-        it.hidden = q && it.textContent.toLowerCase().indexOf(q) < 0;
+        var hide = (q && it.textContent.toLowerCase().indexOf(q) < 0) || (unit && it.getAttribute("data-unit") !== unit);
+        it.hidden = !!hide; if (!hide) shown++;
       });
+      document.querySelectorAll(".simulations-unit").forEach(function (h) {
+        var u = h.getAttribute("data-unit"), any = document.querySelector('.sim-hub-item[data-unit="' + u + '"]:not([hidden])');
+        h.hidden = !any;
+      });
+      if (count) count.textContent = shown + " simulation" + (shown === 1 ? "" : "s");
+    };
+    f.addEventListener("input", apply);
+    if (chips) chips.addEventListener("click", function (e) {
+      var b = e.target.closest(".hub-chip"); if (!b) return;
+      unit = b.getAttribute("data-unit") || "";
+      chips.querySelectorAll(".hub-chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      apply();
     });
+    apply();
   }
 }
 window.DSASims = { defs: SIMS, init: initSims };

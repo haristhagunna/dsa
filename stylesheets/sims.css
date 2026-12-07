@@ -52,7 +52,9 @@
 .sim-play { background: var(--md-accent-fg-color); color: #fff; border-color: transparent; width: 2.6rem; }
 .sim-play:hover { background: var(--md-primary-fg-color); }
 .sim-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
-@media (min-width: 60em) { .sim-body { grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); } }
+/* two columns when the card itself is wide enough (container query), not when the window is */
+.sim-card { container-type: inline-size; }
+@container (min-width: 44rem) { .sim-body { grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); } }
 .sim-stage { min-height: 9rem; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; padding: .3rem .1rem; }
 .sim-side { min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
 .sim-codehead { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--sv-mute); }
@@ -295,7 +297,6 @@ path.sv-curve { fill: none !important; }
 .sv-bnode span.is-cur { background: color-mix(in srgb, var(--sv-cur) 40%, var(--sv-bg)); }
 
 /* simulations hub */
-.sim-hub-search { width: 100%; font: inherit; padding: .6rem .8rem; border-radius: 10px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--md-default-fg-color); margin: .5rem 0 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .sim-card *, .sim-card *::before { animation: none !important; transition: none !important; }
@@ -304,3 +305,75 @@ path.sv-curve { fill: none !important; }
   .sim-inputs, .sim-controls, .sim-tasks { display: none !important; }
   .sim-card { box-shadow: none; break-inside: avoid; }
 }
+
+
+/* ===================== v3 design: simulator card ===================== */
+.sim-card {
+  position: relative; padding: 0 0 .9rem; border-radius: 18px; border: 1px solid var(--sv-line);
+  background: var(--sv-bg); box-shadow: var(--shadow-1); transition: box-shadow .25s, border-color .25s;
+}
+.sim-card:focus-within, .sim-card.is-playing { border-color: color-mix(in srgb, var(--md-primary-fg-color) 35%, var(--sv-line)); box-shadow: var(--shadow-2); }
+.sim-card > * { margin-inline: .95rem; }
+.sim-head {
+  position: relative; margin: 0 0 .8rem; padding: .8rem .95rem .7rem; padding-right: 3.4rem; align-items: center;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--md-primary-fg-color) 7%, transparent), transparent);
+  border-bottom: 1px solid var(--sv-line); border-radius: 18px 18px 0 0;
+}
+.sim-badge { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; font-size: .56rem; letter-spacing: .08em; }
+.sim-badge::before { content: ""; width: .4rem; height: .4rem; border-radius: 50%; background: #fff; opacity: .9; }
+.sim-card.is-playing .sim-badge::before { animation: sim-live 1s ease-in-out infinite; }
+@keyframes sim-live { 50% { opacity: .25; } }
+.md-typeset .sim-title { font-size: .92rem; font-weight: 750; letter-spacing: -.015em; }
+.sim-sub { font-size: .7rem; }
+.sim-expand { position: absolute; top: .65rem; right: .7rem; width: 2.1rem; min-width: 2.1rem; border-radius: 10px; background: var(--sv-bg); }
+.sim-inputs { border-radius: 12px; padding: .65rem .7rem; box-shadow: inset 0 0 0 1px var(--sv-line); }
+.sim-field input, .sim-field select { border-radius: 9px; transition: border-color .15s, box-shadow .15s; }
+.sim-field input:focus, .sim-field select:focus { outline: none; border-color: var(--md-primary-fg-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-primary-fg-color) 20%, transparent); }
+.sim-btn { border-radius: 10px; font-weight: 650; }
+.sim-run { background: var(--grad); color: #fff; padding-inline: 1rem; box-shadow: 0 6px 16px -8px rgba(124, 58, 237, .8); }
+.sim-run:hover { background: var(--grad); filter: brightness(1.08); }
+.sim-stage { border-radius: 12px; background: color-mix(in srgb, var(--sv-soft) 55%, transparent); box-shadow: inset 0 0 0 1px var(--sv-line); padding: .6rem; min-height: 11rem;
+  background-image: radial-gradient(color-mix(in srgb, var(--sv-mute) 22%, transparent) 1px, transparent 1px); background-size: 16px 16px; }
+.md-typeset ol.sim-code { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--sv-line); }
+.md-typeset ol.sim-code li { transition: background .2s, border-color .2s; }
+.sim-ctr { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--sv-line); padding: .3rem .55rem; }
+.md-typeset .sim-msg { border-radius: 10px; border-left-width: 3px; font-size: .72rem; }
+.sim-controls {
+  gap: .3rem; padding: .4rem; border-radius: 14px; background: var(--sv-soft); box-shadow: inset 0 0 0 1px var(--sv-line);
+}
+.sim-controls .sim-btn { border-color: transparent; background: transparent; }
+.sim-controls .sim-btn:hover { background: var(--sv-bg); box-shadow: 0 0 0 1px var(--sv-line); }
+.sim-controls .sim-play, .sim-controls .sim-play:hover { background: var(--grad); color: #fff; width: 2.6rem; border-radius: 50%; box-shadow: 0 6px 16px -8px rgba(124, 58, 237, .9); }
+.sim-scrub { accent-color: var(--md-primary-fg-color); }
+.sim-count { font-family: var(--md-code-font-family); font-size: .66rem; }
+.sim-tasks { margin-top: .8rem; }
+.sim-skel { height: 22rem; border-radius: 18px; border: 1px solid var(--card-border, #e6e6f3); background:
+  linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--md-default-fg-color) 5%, transparent) 50%, transparent 70%) 0 0 / 300% 100%, var(--card-bg, #fff);
+  animation: sim-skel 1.4s linear infinite; }
+@keyframes sim-skel { to { background-position: -150% 0, 0 0; } }
+
+/* Focus mode: the simulator fills the window */
+html.sim-full-open { overflow: hidden; }
+.sim-card.is-full {
+  position: fixed; inset: 0; z-index: 300; margin: 0; border-radius: 0; overflow: auto; padding-bottom: 1.2rem;
+  font-size: .8rem; box-shadow: none; animation: sim-zoom .25s cubic-bezier(.2, .8, .2, 1);
+}
+.sim-card.is-full > * { max-width: 78rem; margin-inline: auto; padding-inline: 1.2rem; }
+.sim-card.is-full > .sim-head { max-width: none; border-radius: 0; padding-inline: max(1.2rem, calc((100vw - 78rem) / 2 + 1.2rem)); padding-right: max(3.6rem, calc((100vw - 78rem) / 2 + 3.6rem)); position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--sv-bg) 92%, transparent); backdrop-filter: blur(10px); }
+.sim-card.is-full .sim-expand { right: max(.8rem, calc((100vw - 78rem) / 2 + .8rem)); }
+.sim-card.is-full .sim-stage { min-height: 50vh; }
+.sim-card.is-full .md-typeset ol.sim-code, .sim-card.is-full ol.sim-code { max-height: 60vh; }
+.sim-card.is-full .sim-inputs, .sim-card.is-full .sim-controls { padding-inline: .7rem; }
+@keyframes sim-zoom { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sim-skel, .sim-card.is-full { animation: none; } }
+@media (max-width: 30em) {
+  .sim-card > * { margin-inline: .6rem; }
+  .sim-head { padding-inline: .7rem; padding-right: 3.2rem; }
+  .sim-controls { justify-content: center; }
+  .sim-scrub { flex-basis: 100%; order: 10; }
+}
+.md-typeset .sim-card > .sim-msg, .sim-card > .sim-tasks { margin-inline: .95rem; }
+.sim-card.is-full > .sim-msg, .sim-card.is-full > .sim-tasks { margin-inline: auto; }
+.sim-stage .sv-svg { max-height: 20rem; }
+.sim-card.is-full .sim-stage .sv-svg { max-height: 62vh; }
+@media (max-width: 30em) { .md-typeset .sim-card > .sim-msg, .sim-card > .sim-tasks { margin-inline: .6rem; } }
