@@ -377,3 +377,38 @@ html.sim-full-open { overflow: hidden; }
 .sim-stage .sv-svg { max-height: 20rem; }
 .sim-card.is-full .sim-stage .sv-svg { max-height: 62vh; }
 @media (max-width: 30em) { .md-typeset .sim-card > .sim-msg, .sim-card > .sim-tasks { margin-inline: .6rem; } }
+
+/* ---------- "Start here" concept simulators (tools/sims/05-concepts.js) ---------- */
+.md-typeset .sim-msg-good { border-left-color: var(--sv-new); background: color-mix(in srgb, var(--sv-new) 10%, var(--sv-soft)); }
+.md-typeset table.sv-table td.is-ok { color: var(--sv-new); font-weight: 700; }
+.md-typeset table.sv-table td.is-bad { color: var(--sv-bad); font-weight: 700; }
+.sv-cbox rect { fill: var(--sv-bg); stroke: color-mix(in srgb, var(--sv-path) 55%, var(--sv-line)); stroke-width: 1.5; transition: fill .2s, stroke .2s; }
+.sv-cbox.is-path rect { fill: color-mix(in srgb, var(--sv-path) 22%, var(--sv-bg)); stroke: var(--sv-path); stroke-width: 2.5; }
+.sv-cbox.is-cur rect { fill: color-mix(in srgb, var(--sv-cur) 40%, var(--sv-bg)); stroke: var(--sv-cur); stroke-width: 3; }
+.sv-cbox.is-soft rect { fill: color-mix(in srgb, var(--sv-path) 8%, var(--sv-bg)); }
+.sv-cbox text { font-size: 12px; }
+.sv-tick.sv-lvl-on { fill: var(--sv-cur); font-size: 11px; }
+.sv-n0zone { fill: color-mix(in srgb, var(--sv-new) 12%, transparent); }
+.sv-dot { stroke: var(--sv-bg); stroke-width: 2; }
+.sv-dot.is-ok { fill: var(--sv-new); }
+.sv-dot.is-bad { fill: var(--sv-bad); }
+.sv-fcard { position: relative; margin: .4rem auto; max-width: 34rem; min-height: 9.5rem; padding: 1.4rem 1.2rem 1rem; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--sv-path) 40%, var(--sv-line)); background: linear-gradient(135deg, color-mix(in srgb, var(--sv-path) 10%, var(--sv-bg)), var(--sv-bg)); text-align: center; animation: sv-pop .35s ease; }
+.sv-fcard.is-back { border-color: var(--sv-new); background: linear-gradient(135deg, color-mix(in srgb, var(--sv-new) 10%, var(--sv-bg)), var(--sv-bg)); text-align: left; }
+.sv-fcard b { display: block; font-size: 1.05rem; text-align: center; margin-bottom: .4rem; }
+.sv-fcard p { margin: .35rem 0 0 !important; font-size: .74rem; line-height: 1.55; }
+.sv-fcard .sv-fhook { color: var(--sv-path); font-weight: 600; }
+.sv-fcard .sv-fhint { color: var(--sv-mute); font-style: italic; text-align: center; }
+.sv-fcount { position: absolute; top: .45rem; right: .7rem; font-size: .58rem; color: var(--sv-mute); font-weight: 700; }
+
+/* concept index on the Start here pages */
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .7rem; margin: 1rem 0 1.4rem; }
+.md-typeset .concept-card { display: block; position: relative; padding: .8rem .9rem .75rem 2.6rem; border: 1px solid var(--line-strong, #d9dbe8); border-radius: 12px; background: var(--surface, #fff); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.md-typeset .concept-card:hover { border-color: var(--md-primary-fg-color); transform: translateY(-2px); box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--md-primary-fg-color) 60%, transparent); }
+.concept-card .concept-num { position: absolute; left: .75rem; top: .8rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center; font-size: .6rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #6366f1, #db2777); }
+.concept-card strong { display: block; font-size: .78rem; }
+.concept-card span.concept-def { display: block; font-size: .66rem; color: var(--md-default-fg-color--light); line-height: 1.45; margin-top: .15rem; }
+.md-typeset .defbox { border-left: 4px solid var(--md-primary-fg-color); background: color-mix(in srgb, var(--md-primary-fg-color) 7%, transparent); border-radius: 0 10px 10px 0; padding: .6rem .9rem; margin: .8rem 0; }
+.md-typeset .defbox p { margin: .2rem 0; }
+.md-typeset .defbox .src { display: block; margin-top: .3rem; font-size: .62rem; color: var(--md-default-fg-color--light); }
+.md-typeset .hook { display: inline-block; font-size: .7rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; background: color-mix(in srgb, #db2777 12%, transparent); color: color-mix(in srgb, #db2777 85%, var(--md-default-fg-color)); margin: .1rem 0 .5rem; }
+.md-typeset .readmore { font-size: .7rem; }

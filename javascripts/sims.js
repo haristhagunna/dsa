@@ -503,6 +503,765 @@ function initSims() {
 }
 window.DSASims = { defs: SIMS, init: initSims };
 
+/* "Start here" simulators: one visual per core concept, in the order of the overview pages.
+   Data -> information, classification of data structures, ADT vs implementation, LIFO vs FIFO,
+   the three linked lists, tree terms (general trees), binary-tree types, graph terms,
+   sorting/searching/hashing on one data set, hash functions, open addressing, asymptotic bounds,
+   and a flash-card deck of every definition. Copyright (c) 2026 Er. Harish Thagunna. */
+
+/* ---------- shared helpers for this file ---------- */
+function cmpKeys(keys) {
+  var num = keys.every(function (k) { return k !== "" && !isNaN(Number(k)); });
+  return function (a, b) { return num ? Number(a) - Number(b) : (a < b ? -1 : a > b ? 1 : 0); };
+}
+var C_ADDR0 = 0x4072c0; /* first malloc address used throughout the notes (gcc -no-pie, LP64) */
+function cAddr(i) { return hex(C_ADDR0 + 0x20 * i); }
+
+/* ---------- 1. data -> information ---------- */
+defSim("dataflow", {
+  title: "Data, data structure and information",
+  sub: "Raw facts become records, the records are stored in a data structure, and processing them gives information.",
+  inputs: [{ key: "d", label: "Raw data (name marks, …)", value: "Ram 72, Sita 85, Hari 64, Gita 91, Shyam 58", wide: true }, { key: "pass", label: "Pass mark", value: "60", num: true }],
+  random: function () { var N = ["Ram", "Sita", "Hari", "Gita", "Shyam", "Rita", "Bikash", "Asha", "Nabin"], a = []; uniqRand(rint(4, 7), 0, N.length - 1).forEach(function (i) { a.push(N[i] + " " + rint(35, 98)); }); return { d: a.join(", ") }; },
+  tasks: ["Point to one data item, one record and the file in this example.", "Which step turns data into information?", "Why is an array of records a data structure while 72 alone is not?", "Change one mark and see which pieces of information change."],
+  code: ["data: raw facts with no context (72, Ram, 85 …)", "data item → record: group related items (name, marks)", "store the records in a data structure: array of struct", "process the structure: sort, search, count, average", "information: processed data that answers a question"],
+  run: function (inp) {
+    var recs = String(inp.d).split(/[,;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean).map(function (s) {
+      var p = s.split(/\s+/); return { name: p[0], m: Number(p[1]) };
+    }).filter(function (r) { return r.name && !isNaN(r.m); });
+    if (!recs.length) throw new Error("give pairs such as: Ram 72, Sita 85");
+    recs = recs.slice(0, 10);
+    var pass = isNaN(+inp.pass) || inp.pass === "" ? 60 : +inp.pass, T = new Tracer();
+    var raw = []; recs.forEach(function (r) { raw.push(r.name); raw.push(r.m); });
+    T.snap(0, "Data: " + raw.length + " raw facts. On its own, '" + recs[0].m + "' means nothing: whose number is it, out of what?", { ph: 0, raw: raw, recs: recs });
+    T.snap(1, "Group related items: each (name, marks) pair is a record of two elementary data items. The " + recs.length + " records together form a file.", { ph: 1, raw: raw, recs: recs });
+    T.snap(2, "Store the records in a data structure: struct Student s[" + recs.length + "], one record per slot, 24 bytes apart (char name[20] + int marks).", { ph: 2, raw: raw, recs: recs });
+    var sorted = recs.slice().sort(function (a, b) { return b.m - a.m; });
+    T.snap(3, "Process: sort the array by marks (descending). The structure makes the processing easy.", { ph: 3, raw: raw, recs: sorted, hl: 0 });
+    var sum = recs.reduce(function (s, r) { return s + r.m; }, 0), fail = recs.filter(function (r) { return r.m < pass; });
+    var info = [sorted[0].name + " topped the class with " + sorted[0].m + ".", "Class average = " + sum + " / " + recs.length + " = " + (sum / recs.length).toFixed(1) + ".",
+      fail.length ? fail.length + " student(s) below the pass mark " + pass + ": " + fail.map(function (r) { return r.name; }).join(", ") + "." : "Everyone passed (pass mark " + pass + ")."];
+    T.snap(4, "Information: answers that mean something to a person. Data is the input, information is the output.", { ph: 4, raw: raw, recs: sorted, info: info, fail: fail.map(function (r) { return r.name; }) });
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var h = chips("Raw data", f.raw.map(function (x) { return { v: x, cls: f.ph === 0 ? "is-cur" : "" }; }));
+    if (f.ph >= 1) h += tableHTML(["Record", "name (data item)", "marks (data item)"], f.recs.map(function (r, i) { return [i + 1, r.name, { v: r.m, cls: f.fail && f.fail.indexOf(r.name) >= 0 ? "is-bad" : "" }]; }));
+    if (f.ph >= 2) {
+      h += '<div class="sv-cap">Data structure: array of records s[0..' + (f.recs.length - 1) + "]</div>";
+      h += cellsHTML(f.recs.map(function (r, i) { return { v: r.name + ":" + r.m, cls: f.hl === i ? "is-cur" : "is-full", ptr: hex(0x7ffc1000 + 24 * i) }; }));
+    }
+    if (f.info) h += '<div class="sv-formula">' + f.info.map(esc).join("<br>") + "</div>";
+    return h;
+  }
+});
+
+/* ---------- 2. classification of data structures ---------- */
+var DS_CLASS = {
+  "int": { p: "prim", st: "fixed size", hm: "one value" }, "float": { p: "prim", st: "fixed size", hm: "one value" }, "char": { p: "prim", st: "fixed size", hm: "one value" }, "pointer": { p: "prim", st: "fixed size", hm: "one address" },
+  "array": { p: "lin", st: "static (size fixed at compile time)", hm: "homogeneous" }, "stack": { p: "lin", st: "static (array) or dynamic (linked)", hm: "homogeneous" },
+  "queue": { p: "lin", st: "static (array) or dynamic (linked)", hm: "homogeneous" }, "linked list": { p: "lin", st: "dynamic (malloc at run time)", hm: "homogeneous" },
+  "tree": { p: "non", st: "dynamic (usually linked)", hm: "homogeneous" }, "graph": { p: "non", st: "static (matrix) or dynamic (lists)", hm: "homogeneous" }, "heap": { p: "non", st: "static (array)", hm: "homogeneous" }
+};
+var DS_WHY = {
+  prim: "holds one value and is operated on directly by machine instructions",
+  lin: "elements form a sequence: each one (except the ends) has exactly one predecessor and one successor",
+  non: "an element can be linked to several others, forming a hierarchy or a network"
+};
+function dsClassSVG(sel) {
+  var info = sel ? DS_CLASS[sel] : null, s = svgOpen(480, 330), cols = { prim: 80, lin: 240, non: 400 };
+  var box = function (x, y, w, t, cls) { return '<g class="sv-cbox ' + (cls || "") + '"><rect x="' + (x - w / 2) + '" y="' + (y - 13) + '" width="' + w + '" height="26" rx="7"/>' + svgText(x, y, t, "sv-nlabel") + "</g>"; };
+  var on = function (k) { return info && (k === "root" || k === info.p || (k === "nonp" && info.p !== "prim")) ? "is-path" : ""; };
+  var e = function (x1, y1, x2, y2, k) { return svgLine(x1, y1, x2, y2, "sv-edge" + (on(k) ? " is-hi" : "")); };
+  s += e(240, 34, 80, 88, "prim") + e(240, 34, 320, 88, "nonp") + e(320, 100, 240, 146, "lin") + e(320, 100, 400, 146, "non");
+  var leaves = { prim: [], lin: [], non: [] };
+  Object.keys(DS_CLASS).forEach(function (k) { leaves[DS_CLASS[k].p].push(k); });
+  Object.keys(leaves).forEach(function (g) {
+    var x = cols[g], y0 = g === "prim" ? 100 : 158;
+    leaves[g].forEach(function (k, i) { s += svgLine(x, y0 + 13 + i * 34, x, y0 + 38 + i * 34, "sv-edge" + (k === sel ? " is-hi" : "")); });
+  });
+  s += box(240, 22, 150, "Data structures", on("root")) + box(80, 100, 118, "Primitive", on("prim")) + box(320, 100, 140, "Non-primitive", on("nonp"));
+  s += box(240, 158, 104, "Linear", on("lin")) + box(400, 158, 120, "Non-linear", on("non"));
+  Object.keys(leaves).forEach(function (g) {
+    var x = cols[g], y0 = g === "prim" ? 100 : 158;
+    leaves[g].forEach(function (k, i) { s += box(x, y0 + 50 + i * 34, 104, k, k === sel ? "is-cur" : (info && info.p === g ? "is-soft" : "")); });
+  });
+  return s + "</svg>";
+}
+defSim("dsclass", {
+  title: "Classification of data structures",
+  sub: "Pick a structure (or all of them) and follow its path down the classification tree: primitive or non-primitive, then linear or non-linear.",
+  inputs: [{ key: "s", label: "Structure", value: "all", options: [["all", "All, one by one"]].concat(Object.keys(DS_CLASS).map(function (k) { return [k, k]; })) }],
+  tasks: ["Why is a stack linear but a tree non-linear?", "Name a structure that can be static or dynamic depending on how it is built.", "Is a pointer primitive or non-primitive?", "Where would a structure (record) of different types fit? (Hint: heterogeneous.)"],
+  code: ["Data structure", "primitive? holds one value, machine-level type", "non-primitive: built from primitives, holds many values", "    linear: one predecessor, one successor", "    non-linear: hierarchy (tree) or network (graph)", "also: static vs dynamic, homogeneous vs heterogeneous"],
+  run: function (inp) {
+    var T = new Tracer(), list = inp.s === "all" ? Object.keys(DS_CLASS) : [inp.s];
+    if (!DS_CLASS[list[0]]) throw new Error("unknown structure");
+    T.snap(0, "Every data structure is either primitive or non-primitive; non-primitive ones are linear or non-linear.", { sel: "" });
+    list.forEach(function (k) {
+      var c = DS_CLASS[k];
+      T.snap(c.p === "prim" ? 1 : 2, k + " is " + (c.p === "prim" ? "PRIMITIVE" : "NON-PRIMITIVE") + ".", { sel: k, step: 1 });
+      if (c.p !== "prim") T.snap(c.p === "lin" ? 3 : 4, k + " is " + (c.p === "lin" ? "LINEAR" : "NON-LINEAR") + ": " + DS_WHY[c.p] + ".", { sel: k, step: 2 });
+      else T.snap(1, k + ": " + DS_WHY.prim + ".", { sel: k, step: 2 });
+      T.snap(5, k + ": " + c.st + "; " + c.hm + ".", { sel: k, step: 3 });
+    });
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var h = dsClassSVG(f.sel);
+    if (f.sel) { var c = DS_CLASS[f.sel]; h += '<div class="sv-badges"><span class="sv-badge is-yes">' + esc(c.p === "prim" ? "primitive" : "non-primitive") + "</span>" + (c.p !== "prim" ? '<span class="sv-badge ' + (f.step >= 2 ? "is-yes" : "is-no") + '">' + (c.p === "lin" ? "linear" : "non-linear") + "</span>" : "") + '<span class="sv-badge ' + (f.step >= 3 ? "is-yes" : "is-no") + '">' + esc(c.st) + "</span></div>"; }
+    return h;
+  }
+});
+
+/* ---------- 3. one ADT, two implementations ---------- */
+defSim("adt", {
+  title: "ADT vs implementation: one Stack ADT, two data structures",
+  sub: "The user calls the same operations. Underneath, one version uses an array, the other a linked list. The answers are identical; only the storage differs.",
+  inputs: [{ key: "ops", label: "Operations", value: "push 10, push 20, push 30, peek, pop, push 40, push 50, push 60, pop", wide: true }, { key: "max", label: "Array MAX", value: "4", num: true }],
+  random: function () { var o = [], n = 0; for (var i = 0; i < 8; i++) { if (n && Math.random() < 0.35) { o.push(Math.random() < 0.3 ? "peek" : "pop"); if (o[o.length - 1] === "pop") n--; } else { o.push("push " + rint(1, 99)); n++; } } return { ops: o.join(", ") }; },
+  tasks: ["Which operation gives different results in the two versions, and why is that an implementation limit, not part of the ADT?", "Count the malloc calls of the linked version.", "Write the ADT specification of pop with its precondition.", "Name two other ADTs that could be built on the same two structures."],
+  code: ["ADT Stack: values = finite sequences of items; top = last added", "push(S, x): x becomes the new top", "pop(S): precondition: not empty; remove and return the top", "peek(S): precondition: not empty; return the top", "isEmpty(S): true when S has no items", "implementation detail: array (MAX slots) or linked nodes (malloc)"],
+  run: function (inp) {
+    var MAX = clamp(+inp.max || 4, 1, 10), A = [], L = [], T = new Tracer(), next = 0, mallocs = 0, user = [];
+    var S = function (hl) { return { A: A.slice(), L: clone(L), MAX: MAX, hl: hl || "", user: user.slice(), c: { "array top": A.length - 1, "list nodes": L.length, "malloc()": mallocs } }; };
+    T.snap(0, "createStack(): both versions start empty. Array: top = -1. List: top = NULL.", S());
+    ops(inp.ops).forEach(function (o) {
+      if (o.op === "push") {
+        var x = o.args[0] || "?", full = A.length === MAX;
+        if (!full) A.push(x);
+        L.unshift({ addr: cAddr(next++), v: x }); mallocs++;
+        T.snap(full ? 5 : 1, "push(" + x + "): " + (full ? "the ARRAY version reports OVERFLOW (all " + MAX + " slots used); the LINKED version just mallocs a node. Overflow is a limit of the array, not of the Stack ADT." : "array stores s[" + (A.length - 1) + "] = " + x + "; list mallocs a node at " + L[0].addr + " and links it in front. Same abstract result."), S(full ? "overflow" : "push"));
+        if (full) T.frames[T.frames.length - 1].tone = "bad";
+      } else if (o.op === "pop" || o.op === "peek" || o.op === "top") {
+        var pop = o.op === "pop";
+        if (!L.length) { T.snap(2, o.op + "(): the stack is empty, so the precondition fails: UNDERFLOW in both versions.", S()); T.frames[T.frames.length - 1].tone = "bad"; return; }
+        var va = A.length ? A[A.length - 1] : "(missing)", vl = L[0].v;
+        if (pop) { A.pop(); L.shift(); user.push(vl); }
+        T.snap(pop ? 2 : 3, o.op + "(): array answers " + va + ", list answers " + vl + (va === vl ? ". Identical: the user cannot tell which implementation is underneath." : ". They differ only because the array version refused an earlier push."), S(pop ? "pop" : "peek"));
+      } else if (o.op === "isempty") {
+        T.snap(4, "isEmpty(): " + (L.length ? "false" : "true") + " in both versions.", S());
+      }
+    });
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var abs = f.L.map(function (n) { return n.v; }).reverse();
+    var h = '<div class="sv-cap">What the user sees (the ADT): bottom → top</div>' + chips("Stack", abs.map(function (v, i) { return { v: v, cls: i === abs.length - 1 ? "is-out" : "" }; })) + chips("Returned by pop", f.user);
+    h += '<div class="sv-cap">Implementation A: array s[0..' + (f.MAX - 1) + "], top = " + (f.A.length - 1) + "</div>";
+    var cells = []; for (var i = 0; i < f.MAX; i++) cells.push({ v: f.A[i] === undefined ? "" : f.A[i], cls: f.A[i] === undefined ? "" : (i === f.A.length - 1 ? (f.hl === "overflow" ? "is-move" : "is-cur") : "is-full"), ptr: i === f.A.length - 1 ? "top" : "" });
+    h += cellsHTML(cells);
+    h += '<div class="sv-cap">Implementation B: linked nodes, top = first node</div>';
+    h += llHTML(f.L.map(function (n, i) { return { addr: n.addr, cells: [{ n: "data", v: n.v }, { n: "next", v: i + 1 < f.L.length ? f.L[i + 1].addr : "NULL" }], cls: i === 0 && f.hl ? "is-new" : "" }; }), { head: true, headName: "top" });
+    return h;
+  }
+});
+
+/* ---------- 4. LIFO vs FIFO ---------- */
+defSim("stackqueue", {
+  title: "Stack (LIFO) vs queue (FIFO) on the same operations",
+  sub: "'add x' pushes on the stack and enqueues on the queue; 'remove' pops and dequeues. Watch which item leaves each structure.",
+  inputs: [{ key: "ops", label: "Operations", value: "add A, add B, add C, remove, add D, remove, remove", wide: true }],
+  random: function () { var o = [], n = 0, L = "ABCDEFGHIJ"; for (var i = 0, k = 0; i < 9; i++) { if (n && Math.random() < 0.4) { o.push("remove"); n--; } else { o.push("add " + L[k++ % 10]); n++; } } return { ops: o.join(", ") }; },
+  tasks: ["Write the order in which items leave each structure.", "Which structure reverses the input order?", "Give one real-life example of each.", "Where does the stack add and remove? Where does the queue add and remove?"],
+  code: ["add x:  stack: push(x) at the TOP", "        queue: enqueue(x) at the REAR", "remove: stack: pop() from the TOP     → last in, first out", "        queue: dequeue() from the FRONT → first in, first out"],
+  run: function (inp) {
+    var S = [], Q = [], so = [], qo = [], T = new Tracer();
+    var st = function (hs, hq) { return { S: S.slice(), Q: Q.slice(), so: so.slice(), qo: qo.slice(), hs: hs, hq: hq }; };
+    T.snap(-1, "Both structures are empty.", st());
+    ops(inp.ops).forEach(function (o) {
+      if (o.op === "add" || o.op === "push" || o.op === "enqueue" || o.op === "insert") {
+        var x = o.args[0] || "?"; S.push(x); Q.push(x);
+        T.snap(0, "add " + x + ": it goes on the TOP of the stack and to the REAR of the queue.", st("new", "new"));
+      } else if (o.op === "remove" || o.op === "pop" || o.op === "dequeue" || o.op === "delete") {
+        if (!S.length) { T.snap(2, "remove: both are empty → UNDERFLOW.", st()); T.frames[T.frames.length - 1].tone = "bad"; return; }
+        var a = S.pop(), b = Q.shift(); so.push(a); qo.push(b);
+        T.snap(a === b ? 2 : 3, "remove: the stack gives " + a + " (the newest), the queue gives " + b + " (the oldest).", st());
+      }
+    });
+    T.snap(-1, "Out of the stack: " + (so.join(" ") || "nothing") + " (LIFO). Out of the queue: " + (qo.join(" ") || "nothing") + " (FIFO).", st());
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var stk = f.S.map(function (v, i) { return { v: v, cls: i === f.S.length - 1 && f.hs ? "is-new" : "" }; });
+    var q = f.Q.map(function (v, i) { var p = []; if (i === 0) p.push("front"); if (i === f.Q.length - 1) p.push("rear"); return { v: v, cls: i === f.Q.length - 1 && f.hq ? "is-new" : "is-full", ptr: p.join("/") }; });
+    return '<div class="sv-row sv-center"><div>' + stackHTML(stk, { title: "Stack (LIFO)" }) + chips("Left the stack", f.so, "is-out") + "</div>" +
+      '<div><div class="sv-cap">Queue (FIFO): front → rear</div>' + (q.length ? cellsHTML(q, { idx: false }) : '<div class="sv-empty">empty</div>') + chips("Left the queue", f.qo, "is-out") + "</div></div>";
+  }
+});
+
+/* ---------- 5. singly, doubly and circular lists side by side ---------- */
+defSim("llkinds", {
+  title: "Singly, doubly and circular linked lists side by side",
+  sub: "The same values are appended to three lists, then each list is traversed. Compare the link fields and where each walk stops.",
+  inputs: [{ key: "v", label: "Values", value: "10 20 30 40", wide: true }],
+  random: function () { return { v: randList(rint(3, 5), 1, 99).join(" ") }; },
+  tasks: ["How many link fields does each list use for n nodes?", "Why does the circular walk test p->next == first instead of p == NULL?", "Which list can be walked backwards?", "In the circular list, which node does the last node point to?"],
+  code: ["node = malloc(sizeof(struct Node)); node->data = x", "SLL: last->next = node; node->next = NULL", "DLL: node->prev = last; last->next = node; node->next = NULL", "CLL: last->next = node; node->next = first", "traverse SLL / DLL: for (p = head; p != NULL; p = p->next)", "traverse CLL: p = first; do { visit p; p = p->next; } while (p != first)", "DLL backwards: for (p = tail; p != NULL; p = p->prev)"],
+  run: function (inp) {
+    var v = words(inp.v).slice(0, 7); if (!v.length) throw new Error("give at least one value");
+    var T = new Tracer(), nodes = [];
+    var S = function (n, p, extra) { var f = { vals: v.slice(0, n), p: p === undefined ? -1 : p, c: { nodes: n, "SLL links": n, "DLL links": 2 * n, "CLL links": n } }; if (extra) Object.assign(f, extra); return f; };
+    T.snap(-1, "Three empty lists: head = NULL.", S(0));
+    v.forEach(function (x, i) {
+      T.snap(0, "malloc a node at " + cAddr(i) + " with data " + x + ".", S(i, -1, { pend: x }));
+      T.snap(1, "Append " + x + ": SLL sets next = NULL, DLL also sets prev = " + (i ? cAddr(i - 1) : "NULL") + ", CLL points the new last node back to the first (" + cAddr(0) + ").", S(i + 1, i));
+    });
+    var n = v.length;
+    for (var k = 0; k < n; k++) T.snap(k < n - 1 ? 4 : 5, "Traverse: p = " + cAddr(k) + ", visit " + v[k] + (k === n - 1 ? ". SLL/DLL: p->next is NULL, stop. CLL: p->next is first, stop (no NULL anywhere)." : "."), S(n, k, { walk: 1 }));
+    for (var j = n - 1; j >= 0; j--) T.snap(6, "DLL only: walk backwards through prev, visit " + v[j] + (j === 0 ? ". prev is NULL: stop. The SLL and CLL cannot do this." : "."), S(n, j, { back: 1 }));
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var n = f.vals.length, p = f.p >= 0 ? { p: f.p } : {};
+    var mk = function (kind) {
+      return f.vals.map(function (x, i) {
+        var cells = [{ n: "data", v: x }, { n: "next", v: i + 1 < n ? cAddr(i + 1) : (kind === "c" ? cAddr(0) : "NULL") }];
+        if (kind === "d") cells.unshift({ n: "prev", v: i ? cAddr(i - 1) : "NULL" });
+        return { addr: cAddr(i), cells: cells, cls: f.p === i && !f.walk && !f.back ? "is-new" : (f.p === i ? "is-cur" : "") };
+      });
+    };
+    var h = "";
+    if (f.pend !== undefined) h += '<div class="sv-pending"><span>new node</span>' + esc(f.pend) + "</div>";
+    h += '<div class="sv-cap">Singly linked: one link (next); last → NULL</div>' + llHTML(mk("s"), { head: true, pointers: f.back ? {} : p });
+    h += '<div class="sv-cap">Doubly linked: prev and next; walk both ways</div>' + llHTML(mk("d"), { head: true, doubly: true, pointers: p });
+    h += '<div class="sv-cap">Circular singly linked: last → first, no NULL</div>' + llHTML(mk("c"), { head: true, headName: "first", circular: true, pointers: f.back ? {} : p });
+    return h;
+  }
+});
+
+/* ---------- general (n-ary) tree model ---------- */
+/* "A(B(E,F(K,L)),C(G),D(H(M),I,J(N)))" -> {N: {id: {k, kids, p}}, root, order} */
+function parseGTree(s) {
+  var src = String(s).replace(/\s+/g, ""), i = 0, N = {}, n = 0;
+  function node(par) {
+    var m = /^[A-Za-z0-9]+/.exec(src.slice(i));
+    if (!m) throw new Error("expected a node label at position " + (i + 1));
+    i += m[0].length;
+    var id = "g" + (n++); N[id] = { k: m[0], kids: [], p: par };
+    if (src[i] === "(") {
+      i++;
+      N[id].kids.push(node(id));
+      while (src[i] === ",") { i++; N[id].kids.push(node(id)); }
+      if (src[i] !== ")") throw new Error("missing ')' at position " + (i + 1));
+      i++;
+    }
+    return id;
+  }
+  if (!src) throw new Error("the tree is empty");
+  var root = node(null);
+  if (i !== src.length) throw new Error("unexpected '" + src[i] + "' at position " + (i + 1));
+  if (n > 40) throw new Error("at most 40 nodes");
+  return { N: N, root: root };
+}
+function gDepth(N, id) { var d = 0; while (N[id].p) { id = N[id].p; d++; } return d; }
+function gHeight(N, id) { var h = 0; N[id].kids.forEach(function (c) { h = Math.max(h, 1 + gHeight(N, c)); }); return h; }
+function gLevelOrder(N, root) { var q = [root], out = []; while (q.length) { var x = q.shift(); out.push(x); N[x].kids.forEach(function (c) { q.push(c); }); } return out; }
+function gTreeSVG(N, root, o) {
+  o = o || {};
+  var pos = {}, leaf = 0, maxd = 0, gx = 50, gy = 62, R = 17, pad = 26;
+  (function lay(id, d) {
+    maxd = Math.max(maxd, d);
+    if (!N[id].kids.length) { pos[id] = { x: leaf++, d: d }; return; }
+    N[id].kids.forEach(function (c) { lay(c, d + 1); });
+    var ks = N[id].kids; pos[id] = { x: (pos[ks[0]].x + pos[ks[ks.length - 1]].x) / 2, d: d };
+  })(root, 0);
+  var W = Math.max(leaf * gx + 2 * pad, 240) + (o.levels ? 44 : 0), H = (maxd + 1) * gy + 2 * pad - 10, off = o.levels ? 44 : 0;
+  var P = function (id) { return { x: off + pad + gx / 2 + pos[id].x * gx, y: pad + pos[id].d * gy }; };
+  var s = svgOpen(W, H), es = "", ns = "";
+  if (o.levels) for (var L = 0; L <= maxd; L++) s += svgText(6, pad + L * gy, "L" + L, "sv-tick" + (o.levelHi === L ? " sv-lvl-on" : ""), "start");
+  Object.keys(pos).forEach(function (id) {
+    var p = P(id);
+    N[id].kids.forEach(function (c) { var q = P(c), t = trim(p.x, p.y, q.x, q.y, R, R); es += svgLine(t[0], t[1], t[2], t[3], "sv-edge " + ((o.edgeHi && o.edgeHi[c]) ? "is-hi" : "")); });
+    ns += '<g class="sv-node ' + ((o.hl && o.hl[id]) || "") + '"><circle cx="' + p.x + '" cy="' + p.y + '" r="' + R + '"/>' + svgText(p.x, p.y, N[id].k, "sv-nlabel");
+    if (o.sub && o.sub[id] !== undefined) ns += svgText(p.x, p.y + R + 10, o.sub[id], "sv-nsub");
+    ns += "</g>";
+  });
+  return s + es + ns + "</svg>";
+}
+
+/* ---------- 6. tree terminology on any (general) tree ---------- */
+var TT_TERMS = [["all", "All nine terms, in syllabus order"], ["root", "Root"], ["leaf", "Leaf"], ["parent", "Parent (father)"], ["child", "Child (son)"], ["sibling", "Sibling (brother)"], ["height", "Height"], ["depth", "Depth"], ["level", "Level"], ["degree", "Degree"], ["more", "More: ancestors, descendants, internal nodes, edges"]];
+defSim("treeterm", {
+  title: "Tree terminology: root, leaf, parent, child, sibling, height, depth, level, degree",
+  sub: "Write the tree as A(B,C(D,E)): a node, then its children in brackets. Pick a node X and a term; the simulation finds it step by step. Edges are counted; the root is on level 0.",
+  inputs: [{ key: "t", label: "Tree", value: "A(B(E,F(K,L)),C(G),D(H(M),I,J(N)))", wide: true }, { key: "x", label: "Node X", value: "D" }, { key: "term", label: "Term", value: "all", options: TT_TERMS }],
+  random: function () {
+    var pick = ["A(B(E,F(K,L)),C(G),D(H(M),I,J(N)))", "A(B(D(G),E(H,I)),C(F))", "P(Q(T,U,V),R,S(W(X,Y)))", "1(2(4,5,6),3(7(8,9)))"][rint(0, 3)];
+    var ks = pick.match(/[A-Za-z0-9]+/g); return { t: pick, x: ks[rint(0, ks.length - 1)] };
+  },
+  tasks: ["List every leaf, then check with the simulation.", "Give the depth and the height of X. When are they equal?", "Which node has the largest degree? That is the degree of the tree.", "Pick a leaf as X: what are its height and degree?", "Name a pair of brothers (siblings) whose father is the root."],
+  code: ["root: the only node with no parent", "leaf (terminal node): a node with no children", "parent (father) of X: the node directly above X", "children (sons) of X: the nodes directly below X", "siblings (brothers) of X: other children of X's parent", "depth(X) = edges on the path root → X", "level(X) = depth(X); the root is on level 0", "height(X) = edges on the longest path X → a leaf; height of tree = height(root)", "degree(X) = number of children; degree of tree = largest node degree"],
+  run: function (inp) {
+    var G = parseGTree(inp.t), N = G.N, R = G.root, T = new Tracer(), ids = gLevelOrder(N, R);
+    var X = ids.filter(function (id) { return N[id].k === String(inp.x).trim(); })[0];
+    if (!X) { X = ids.length > 3 ? ids[3] : ids[ids.length - 1]; }
+    var nm = function (id) { return N[id].k; }, list = function (a) { return a.length ? a.map(nm).join(", ") : "none"; };
+    var S = function (hl, o) { var f = { N: N, R: R, hl: hl || {}, X: X }; if (o) Object.assign(f, o); return f; };
+    var mark = function (arr, cls, base) { var h = base || {}; arr.forEach(function (id) { h[id] = cls; }); return h; };
+    var terms = inp.term === "all" ? ["root", "leaf", "parent", "child", "sibling", "depth", "level", "height", "degree"] : [inp.term];
+    T.snap(-1, "Tree with " + ids.length + " nodes and " + (ids.length - 1) + " edges. X = " + nm(X) + ".", S(mark([X], "is-cur")));
+    terms.forEach(function (t) {
+      if (t === "root") T.snap(0, "ROOT = " + nm(R) + ": it has no parent. Every path down the tree starts here.", S(mark([R], "is-cur")));
+      else if (t === "leaf") {
+        var leaves = ids.filter(function (id) { return !N[id].kids.length; });
+        if (inp.term === "leaf") ids.forEach(function (id, k) { var hl = mark(leaves.filter(function (l) { return ids.indexOf(l) < k; }), "is-done"); hl[id] = "is-cur"; T.snap(1, nm(id) + " has " + N[id].kids.length + " child(ren): " + (N[id].kids.length ? "not a leaf." : "a LEAF."), S(hl)); });
+        T.snap(1, "LEAVES (terminal nodes, degree 0): " + list(leaves) + ". Count = " + leaves.length + ".", S(mark(leaves, "is-new")));
+      } else if (t === "parent") {
+        var p = N[X].p, hl = mark([X], "is-cur"); if (p) hl[p] = "is-parent";
+        T.snap(2, p ? "PARENT (father) of " + nm(X) + " = " + nm(p) + ": the node directly above it, joined by one edge." : nm(X) + " is the root, so it has no parent.", S(hl, { edgeHi: p ? mark([X], 1) : {} }));
+      } else if (t === "child") {
+        var ks = N[X].kids;
+        T.snap(3, ks.length ? "CHILDREN (sons) of " + nm(X) + ": " + list(ks) + "." : nm(X) + " has no children: it is a leaf.", S(mark(ks, "is-child", mark([X], "is-cur")), { edgeHi: mark(ks, 1) }));
+      } else if (t === "sibling") {
+        var sb = N[X].p ? N[N[X].p].kids.filter(function (c) { return c !== X; }) : [];
+        var h2 = mark(sb, "is-sib", mark([X], "is-cur")); if (N[X].p) h2[N[X].p] = "is-parent";
+        T.snap(4, N[X].p ? "SIBLINGS (brothers) of " + nm(X) + ": " + list(sb) + ", the other children of " + nm(N[X].p) + "." : "The root has no siblings.", S(h2));
+      } else if (t === "depth" || t === "level") {
+        var path = [], c = X; while (c) { path.unshift(c); c = N[c].p; }
+        if (t === "depth") {
+          path.forEach(function (id, k) { T.snap(5, k === 0 ? "Start at the root " + nm(id) + ": depth 0." : "Go down to " + nm(id) + ": " + k + " edge(s) so far.", S(mark(path.slice(0, k), "is-path", mark([id], "is-cur")), { edgeHi: mark(path.slice(1, k + 1), 1) })); });
+          T.snap(5, "DEPTH(" + nm(X) + ") = " + (path.length - 1) + " edges from the root.", S(mark(path, "is-path", mark([X], "is-cur")), { edgeHi: mark(path.slice(1), 1) }));
+        } else {
+          var sub = {}; ids.forEach(function (id) { sub[id] = "L" + gDepth(N, id); });
+          var maxL = gHeight(N, R);
+          for (var L = 0; L <= maxL; L++) { var at = ids.filter(function (id) { return gDepth(N, id) === L; }); T.snap(6, "LEVEL " + L + ": " + list(at) + (L === 0 ? " (the root)." : " (children of level " + (L - 1) + ")."), S(mark(at, "is-new"), { sub: sub, levels: true, levelHi: L })); }
+          T.snap(6, nm(X) + " is on LEVEL " + gDepth(N, X) + " (= its depth).", S(mark([X], "is-cur"), { sub: sub, levels: true, levelHi: gDepth(N, X) }));
+        }
+      } else if (t === "height") {
+        var hs = {}, post = [];
+        (function po(id) { N[id].kids.forEach(po); post.push(id); })(X);
+        post.forEach(function (id) {
+          hs[id] = gHeight(N, id);
+          var sub = {}; Object.keys(hs).forEach(function (k) { sub[k] = "h=" + hs[k]; });
+          if (post.length <= 15 || N[id].kids.length || id === X) T.snap(7, N[id].kids.length ? "height(" + nm(id) + ") = 1 + max(height of children) = " + hs[id] + "." : nm(id) + " is a leaf: height 0.", S(mark([id], "is-cur", mark(Object.keys(hs).filter(function (k) { return k !== id; }), "is-done")), { sub: sub }));
+        });
+        var lp = [X]; while (N[lp[lp.length - 1]].kids.length) { var cur = lp[lp.length - 1]; lp.push(N[cur].kids.reduce(function (b, c) { return gHeight(N, c) > gHeight(N, b) ? c : b; })); }
+        T.snap(7, "HEIGHT(" + nm(X) + ") = " + hs[X] + ": the longest path down is " + lp.map(nm).join(" → ") + ". Height of the whole tree = height(" + nm(R) + ") = " + gHeight(N, R) + ".", S(mark(lp, "is-path", mark([X], "is-cur")), { edgeHi: mark(lp.slice(1), 1) }));
+      } else if (t === "degree") {
+        var sub2 = {}, best = R; ids.forEach(function (id) { sub2[id] = "d=" + N[id].kids.length; if (N[id].kids.length > N[best].kids.length) best = id; });
+        T.snap(8, "DEGREE(" + nm(X) + ") = " + N[X].kids.length + " (its number of children).", S(mark(N[X].kids, "is-child", mark([X], "is-cur")), { sub: sub2 }));
+        T.snap(8, "DEGREE of the TREE = largest node degree = " + N[best].kids.length + " (at " + nm(best) + "). Leaves have degree 0.", S(mark([best], "is-new"), { sub: sub2 }));
+      } else if (t === "more") {
+        var anc = [], a = N[X].p; while (a) { anc.push(a); a = N[a].p; }
+        var des = []; (function d(id) { N[id].kids.forEach(function (c) { des.push(c); d(c); }); })(X);
+        T.snap(5, "ANCESTORS of " + nm(X) + " (on the path up to the root): " + list(anc) + ".", S(mark(anc, "is-parent", mark([X], "is-cur"))));
+        T.snap(3, "DESCENDANTS of " + nm(X) + " (its subtree below it): " + list(des) + ".", S(mark(des, "is-child", mark([X], "is-cur"))));
+        var internal = ids.filter(function (id) { return N[id].kids.length; });
+        T.snap(8, "INTERNAL (non-terminal) nodes: " + list(internal) + ". A tree with n = " + ids.length + " nodes has n − 1 = " + (ids.length - 1) + " edges.", S(mark(internal, "is-path")));
+      }
+    });
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var h = gTreeSVG(f.N, f.R, { hl: f.hl, sub: f.sub, edgeHi: f.edgeHi, levels: f.levels, levelHi: f.levelHi });
+    return h + '<div class="sv-badges"><span class="sv-badge is-no">parent = father</span><span class="sv-badge is-no">child = son</span><span class="sv-badge is-no">sibling = brother</span><span class="sv-badge is-no">leaf = terminal node</span></div>';
+  }
+});
+
+/* ---------- 7. types of binary tree ---------- */
+var TREE_EXAMPLES = [["", "Use my input"], ["50 30 70 20 40 60 80", "Perfect BST (also full, complete, AVL)"], ["50 30 70 - - 60 80", "Full but not complete"], ["50 30 70 20 40 60", "Complete but not full"],
+  ["40 30 - 20 - - - 10", "Left-skewed"], ["10 - 20 - - - 30", "Right-skewed"], ["90 70 80 30 60 50", "Max-heap"], ["10 20 15 40 30", "Min-heap"], ["50 30 70 20 40 - - 10", "BST but not AVL"], ["A B C D E - F G - H I", "Tree T of the notes (letters)"]];
+defSim("treetypes", {
+  title: "Types of binary tree: full, complete, perfect, skewed, BST, AVL, heap",
+  sub: "Enter a binary tree in level order ('-' = empty), or load an example. Each test runs on the tree and marks the nodes that break it.",
+  inputs: [{ key: "t", label: "Level order", value: "50 30 70 20 40 60 80", wide: true }, { key: "ex", label: "Load example", value: "", options: TREE_EXAMPLES }],
+  random: function () { return { t: TREE_EXAMPLES[rint(1, TREE_EXAMPLES.length - 1)][0], ex: "" }; },
+  tasks: ["Load each example and say why it passes or fails each test.", "Make a tree that is complete but not a heap.", "Make a BST that is not AVL with only 3 nodes.", "Why must a heap be complete?", "Can a skewed tree be a BST? An AVL tree?"],
+  code: ["FULL (strictly binary): every node has 0 or 2 children", "COMPLETE: no gap in level order; last level filled from the left", "PERFECT: all levels full, n = 2^(h+1) − 1", "SKEWED: every internal node has one child, all on the same side", "BST: in-order sequence is strictly increasing (left < node < right)", "AVL: a BST with |height(left) − height(right)| ≤ 1 at every node", "MAX-HEAP / MIN-HEAP: complete, and parent ≥ (≤) its children"],
+  run: function (inp) {
+    var tok = words(inp.ex || inp.t);
+    if (tok.length > 31) tok = tok.slice(0, 31);
+    var tr = treeFromLevel(tok), N = tr.nodes, R = tr.root, T = new Tracer();
+    if (!R) throw new Error("the root cannot be empty");
+    var ids = Object.keys(N), keys = ids.map(function (id) { return N[id].k; }), cmp = cmpKeys(keys), res = {};
+    var kids = function (id) { return (N[id].l ? 1 : 0) + (N[id].r ? 1 : 0); };
+    var S = function (hl, sub) { return { N: N, R: R, hl: hl || {}, sub: sub, res: clone(res) }; };
+    var bad = function (arr) { var h = {}; arr.forEach(function (id) { h[id] = "is-bad"; }); return h; };
+    T.snap(-1, "Tree with " + ids.length + " nodes, height " + heightOf(N, R) + " (edges). Run the tests one by one.", S());
+    var one = ids.filter(function (id) { return kids(id) === 1; });
+    res.full = !one.length; T.snap(0, res.full ? "FULL: every node has 0 or 2 children. ✓" : "Not full: " + one.map(function (id) { return N[id].k; }).join(", ") + " has exactly one child. ✗", S(bad(one)));
+    var last = -1, gap = -1; tr.ids.forEach(function (id, i) { if (id) last = i; });
+    for (var i = 0; i <= last; i++) if (!tr.ids[i]) { gap = i; break; }
+    res.complete = gap < 0; T.snap(1, res.complete ? "COMPLETE: slots 0.." + last + " of the level-order array have no gap. ✓" : "Not complete: slot " + gap + " is empty but a later slot (" + last + ") is used. ✗", S(gap < 0 ? {} : bad(tr.ids.slice(gap).filter(Boolean))));
+    var h = heightOf(N, R); res.perfect = ids.length === Math.pow(2, h + 1) - 1;
+    T.snap(2, "n = " + ids.length + ", 2^(h+1) − 1 = " + (Math.pow(2, h + 1) - 1) + (res.perfect ? ": PERFECT. ✓" : ": not perfect. ✗"), S());
+    var lsk = ids.every(function (id) { return !N[id].r; }) && ids.length > 1, rsk = ids.every(function (id) { return !N[id].l; }) && ids.length > 1;
+    res.skewed = lsk || rsk; T.snap(3, lsk ? "LEFT-SKEWED: every node has only a left child. ✓ (height n − 1, the worst case)" : rsk ? "RIGHT-SKEWED: every node has only a right child. ✓" : "Not skewed. ✗", S());
+    var ino = []; (function io(id) { if (!id) return; io(N[id].l); ino.push(id); io(N[id].r); })(R);
+    var brk = []; for (var j = 1; j < ino.length; j++) if (cmp(N[ino[j - 1]].k, N[ino[j]].k) >= 0) brk.push(ino[j]);
+    res.bst = !brk.length;
+    T.snap(4, "In-order: " + ino.map(function (id) { return N[id].k; }).join(" ") + (res.bst ? " is increasing: BST. ✓" : ". It is not increasing at " + brk.map(function (id) { return N[id].k; }).join(", ") + ": not a BST. ✗"), S(bad(brk)));
+    var bf = {}, ub = []; ids.forEach(function (id) { var b = heightOf(N, N[id].l) - heightOf(N, N[id].r); bf[id] = "bf " + b; if (Math.abs(b) > 1) ub.push(id); });
+    res.avl = res.bst && !ub.length;
+    T.snap(5, !res.bst ? "Not AVL: an AVL tree must first be a BST. ✗" : ub.length ? "Not AVL: balance factor is ±2 or worse at " + ub.map(function (id) { return N[id].k; }).join(", ") + ". ✗" : "AVL: a BST whose every balance factor is −1, 0 or +1. ✓", S(bad(ub), bf));
+    var mxBad = [], mnBad = [];
+    ids.forEach(function (id) { [N[id].l, N[id].r].forEach(function (c) { if (!c) return; if (cmp(N[c].k, N[id].k) > 0) mxBad.push(c); if (cmp(N[c].k, N[id].k) < 0) mnBad.push(c); }); });
+    res["max-heap"] = res.complete && !mxBad.length; res["min-heap"] = res.complete && !mnBad.length;
+    T.snap(6, (res.complete ? "" : "Not complete, so neither heap. ") + (res["max-heap"] ? "MAX-HEAP: every parent ≥ its children. ✓" : res.complete ? "Not a max-heap (" + mxBad.map(function (id) { return N[id].k; }).join(", ") + " larger than its parent). " : "") + (res["min-heap"] ? " MIN-HEAP: every parent ≤ its children. ✓" : res.complete ? " Not a min-heap." : ""), S(res.complete ? bad(res["max-heap"] ? [] : mxBad) : {}));
+    var yes = Object.keys(res).filter(function (k) { return res[k]; });
+    T.snap(-1, "This tree is: " + (yes.length ? yes.join(", ") : "an ordinary binary tree (none of the special types)") + ".", S());
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var h = treeSVG(f.N, f.R, { hl: f.hl, sub: f.sub ? function (id) { return f.sub[id]; } : null });
+    h += '<div class="sv-badges">' + ["full", "complete", "perfect", "skewed", "bst", "avl", "max-heap", "min-heap"].map(function (t) {
+      var v = f.res[t]; return '<span class="sv-badge ' + (v ? "is-yes" : "is-no") + '">' + t.toUpperCase() + (v === undefined ? " ?" : v ? " ✓" : " ✗") + "</span>";
+    }).join("") + "</div>";
+    return h;
+  }
+});
+
+/* ---------- 8. graph terminology ---------- */
+defSim("graphterms", {
+  title: "Graph terminology: vertices, edges, adjacency, degree, path, cycle, connectivity",
+  sub: "Edges: 'A-B' undirected, 'A>B' directed, ':w' adds a weight. Pick a vertex X; the simulation walks through the vocabulary on your graph.",
+  inputs: [{ key: "g", label: "Edges", value: "A-B, A-C, B-D, C-D, C-E, D-F, E-F", wide: true }, { key: "x", label: "Vertex X", value: "C" }],
+  random: function () {
+    var G = [["A-B, A-C, B-D, C-D, C-E, D-F, E-F", "C"], ["A>B, A>C, B>D, C>B, D>A, D>E", "B"], ["A-B:4, A-C:2, B-C:1, B-D:5, C-D:8, D-E:3", "B"], ["A-B, B-C, C-D, D-E", "C"], ["A-B, A-C, A-D, B-C, B-D, C-D", "A"], ["A-B, C-D, E", "A"]][rint(0, 5)];
+    return { g: G[0], x: G[1] };
+  },
+  tasks: ["Check the handshake lemma: sum of degrees = 2 × edges.", "Enter the directed graph D1 (A>B, A>C, B>D, C>B, D>A, D>E): which vertex is a sink?", "Remove edges until the graph is a tree. How many edges are left?", "Make the graph complete on 4 vertices. How many edges?", "Make a disconnected graph and count its components."],
+  code: ["G = (V, E): a set of vertices and a set of edges", "adjacent: u and v are joined by an edge", "degree(v): edges at v (digraph: indegree + outdegree)", "path: v0, v1, …, vk with each (vi, vi+1) an edge; length = k", "cycle: a path that returns to its start (≥ 3 edges, no edge repeated)", "connected: a path between every pair of vertices", "tree: connected and acyclic, e = n − 1; complete: e = n(n − 1)/2"],
+  run: function (inp) {
+    var g = parseGraph(inp.g), V = g.V, E = g.E, T = new Tracer();
+    if (!V.length) throw new Error("give at least one edge such as A-B");
+    if (V.length > 12) throw new Error("at most 12 vertices");
+    var dir = E.some(function (e) { return e.d; }), wtd = E.some(function (e) { return e.w !== 1; }), A = adjList(g, false);
+    var X = V.indexOf(String(inp.x).trim()) >= 0 ? String(inp.x).trim() : V[0];
+    var S = function (nc, ec, sub) { return { g: g, nc: nc || {}, ec: ec || [], sub: sub || {}, dir: dir, wtd: wtd }; };
+    var hl = function (vs, cls, base) { var o = base || {}; vs.forEach(function (v) { o[v] = cls; }); return o; };
+    var n = V.length, e = E.length;
+    T.snap(0, "G = (V, E): V = {" + V.join(", ") + "} (n = " + n + "), E has e = " + e + " " + (dir ? "directed arcs ⟨u, v⟩" : "undirected edges (u, v)") + (wtd ? ", each with a weight (a weighted graph or network)" : "") + ".", S());
+    var nb = A[X].map(function (a) { return a.to; }), inc = []; E.forEach(function (ed, i) { if (ed.u === X || ed.v === X) inc.push(i); });
+    T.snap(1, "ADJACENT to " + X + ": " + (nb.join(", ") || "none") + ". The edges incident on " + X + " are highlighted.", S(hl(nb, "is-new", hl([X], "is-cur")), inc));
+    var sub = {}, sum = 0;
+    if (dir) {
+      V.forEach(function (v) { var i = 0, o = 0; E.forEach(function (ed) { if (ed.v === v) i++; if (ed.u === v) o++; }); sub[v] = "in " + i + " · out " + o; });
+      var sinks = V.filter(function (v) { return !E.some(function (ed) { return ed.u === v; }); }), srcs = V.filter(function (v) { return !E.some(function (ed) { return ed.v === v; }); });
+      T.snap(2, "Directed graph: indegree = arcs entering, outdegree = arcs leaving. Σ indegree = Σ outdegree = e = " + e + ". Sources: " + (srcs.join(", ") || "none") + ". Sinks: " + (sinks.join(", ") || "none") + ".", S(hl(sinks, "is-bad", hl(srcs, "is-new")), [], sub));
+    } else {
+      V.forEach(function (v) { var d = 0; E.forEach(function (ed) { if (ed.u === v) d++; if (ed.v === v) d++; }); sub[v] = "deg " + d; sum += d; });
+      T.snap(2, "DEGREE(" + X + ") = " + inc.length + ". All degrees are shown under the vertices; their sum " + sum + " = 2 × e = " + 2 * e + " (handshake lemma).", S(hl([X], "is-cur"), inc, sub));
+    }
+    /* BFS from X: shortest path (in edges) to the farthest reachable vertex */
+    var par = {}, dist = {}, q = [X]; dist[X] = 0;
+    var D = adjList(g, dir);
+    while (q.length) { var u = q.shift(); D[u].forEach(function (a) { if (dist[a.to] === undefined) { dist[a.to] = dist[u] + 1; par[a.to] = u; q.push(a.to); } }); }
+    var far = Object.keys(dist).reduce(function (b, v) { return dist[v] > dist[b] ? v : b; }, X);
+    var path = [far]; while (path[0] !== X) path.unshift(par[path[0]]);
+    var pe = []; for (var k = 1; k < path.length; k++) E.forEach(function (ed, i) { if ((ed.u === path[k - 1] && ed.v === path[k]) || (!ed.d && ed.v === path[k - 1] && ed.u === path[k])) pe.push(i); });
+    T.snap(3, path.length > 1 ? "A PATH from " + X + " to " + far + ": " + path.join(" → ") + ", length " + (path.length - 1) + " (a shortest one, found by BFS). It is simple: no vertex repeats." : X + " has no outgoing path to another vertex.", S(hl(path, "is-path", hl([X], "is-cur")), pe));
+    /* cycle search: DFS with colours (directed) or parent check (undirected) */
+    var col = {}, stack = [], cyc = null;
+    function dfs(v, from) {
+      col[v] = 1; stack.push(v);
+      for (var i2 = 0; i2 < D[v].length && !cyc; i2++) {
+        var w = D[v][i2].to;
+        if (!dir && w === from) continue;
+        if (col[w] === 1) { cyc = stack.slice(stack.indexOf(w)).concat([w]); return; }
+        if (!col[w]) dfs(w, v);
+      }
+      if (!cyc) { stack.pop(); col[v] = 2; }
+    }
+    V.forEach(function (v) { if (!col[v] && !cyc) dfs(v, null); });
+    var ce = []; if (cyc) for (var c2 = 1; c2 < cyc.length; c2++) E.forEach(function (ed, i) { if ((ed.u === cyc[c2 - 1] && ed.v === cyc[c2]) || (!ed.d && ed.v === cyc[c2 - 1] && ed.u === cyc[c2])) ce.push(i); });
+    T.snap(4, cyc ? "A CYCLE: " + cyc.join(" → ") + " (" + (cyc.length - 1) + " edges, ends where it starts)." : "No cycle: the graph is ACYCLIC.", S(cyc ? hl(cyc, "is-new") : {}, ce));
+    /* components, ignoring direction */
+    var U = {}, seen = {}, comps = []; V.forEach(function (v) { U[v] = []; }); E.forEach(function (ed) { U[ed.u].push({ to: ed.v }); U[ed.v].push({ to: ed.u }); });
+    V.forEach(function (v) { if (seen[v]) return; var cp = [], qq = [v]; seen[v] = 1; while (qq.length) { var x = qq.shift(); cp.push(x); U[x].forEach(function (a) { if (!seen[a.to]) { seen[a.to] = 1; qq.push(a.to); } }); } comps.push(cp); });
+    var cc = {}; comps.forEach(function (cp, i) { cp.forEach(function (v) { cc[v] = "comp " + (i + 1); }); });
+    T.snap(5, comps.length === 1 ? (dir ? "WEAKLY CONNECTED: ignoring directions, every vertex reaches every other." : "CONNECTED: there is a path between every pair of vertices.") : "DISCONNECTED: " + comps.length + " connected components: " + comps.map(function (c) { return "{" + c.join(", ") + "}"; }).join(", ") + ".", S({}, [], cc));
+    var maxE = dir ? n * (n - 1) : n * (n - 1) / 2, isTree = !dir && comps.length === 1 && !cyc && e === n - 1;
+    T.snap(6, (isTree ? "This graph is a TREE: connected, acyclic and e = n − 1 = " + (n - 1) + ". " : "Not a tree" + (dir ? " (directed)" : "") + ". ") + (e === maxE ? "It is COMPLETE: e = " + e + " = " + (dir ? "n(n − 1)" : "n(n − 1)/2") + "." : "Not complete: " + e + " of the " + maxE + " possible edges (density " + (e / Math.max(1, maxE)).toFixed(2) + ")."), S());
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var ec = f.ec;
+    return graphSVG(f.g, { nodeCls: f.nc, nodeSub: f.sub, weights: f.wtd, edgeCls: function (e, i) { return ec.indexOf(i) >= 0 ? "is-hi" : ""; } }) +
+      '<div class="sv-badges"><span class="sv-badge ' + (f.dir ? "is-yes" : "is-no") + '">' + (f.dir ? "directed" : "undirected") + '</span><span class="sv-badge ' + (f.wtd ? "is-yes" : "is-no") + '">' + (f.wtd ? "weighted" : "unweighted") + "</span></div>";
+  }
+});
+
+/* ---------- 9. sorting, searching and hashing on one data set ---------- */
+defSim("ssh", {
+  title: "Sorting, searching and hashing on the same data",
+  sub: "Sort the keys, then look for one key three ways: sequential search, binary search on the sorted array, and a hash table. Compare the comparisons.",
+  inputs: [{ key: "a", label: "Keys", value: "54 26 93 17 77 31 44 55 20", wide: true }, { key: "k", label: "Search for", value: "44", num: true }, { key: "m", label: "Hash table size m", value: "13", num: true }],
+  random: function () { var a = uniqRand(rint(7, 11), 10, 99); return { a: a.join(" "), k: String(a[rint(0, a.length - 1)]) }; },
+  tasks: ["Count the comparisons of each method for the default key.", "Search for a key that is absent. Which method notices first?", "Make the table size 7: what happens to the probes?", "Why must the array be sorted before binary search?"],
+  code: ["SORTING: arrange the keys in order (here: selection sort, one pass per frame)", "SEARCHING (sequential): compare with a[0], a[1], … until found", "SEARCHING (binary): halve the sorted range each probe", "HASHING: store K at H(K) = K mod m (linear probing on collision)", "hash search: go straight to H(K); usually 1 probe"],
+  run: function (inp) {
+    var a = nums(inp.a).slice(0, 16), key = +inp.k, m = clamp(parseInt(inp.m, 10) || 13, a.length, 31), T = new Tracer();
+    if (a.length < 2) throw new Error("give at least two keys");
+    var res = { seq: "-", bin: "-", hash: "-" };
+    var S = function (ph, arr, hl, o) { var f = { ph: ph, a: arr.slice(), hl: hl || {}, res: clone(res) }; if (o) Object.assign(f, o); return f; };
+    T.snap(-1, "Unsorted keys, n = " + a.length + ".", S("arr", a));
+    var s = a.slice(), done = {};
+    for (var i = 0; i < s.length - 1; i++) {
+      var mi = i; for (var j = i + 1; j < s.length; j++) if (s[j] < s[mi]) mi = j;
+      var t = s[i]; s[i] = s[mi]; s[mi] = t; done[i] = 1;
+      var hl = {}; Object.keys(done).forEach(function (k) { hl[k] = "is-sorted"; }); hl[i] = "is-cur";
+      T.snap(0, "Pass " + (i + 1) + ": the smallest remaining key " + s[i] + " moves to a[" + i + "].", S("arr", s, hl));
+    }
+    var allS = {}; s.forEach(function (_, k) { allS[k] = "is-sorted"; });
+    T.snap(0, "SORTED: " + s.join(" ") + ".", S("arr", s, allS));
+    var c = 0, found = -1;
+    for (var p = 0; p < a.length; p++) { c++; var h1 = {}; h1[p] = "is-cur"; T.snap(1, "Sequential search on the original order: compare a[" + p + "] = " + a[p] + " with " + key + ".", S("arr", a, h1)); if (a[p] === key) { found = p; break; } }
+    res.seq = c; T.snap(1, found >= 0 ? "Found " + key + " after " + c + " comparison(s)." : key + " is not present: all " + c + " keys compared.", S("arr", a, found >= 0 ? { [found]: "is-sorted" } : {}));
+    var lo = 0, hi = s.length - 1, bc = 0, bf = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; bc++; T.snap(2, "Binary search: low " + lo + ", high " + hi + ", mid " + mid + ", a[mid] = " + s[mid] + ".", S("arr", s, { [mid]: "is-cur" }, { lo: lo, hi: hi, mid: mid })); if (s[mid] === key) { bf = mid; break; } if (key < s[mid]) hi = mid - 1; else lo = mid + 1; }
+    res.bin = bc; T.snap(2, bf >= 0 ? "Binary search found " + key + " after " + bc + " comparison(s)." : "low > high: " + key + " is absent (" + bc + " comparisons).", S("arr", s, bf >= 0 ? { [bf]: "is-sorted" } : {}));
+    var tb = []; for (var z = 0; z < m; z++) tb.push(null);
+    a.forEach(function (K) { var h = K % m; while (tb[h] !== null) h = (h + 1) % m; tb[h] = K; });
+    T.snap(3, "Hashing: every key is stored at H(K) = K mod " + m + " (next free slot on a collision).", S("hash", a, {}, { tb: tb.slice() }));
+    var h0 = ((key % m) + m) % m, hp = 0, hf = -1, hh = h0;
+    while (hp < m) { hp++; T.snap(4, "Hash search: H(" + key + ") = " + key + " mod " + m + " = " + h0 + "; probe slot " + hh + (tb[hh] === null ? " (empty)." : " = " + tb[hh] + "."), S("hash", a, {}, { tb: tb.slice(), look: hh })); if (tb[hh] === key) { hf = hh; break; } if (tb[hh] === null) break; hh = (hh + 1) % m; }
+    res.hash = hp;
+    T.snap(-1, "Comparisons: sequential " + res.seq + ", binary " + res.bin + ", hashing " + res.hash + ". Sorting costs time once but makes binary search possible; hashing skips comparisons altogether.", S("sum", a, {}, { tb: tb.slice(), look: hf }));
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var h = "";
+    if (f.ph === "arr") h += cellsHTML(f.a.map(function (v, i) { var p = []; if (i === f.lo) p.push("low"); if (i === f.mid) p.push("mid"); if (i === f.hi) p.push("high"); var out = f.lo !== undefined && (i < f.lo || i > f.hi); return { v: v, cls: f.hl[i] || (out ? "is-dead" : ""), ptr: p.join("/") }; }));
+    else h += '<div class="sv-cap">Hash table T[0..' + (f.tb.length - 1) + "]</div>" + cellsHTML(f.tb.map(function (v, i) { return { v: v === null ? "" : v, cls: i === f.look ? "is-cur" : (v !== null ? "is-full" : "") }; }));
+    h += tableHTML(["Method", "Needs", "Comparisons here", "Order"], [["Sequential search", "nothing", f.res.seq, "O(n)"], ["Binary search", "sorted array", f.res.bin, "O(log n)"], ["Hashing", "hash table", f.res.hash, "O(1) average"]]);
+    return h;
+  }
+});
+
+/* ---------- 10. hash functions ---------- */
+defSim("hashfn", {
+  title: "Hash functions: division, mid-square and folding",
+  sub: "Each key is turned into a table address three ways. Mid-square and folding keep r digits (addresses 0 … 10^r − 1); division uses H(K) = K mod m.",
+  inputs: [{ key: "k", label: "Keys", value: "3205 7148 2345", wide: true }, { key: "m", label: "m (division)", value: "97", num: true }, { key: "r", label: "r digits", value: "2", num: true }, { key: "how", label: "Method", value: "all", options: [["all", "All three"], ["div", "Division"], ["mid", "Mid-square"], ["fold", "Folding"]] }],
+  random: function () { return { k: randList(rint(3, 5), 1000, 9999).join(" ") }; },
+  tasks: ["Check H(3205) by hand for all three methods.", "Why should m be a prime such as 97 rather than 100?", "In mid-square, which digits of K² are kept for every key?", "Fold 12345678 with r = 2."],
+  code: ["division: H(K) = K mod m   (m a prime near the table size)", "mid-square: square K, keep the middle r digits (same positions for every key)", "folding: cut K into r-digit parts, add them, drop the final carry"],
+  run: function (inp) {
+    var keys = nums(inp.k).filter(function (k) { return k >= 0 && k === Math.floor(k); }).slice(0, 8), m = clamp(parseInt(inp.m, 10) || 97, 2, 100000), r = clamp(parseInt(inp.r, 10) || 2, 1, 4), how = inp.how, T = new Tracer();
+    if (!keys.length) throw new Error("give whole-number keys");
+    var mod = Math.pow(10, r), Lmax = 0; keys.forEach(function (k) { Lmax = Math.max(Lmax, String(k * k).length); });
+    var start = Math.max(0, Math.floor((Lmax - r) / 2)), rows = [];
+    var pad = function (s, L) { s = String(s); while (s.length < L) s = "0" + s; return s; };
+    T.snap(-1, "Keys: " + keys.join(", ") + ". Mid-square keeps digits " + (Lmax - start - r + 1) + " to " + (Lmax - start) + " counted from the right of K² (the same positions for every key).", { rows: [], fm: "" });
+    keys.forEach(function (K) {
+      var row = [K, "", "", ""];
+      if (how === "all" || how === "div") { row[1] = K % m; T.snap(0, "Division: " + K + " mod " + m + " = " + row[1] + ".", { rows: rows.concat([row]).map(clone), fm: K + " = " + Math.floor(K / m) + " × " + m + " + " + row[1] + "  ⇒  H = " + row[1], cur: 1 }); }
+      if (how === "all" || how === "mid") { var sq = pad(K * K, Lmax), mid = sq.substr(start, r); row[2] = Number(mid); T.snap(1, "Mid-square: " + K + "² = " + K * K + "; the middle " + r + " digit(s) give " + mid + ".", { rows: rows.concat([row]).map(clone), fm: sq.slice(0, start) + "[" + mid + "]" + sq.slice(start + r) + "  ⇒  H = " + mid, cur: 2 }); }
+      if (how === "all" || how === "fold") {
+        var ds = String(K), parts = []; for (var i = 0; i < ds.length; i += r) parts.push(ds.substr(i, r));
+        var sum = parts.reduce(function (s, p) { return s + Number(p); }, 0); row[3] = sum % mod;
+        T.snap(2, "Folding: " + parts.join(" + ") + " = " + sum + (sum >= mod ? "; drop the carry → " + row[3] : "") + ".", { rows: rows.concat([row]).map(clone), fm: parts.join(" + ") + " = " + sum + (sum >= mod ? " → " + pad(row[3], r) : "") + "  ⇒  H = " + row[3], cur: 3 });
+      }
+      rows.push(row);
+    });
+    T.snap(-1, "All keys hashed. Equal addresses in one column would be collisions.", { rows: rows.map(clone), fm: "" });
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var last = f.rows.length - 1;
+    var h = tableHTML(["Key K", "Division (K mod m)", "Mid-square", "Folding"], f.rows.map(function (r, i) { return r.map(function (v, j) { return { v: v === "" ? "·" : v, cls: i === last && j === f.cur ? "is-cur" : "" }; }); }));
+    if (f.fm) h += '<div class="sv-formula">' + esc(f.fm) + "</div>";
+    return h;
+  }
+});
+
+/* ---------- 11. open addressing: linear, quadratic, double hashing ---------- */
+defSim("probing", {
+  title: "Collision resolution: linear probing, quadratic probing, double hashing",
+  sub: "H(K) = K mod m. On a collision, linear tries h+1, h+2 …; quadratic tries h+1, h+4, h+9 …; double hashing steps by H2(K) = R − (K mod R).",
+  inputs: [{ key: "k", label: "Keys", value: "89 18 49 58 69", wide: true }, { key: "m", label: "m", value: "10", num: true }, { key: "how", label: "Method", value: "lin", options: [["lin", "Linear probing"], ["quad", "Quadratic probing"], ["dbl", "Double hashing"]] }, { key: "R", label: "R (double hashing)", value: "7", num: true }],
+  random: function () { return { k: uniqRand(rint(5, 8), 10, 99).join(" ") }; },
+  tasks: ["Insert the default keys with all three methods and compare the probe counts.", "Which method creates primary clustering?", "Why must H2(K) never be 0?", "With quadratic probing and m = 10, find a key that cannot be placed although slots are empty."],
+  code: ["h = K mod m", "for i = 0, 1, 2, …: try slot (h + f(i)) mod m", "    linear: f(i) = i;  quadratic: f(i) = i²;  double: f(i) = i × H2(K)", "    if the slot is empty: store K there, stop", "after m tries without success: the key cannot be placed"],
+  run: function (inp) {
+    var keys = nums(inp.k).slice(0, 14), m = clamp(parseInt(inp.m, 10) || 10, 2, 23), how = inp.how, R = clamp(parseInt(inp.R, 10) || 7, 1, m), T = new Tracer(), tb = [], probes = 0, coll = 0;
+    if (!keys.length) throw new Error("give some keys");
+    for (var i = 0; i < m; i++) tb.push(null);
+    var S = function (hl, look, fm) { return { tb: tb.slice(), hl: hl, look: look, fm: fm || "", c: { probes: probes, collisions: coll, "load factor α": (tb.filter(function (x) { return x !== null; }).length / m).toFixed(2) } }; };
+    T.snap(-1, "Empty table of m = " + m + " slots.", S());
+    keys.forEach(function (K) {
+      var h = ((K % m) + m) % m, h2 = R - (K % R), placed = false;
+      var f = function (i2) { return how === "lin" ? i2 : how === "quad" ? i2 * i2 : i2 * h2; };
+      T.snap(0, "H(" + K + ") = " + K + " mod " + m + " = " + h + (how === "dbl" ? ", H2(" + K + ") = " + R + " − (" + K + " mod " + R + ") = " + h2 : "") + ".", S(h, -1, "h = " + h));
+      for (var t = 0; t < m; t++) {
+        var s = (h + f(t)) % m; probes++;
+        var fm = "(" + h + " + " + (how === "lin" ? t : how === "quad" ? t + "²" : t + " × " + h2) + ") mod " + m + " = " + s;
+        if (tb[s] === null) { tb[s] = K; placed = true; T.snap(3, "Try " + fm + ": empty, store " + K + (t ? " after " + t + " collision(s)." : "."), S(s, -1, fm)); break; }
+        coll++; T.snap(2, "Try " + fm + ": occupied by " + tb[s] + ", collision.", S(-1, s, fm));
+      }
+      if (!placed) { T.snap(4, K + " could not be placed after " + m + " tries" + (how === "quad" ? " (quadratic probing does not reach every slot)." : "."), S()); T.frames[T.frames.length - 1].tone = "bad"; }
+    });
+    T.snap(-1, "Done: " + probes + " probes and " + coll + " collisions for " + keys.length + " keys.", S());
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    var h = cellsHTML(f.tb.map(function (v, i) { return { v: v === null ? "" : v, cls: i === f.hl ? "is-new" : i === f.look ? "is-move" : (v !== null ? "is-full" : "") }; }));
+    if (f.fm) h += '<div class="sv-formula">' + esc(f.fm) + "</div>";
+    return h;
+  }
+});
+
+/* ---------- 12. Big-O, Omega and Theta ---------- */
+/* tiny safe expression parser: numbers, n, + - * / ^, ( ), log / lg (base 2), ln, sqrt, implicit multiplication */
+function parseFn(src) {
+  var s = String(src).replace(/\s+/g, "").replace(/²/g, "^2").replace(/³/g, "^3").replace(/·|×/g, "*").replace(/log2|log₂/g, "log"), i = 0;
+  if (!s) throw new Error("empty expression");
+  function peek() { return s[i]; }
+  function num() { var m = /^\d+(\.\d+)?/.exec(s.slice(i)); i += m[0].length; return Number(m[0]); }
+  function atom() {
+    var c = peek();
+    if (c === "(") { i++; var e = expr(); if (s[i] !== ")") throw new Error("missing )"); i++; return e; }
+    if (/\d/.test(c)) { var v = num(); return function () { return v; }; }
+    var m = /^(sqrt|log|lg|ln|n)/.exec(s.slice(i));
+    if (!m) throw new Error("cannot read '" + s.slice(i, i + 6) + "'");
+    i += m[0].length;
+    if (m[0] === "n") return function (n) { return n; };
+    var a = s[i] === "(" ? atom() : power();
+    if (m[0] === "sqrt") return function (n) { return Math.sqrt(a(n)); };
+    if (m[0] === "ln") return function (n) { return Math.log(a(n)); };
+    return function (n) { return Math.log2(a(n)); };
+  }
+  function power() { var b = atom(); if (s[i] === "^") { i++; var neg = s[i] === "-"; if (neg) i++; var e = power(); return function (n) { return Math.pow(b(n), neg ? -e(n) : e(n)); }; } return b; }
+  function term() {
+    var a = power();
+    for (;;) {
+      var c = peek();
+      if (c === "*" || c === "/") { i++; var b = power(); a = (function (x, y, op) { return op === "*" ? function (n) { return x(n) * y(n); } : function (n) { return x(n) / y(n); }; })(a, b, c); }
+      else if (c !== undefined && /[\dn(lsq]/.test(c)) { var b2 = power(); a = (function (x, y) { return function (n) { return x(n) * y(n); }; })(a, b2); }
+      else return a;
+    }
+  }
+  function expr() {
+    var neg = false; if (s[i] === "-") { neg = true; i++; } else if (s[i] === "+") i++;
+    var a = term(); if (neg) a = (function (x) { return function (n) { return -x(n); }; })(a);
+    while (s[i] === "+" || s[i] === "-") { var op = s[i++], b = term(); a = (function (x, y, o) { return o === "+" ? function (n) { return x(n) + y(n); } : function (n) { return x(n) - y(n); }; })(a, b, op); }
+    return a;
+  }
+  var f = expr();
+  if (i !== s.length) throw new Error("unexpected '" + s[i] + "'");
+  return f;
+}
+var G_FUNCS = { "1": ["1", function () { return 1; }], "logn": ["log₂ n", function (n) { return Math.log2(n); }], "n": ["n", function (n) { return n; }], "nlogn": ["n log₂ n", function (n) { return n * Math.log2(n); }], "n2": ["n²", function (n) { return n * n; }], "n3": ["n³", function (n) { return n * n * n; }], "2n": ["2ⁿ", function (n) { return Math.pow(2, n); }] };
+function fmtNum(v) { return Math.abs(v) >= 1e7 ? v.toExponential(2) : Math.round(v * 100) / 100; }
+defSim("asymptotic", {
+  title: "Big-O, Omega (Ω) and Theta (Θ): find c and n₀",
+  sub: "Type f(n) (for example 4n^2 - 6n + 2, 5n^3+3n^2+7n+10, n log n, 2^n). Choose g(n), the notation and the constants; n runs from 1 to N and every inequality is checked.",
+  inputs: [{ key: "f", label: "f(n)", value: "4n^2 - 6n + 2", wide: true }, { key: "g", label: "g(n)", value: "n2", options: Object.keys(G_FUNCS).map(function (k) { return [k, G_FUNCS[k][0]]; }) },
+    { key: "nt", label: "Notation", value: "theta", options: [["O", "Big-O: f ≤ c₂·g"], ["omega", "Omega: f ≥ c₁·g"], ["theta", "Theta: c₁·g ≤ f ≤ c₂·g"]] }, { key: "c1", label: "c₁ (lower)", value: "1", num: true }, { key: "c2", label: "c₂ (upper)", value: "4", num: true }, { key: "N", label: "check up to N", value: "12", num: true }],
+  random: function () { return [{ f: "5n^3 + 3n^2 + 7n + 10", g: "n3", nt: "O", c1: "5", c2: "6" }, { f: "3n + 2", g: "n", nt: "O", c1: "3", c2: "4" }, { f: "n^2 + 10n", g: "n2", nt: "omega", c1: "1", c2: "2" }, { f: "n log n + 5n", g: "nlogn", nt: "theta", c1: "1", c2: "6" }, { f: "2^n + n^2", g: "2n", nt: "theta", c1: "1", c2: "2" }, { f: "10n + 50", g: "n2", nt: "O", c1: "1", c2: "1" }][rint(0, 5)]; },
+  tasks: ["Prove 5n³ + 3n² + 7n + 10 = O(n³): find the n₀ for c = 6 (the notes give n₀ = 5).", "For 4n² − 6n + 2 = Θ(n²) with c₁ = 1, c₂ = 4, why does n = 1 fail?", "Try to show n² = O(n) with any c: what happens as N grows?", "Show that 3n + 2 = Ω(n) with c₁ = 3.", "Why is 2ⁿ not O(n³)? Increase N and watch."],
+  code: ["Big-O:  f(n) = O(g(n))  iff  ∃ c, n₀ > 0: f(n) ≤ c·g(n) for all n ≥ n₀   (upper bound)", "Omega:  f(n) = Ω(g(n))  iff  ∃ c, n₀ > 0: f(n) ≥ c·g(n) for all n ≥ n₀   (lower bound)", "Theta:  f(n) = Θ(g(n))  iff  ∃ c₁, c₂, n₀ > 0: c₁·g(n) ≤ f(n) ≤ c₂·g(n)   (tight bound)", "for n = 1 … N: check the inequality", "n₀ = the first n after which every check passes"],
+  run: function (inp) {
+    var f = parseFn(inp.f), G = G_FUNCS[inp.g] || G_FUNCS.n, g = G[1], nt = inp.nt, c1 = Number(inp.c1), c2 = Number(inp.c2), N = clamp(parseInt(inp.N, 10) || 12, 4, 60), T = new Tracer();
+    if (!(c1 > 0) && nt !== "O") throw new Error("c₁ must be a positive number");
+    if (!(c2 > 0) && nt !== "omega") throw new Error("c₂ must be a positive number");
+    var line = nt === "O" ? 0 : nt === "omega" ? 1 : 2, rows = [], ok = [];
+    var lab = nt === "O" ? "f(n) ≤ " + c2 + "·" + G[0] : nt === "omega" ? "f(n) ≥ " + c1 + "·" + G[0] : c1 + "·" + G[0] + " ≤ f(n) ≤ " + c2 + "·" + G[0];
+    var S = function (n) { return { upto: n, ok: ok.slice(), rows: rows.slice(-6) }; };
+    T.snap(line, "Claim: f(n) = " + (nt === "O" ? "O" : nt === "omega" ? "Ω" : "Θ") + "(" + G[0] + "). Check " + lab + " for n = 1 … " + N + ".", S(0));
+    for (var n = 1; n <= N; n++) {
+      var fv = f(n), gv = g(n), lo = c1 * gv, hi = c2 * gv;
+      if (!isFinite(fv)) throw new Error("f(" + n + ") is not a finite number");
+      var good = nt === "O" ? fv <= hi + 1e-9 : nt === "omega" ? fv >= lo - 1e-9 : (fv >= lo - 1e-9 && fv <= hi + 1e-9);
+      ok.push(good);
+      rows.push([n, fmtNum(fv), nt === "O" ? "–" : fmtNum(lo), nt === "omega" ? "–" : fmtNum(hi), { v: good ? "✓" : "✗", cls: good ? "is-ok" : "is-bad" }]);
+      T.snap(3, "n = " + n + ": f(n) = " + fmtNum(fv) + (nt !== "O" ? ", c₁·g = " + fmtNum(lo) : "") + (nt !== "omega" ? ", c₂·g = " + fmtNum(hi) : "") + (good ? ": holds." : ": fails."), S(n));
+    }
+    var n0 = -1; for (var k = N; k >= 1; k--) { if (ok[k - 1]) n0 = k; else break; }
+    var big = 1e6, ratio = f(big) / g(big);
+    var verdict;
+    if (n0 > 0 && n0 <= N - 2) verdict = "Holds for every n from n₀ = " + n0 + " to " + N + ". So f(n) = " + (nt === "O" ? "O" : nt === "omega" ? "Ω" : "Θ") + "(" + G[0] + ") with " + (nt === "O" ? "c = " + c2 : nt === "omega" ? "c = " + c1 : "c₁ = " + c1 + ", c₂ = " + c2) + ", n₀ = " + n0 + ".";
+    else verdict = "No n₀ found up to N = " + N + " with these constants. f(n)/g(n) at n = 10⁶ is about " + fmtNum(ratio) + ": " + (ratio > 1e5 ? "f grows faster than g, so no c can make f = O(g)." : ratio < 1e-5 ? "f grows slower than g, so no c can make f = Ω(g)." : "try constants on either side of this ratio, or a larger N.");
+    T.snap(4, verdict, S(N));
+    T.frames[T.frames.length - 1].tone = n0 > 0 && n0 <= N - 2 ? "good" : "bad";
+    return { frames: T.frames, ctx: { f: f, g: g, gname: G[0], nt: nt, c1: c1, c2: c2, N: N } };
+  },
+  render: function (st, cx0) {
+    var fr = Object.assign({}, cx0, st);
+    var W = 440, H = 230, pl = 46, pb = 26, N = fr.N, ys = [];
+    for (var n = 1; n <= N; n++) { ys.push(fr.f(n)); if (fr.nt !== "O") ys.push(fr.c1 * fr.g(n)); if (fr.nt !== "omega") ys.push(fr.c2 * fr.g(n)); }
+    var ymax = Math.max.apply(null, ys.filter(isFinite).concat([1])), ymin = Math.min.apply(null, ys.filter(isFinite).concat([0]));
+    var X = function (v) { return pl + (W - pl - 12) * (v - 1) / Math.max(1, N - 1); }, Y = function (v) { return H - pb - (H - pb - 10) * (v - ymin) / Math.max(1e-9, ymax - ymin); };
+    var path = function (fn) { var d = ""; for (var k = 1; k <= N; k++) d += (k > 1 ? "L" : "M") + X(k).toFixed(1) + "," + Y(fn(k)).toFixed(1); return d; };
+    var s = svgOpen(W, H);
+    var n0 = -1; for (var k = fr.ok.length; k >= 1; k--) { if (fr.ok[k - 1]) n0 = k; else break; }
+    if (fr.upto === N && n0 > 0) s += '<rect class="sv-n0zone" x="' + X(n0) + '" y="8" width="' + (X(N) - X(n0)) + '" height="' + (H - pb - 8) + '"/>' + svgText(X(n0) + 3, 16, "n ≥ n₀ = " + n0, "sv-axislab", "start");
+    s += svgLine(pl, H - pb, W - 8, H - pb, "sv-axis") + svgLine(pl, 8, pl, H - pb, "sv-axis");
+    for (var t = 1; t <= N; t += Math.max(1, Math.round(N / 10))) s += svgText(X(t), H - pb + 10, t, "sv-tick");
+    s += svgText(pl - 4, Y(ymax), fmtNum(ymax), "sv-tick", "end") + svgText(pl - 4, Y(ymin), fmtNum(ymin), "sv-tick", "end");
+    if (fr.nt !== "omega") s += '<path d="' + path(function (v) { return fr.c2 * fr.g(v); }) + '" class="sv-curve sv-c6"/>' + svgText(W - 10, Math.max(12, Y(fr.c2 * fr.g(N)) - 8), "c₂·" + fr.gname, "sv-curvelab sv-c6", "end");
+    if (fr.nt !== "O") s += '<path d="' + path(function (v) { return fr.c1 * fr.g(v); }) + '" class="sv-curve sv-c1"/>' + svgText(W - 10, Math.min(H - pb - 4, Y(fr.c1 * fr.g(N)) + 10), "c₁·" + fr.gname, "sv-curvelab sv-c1", "end");
+    s += '<path d="' + path(fr.f) + '" class="sv-curve sv-c3"/>' + svgText(W - 10, Y(fr.f(N)) - 2, "f(n)", "sv-curvelab sv-c3", "end");
+    if (fr.upto > 0) { var cx = X(fr.upto), cy = Y(fr.f(fr.upto)); s += svgLine(cx, 8, cx, H - pb, "sv-edge is-faint") + '<circle cx="' + cx + '" cy="' + cy + '" r="5" class="sv-dot ' + (fr.ok[fr.upto - 1] ? "is-ok" : "is-bad") + '"/>'; }
+    s += "</svg>";
+    return s + tableHTML(["n", "f(n)", "c₁·g(n)", "c₂·g(n)", "holds?"], fr.rows);
+  }
+});
+
+/* ---------- 13. flash cards ---------- */
+var CARDS = [
+  ["basics", "Data", "Raw facts or figures with no meaning on their own (25, Ram, 5.8). Processed data in context is information.", "Data is the raw rice; information is the cooked meal."],
+  ["basics", "Data structure", "A particular way of storing and organising data in memory so that it can be accessed and changed efficiently.", "Same books, different shelf: the arrangement decides how fast you find one."],
+  ["basics", "Abstract Data Type (ADT)", "A mathematical model of a data type defined by its values and operations (and their rules) only: it says WHAT, never HOW.", "ADT = the menu card; the data structure = the kitchen."],
+  ["linear", "Stack", "An ordered collection in which every insertion (push) and deletion (pop) happens at one end, the top. Last In, First Out (LIFO).", "A pile of plates: take from the top."],
+  ["linear", "Queue", "An ordered collection with insertion at the rear and deletion at the front. First In, First Out (FIFO).", "The bank queue: first come, first served."],
+  ["linear", "List", "A finite, ordered sequence of zero or more items L = (a1, a2, …, an); items can be inserted or deleted at any position.", "A shopping list: add or strike out anywhere."],
+  ["linear", "Linked list", "A linear collection of nodes where the order is given by pointers: each node holds data and the address of the next node; head points to the first.", "A treasure hunt: each clue tells you where the next one is."],
+  ["linear", "Singly linked list", "Each node has one link, next; the last node's next is NULL. Walk in one direction only.", "One-way street."],
+  ["linear", "Doubly linked list", "Each node has two links, prev and next, so the list can be walked both ways; first prev and last next are NULL.", "Two-way street."],
+  ["linear", "Circular linked list", "The last node points back to the first instead of NULL, so a walk can start anywhere and goes round.", "A ring road: no dead end."],
+  ["trees", "Tree", "A finite set of one or more nodes with one special node, the root; the remaining nodes are partitioned into disjoint subtrees of the root.", "A family tree turned upside down."],
+  ["trees", "Root", "The only node with no parent.", "The great-grandfather at the top."],
+  ["trees", "Leaf", "A node with no children (degree 0); also called a terminal node.", "Leaves are at the ends of the branches."],
+  ["trees", "Parent (father)", "If there is an edge from X down to Y, X is the parent (father) of Y.", "One step up."],
+  ["trees", "Child (son)", "Y is a child (son) of X if X is its parent.", "One step down."],
+  ["trees", "Sibling (brother)", "Nodes that have the same parent.", "Brothers share a father."],
+  ["trees", "Depth", "Number of edges on the path from the root down to the node; depth(root) = 0.", "Depth: measured from the top, down to you."],
+  ["trees", "Height", "Number of edges on the longest path from the node down to a leaf; height(leaf) = 0; height of the tree = height of the root.", "Height: measured from you, down to the deepest leaf."],
+  ["trees", "Level", "The root is on level 0; the children of a node on level i are on level i + 1. Level = depth.", "Floors of a building, ground floor = 0."],
+  ["trees", "Degree", "Degree of a node = number of its children; degree of a tree = the largest node degree.", "How many sons does he have?"],
+  ["trees", "Binary tree", "A tree in which every node has at most two children, called the left child and the right child.", "Bi = two."],
+  ["trees", "Full / complete / perfect", "Full: every node has 0 or 2 children. Complete: all levels full except possibly the last, filled from the left. Perfect: all levels completely full.", "Full = no single child; complete = no gap; perfect = no missing node."],
+  ["trees", "Binary search tree", "A binary tree where every key in the left subtree is smaller and every key in the right subtree is larger than the node's key.", "Smaller go left, larger go right."],
+  ["trees", "AVL tree", "A height-balanced BST: at every node the heights of the two subtrees differ by at most 1 (balance factor −1, 0 or +1).", "AVL = Always Very Level."],
+  ["trees", "Heap", "A complete binary tree where every parent is ≥ its children (max-heap) or ≤ its children (min-heap).", "The boss is always on top."],
+  ["graph", "Graph", "G = (V, E): a finite non-empty set V of vertices and a set E of edges, each edge a pair of vertices.", "A road map: towns and roads."],
+  ["graph", "Directed / undirected", "Undirected edge (u, v) = (v, u). Directed edge ⟨u, v⟩ goes from u (tail) to v (head) only.", "Two-way road vs one-way road."],
+  ["graph", "Path and cycle", "Path: a sequence of vertices joined by edges; its length is the number of edges. Cycle: a path that returns to its start without repeating an edge.", "A trip vs a round trip."],
+  ["ssh", "Sorting", "Arranging the records of a file in increasing or decreasing order of a key.", "Arranging students by roll number."],
+  ["ssh", "Searching", "Finding the location of the record with a given key, or reporting that it is absent.", "Finding Ram's phone number in the contact list."],
+  ["ssh", "Hashing", "Computing the address of a record directly from its key with a hash function H(K), so a search takes about one probe.", "Room number = last two digits of the roll number."],
+  ["ssh", "Collision", "Two different keys hash to the same address; resolved by open addressing (linear, quadratic, double hashing) or by chaining.", "Two students given the same room."],
+  ["notation", "Big-O", "f(n) = O(g(n)) iff there exist positive constants c and n₀ with f(n) ≤ c·g(n) for all n ≥ n₀. An upper bound.", "O = at most (≤)."],
+  ["notation", "Omega (Ω)", "f(n) = Ω(g(n)) iff there exist positive constants c and n₀ with f(n) ≥ c·g(n) for all n ≥ n₀. A lower bound.", "Ω = at least (≥)."],
+  ["notation", "Theta (Θ)", "f(n) = Θ(g(n)) iff there exist positive c₁, c₂, n₀ with c₁·g(n) ≤ f(n) ≤ c₂·g(n) for all n ≥ n₀. A tight bound.", "Θ = exactly this rate (=), sandwiched."]
+];
+defSim("flashcards", {
+  title: "Flash cards: every definition on this page",
+  sub: "Step shows the term, step again shows the definition and a memory hook. Say the answer aloud before you flip. The dice shuffles.",
+  inputs: [{ key: "deck", label: "Deck", value: "all", options: [["all", "All " + CARDS.length + " cards"], ["basics", "Data, data structure, ADT"], ["linear", "Stack, queue, lists"], ["trees", "Trees"], ["graph", "Graphs"], ["ssh", "Sorting, searching, hashing"], ["notation", "Big-O, Ω, Θ"]] }, { key: "order", label: "Order", value: "page", options: [["page", "Page order"], ["shuffle", "Shuffled"]] }],
+  random: function () { return { order: "shuffle" }; },
+  tasks: ["Go through the whole deck once without flipping early.", "Shuffle and repeat until you get every card right.", "For each tree term, point to an example on Tree T."],
+  code: ["show the term", "recall the definition (aloud or on paper)", "flip: compare with the textbook definition and the memory hook"],
+  run: function (inp) {
+    var deck = CARDS.filter(function (c) { return inp.deck === "all" || c[0] === inp.deck; }).map(function (c) { return c.slice(); });
+    if (!deck.length) throw new Error("empty deck");
+    if (inp.order === "shuffle") for (var i = deck.length - 1; i > 0; i--) { var j = rint(0, i), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+    var T = new Tracer();
+    deck.forEach(function (c, k) {
+      T.snap(1, "Card " + (k + 1) + " of " + deck.length + ": define '" + c[1] + "'.", { c: c, back: false, k: k + 1, n: deck.length });
+      T.snap(2, c[1] + ": " + c[2], { c: c, back: true, k: k + 1, n: deck.length });
+    });
+    return { frames: T.frames };
+  },
+  render: function (f) {
+    return '<div class="sv-fcard' + (f.back ? " is-back" : "") + '"><span class="sv-fcount">' + f.k + " / " + f.n + "</span><b>" + esc(f.c[1]) + "</b>" +
+      (f.back ? "<p>" + esc(f.c[2]) + '</p><p class="sv-fhook">Remember: ' + esc(f.c[3]) + "</p>" : '<p class="sv-fhint">Say the definition, then press Step to flip.</p>') + "</div>";
+  }
+});
+
 /* Unit 1 simulators: memory/pointers, array addressing, sparse matrix, polynomial, growth rates */
 
 /* ---- 1.2 pointers, malloc/calloc/realloc/free, dangling pointer, leak ---- */

@@ -745,3 +745,10 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   .js .reveal { opacity: 1; transform: none; }
   body::after { content: "(c) 2026 Er. Harish Thagunna. All rights reserved."; display: block; margin-top: 2rem; font-size: 10pt; text-align: center; }
 }
+
+/* ---------- home: "Start here" concept strip ---------- */
+.md-typeset ol.concept-strip { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; counter-reset: none; }
+.md-typeset ol.concept-strip li { margin: 0; padding: 0; }
+.md-typeset ol.concept-strip a { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem .4rem .4rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--md-default-fg-color); font-size: .74rem; font-weight: 600; transition: transform .2s, box-shadow .2s, color .2s; }
+.md-typeset ol.concept-strip a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--md-primary-fg-color), var(--shadow-1); color: var(--md-primary-fg-color); }
+.md-typeset ol.concept-strip b { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--grad); color: #fff; font-size: .62rem; }
