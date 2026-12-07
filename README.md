@@ -1,7 +1,9 @@
 # Data Structures and Algorithms (BCACS202)
 
-Visual study notes for BCA Year II, Semester III, by Er. Harish Thagunna.
+Study website for BCACS202 Data Structures and Algorithms, BCA Year II, Semester III,
+by Er. Harish Thagunna.
 
-**Read the site:** https://haristhagunna.github.io/dsa/
+**Open the site:** https://haristhagunna.github.io/dsa/
 
-This repository only holds the published website (branch `gh-pages`). Copyright (c) 2026 Er. Harish Thagunna. All rights reserved.
+This repository holds only the generated website. It is rebuilt automatically from the
+private source; please do not edit it by hand.

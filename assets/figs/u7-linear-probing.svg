@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 340" width="940" role="img" aria-label="Open addressing - linear probing: if the slot is taken, try the next one"><rect x="1" y="1" width="938" height="338" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Open addressing - linear probing: if the slot is taken, try the next one</text>
+<text x="20" y="80" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">insert 25</text>
+<rect x="130" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="155" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="182" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="207" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="234" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="259" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="286" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="311" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="338" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="363" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="390" y="55" width="50" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="415.0" y="78.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<text x="415" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="442" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="467" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<rect x="494" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="519" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="546" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="571" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<rect x="598" y="55" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="623" y="48" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<text x="670" y="80" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">25 mod 10 = 5 → slot 5 free ✓</text>
+<text x="20" y="142" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">insert 35</text>
+<rect x="130" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="182" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="234" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="286" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="338" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="390" y="117" width="50" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="415.0" y="140.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="442" y="117" width="50" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="467.0" y="140.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">35</text>
+<rect x="494" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="546" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="598" y="117" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="670" y="142" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">35 mod 10 = 5 → TAKEN → try 6 ✓</text>
+<text x="20" y="204" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">insert 45</text>
+<rect x="130" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="182" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="234" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="286" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="338" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="390" y="179" width="50" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="415.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="442" y="179" width="50" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="467.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">35</text>
+<rect x="494" y="179" width="50" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="519.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">45</text>
+<rect x="546" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="598" y="179" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="670" y="204" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">45 mod 10 = 5 → 5,6 taken → 7 ✓</text>
+<text x="20" y="266" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">insert 18</text>
+<rect x="130" y="241" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="182" y="241" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="234" y="241" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="286" y="241" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="338" y="241" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="390" y="241" width="50" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="415.0" y="264.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="442" y="241" width="50" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="467.0" y="264.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">35</text>
+<rect x="494" y="241" width="50" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="519.0" y="264.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">45</text>
+<rect x="546" y="241" width="50" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="571.0" y="264.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">18</text>
+<rect x="598" y="241" width="50" height="38" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="670" y="266" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">18 mod 10 = 8 → 8 free ✓</text>
+<text x="470" y="318" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Probe: (H(K) + i) mod m for i = 0,1,2…   Problem: clusters of filled slots grow (primary clustering).</text></svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" role="img" aria-label="Circular queue: the array is bent into a ring"><rect x="1" y="1" width="858" height="418" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="430.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Circular queue: the array is bent into a ring</text>
+<circle cx="200.0" cy="130.0" r="27" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="200.0" y="92.0" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<circle cx="274.2462120245875" cy="160.75378797541254" r="27" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="303.9446968344225" y="135.05530316557753" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<circle cx="305.0" cy="235.0" r="27" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="305.0" y="240.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<text x="347.0" y="239.0" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<circle cx="274.2462120245875" cy="309.24621202458746" r="27" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="274.2462120245875" y="314.64621202458744" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<text x="303.9446968344225" y="342.9446968344225" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<circle cx="200.0" cy="340.0" r="27" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="200.0" y="345.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">31</text>
+<text x="200.0" y="386.0" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<circle cx="125.75378797541252" cy="309.2462120245875" r="27" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="125.75378797541252" y="314.6462120245875" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<text x="96.05530316557753" y="342.9446968344225" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<circle cx="95.0" cy="235.0" r="27" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="53.0" y="239.00000000000003" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<circle cx="125.7537879754125" cy="160.75378797541254" r="27" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="96.05530316557748" y="135.05530316557753" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="356.4" y="229.0" width="53.2" height="22" rx="11" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="383.0" y="244.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<rect x="61.719459042861814" y="358.4005409571382" width="45.76" height="22" rx="11" fill="#ec4899" stroke="#ec4899" stroke-width="0"/>
+<text x="84.59945904286181" y="373.6005409571382" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="200" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MAX = 8</text>
+<rect x="430" y="70" width="400" height="120" rx="10" fill="#fafaff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="630" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The wrap-around trick</text>
+<text x="450" y="128" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">rear  = (rear  + 1) % MAX     on enqueue</text>
+<text x="450" y="155" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">front = (front + 1) % MAX     on dequeue</text>
+<rect x="430" y="215" width="400" height="160" rx="10" fill="#fffdf5" stroke="#d97706" stroke-width="1.5"/>
+<text x="630" y="243" text-anchor="middle" font-size="14" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Full or empty?</text>
+<text x="450" y="272" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">Empty :  count == 0</text>
+<text x="450" y="297" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">Full  :  count == MAX</text>
+<text x="450" y="330" text-anchor="start" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">(or keep one cell unused and test</text>
+<text x="450" y="345" text-anchor="start" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"> (rear+1) % MAX == front)</text></svg>

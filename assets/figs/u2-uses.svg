@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 290" width="780" role="img" aria-label="Where stacks and queues show up"><rect x="1" y="1" width="778" height="288" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="390.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Where stacks and queues show up</text>
+<rect x="40" y="60" width="320" height="190" rx="12" fill="#fafaff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="200" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">STACK (LIFO)</text>
+<text x="70" y="122" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Undo / redo</text>
+<text x="70" y="148" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Browser back button</text>
+<text x="70" y="174" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Function call stack</text>
+<text x="70" y="200" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Bracket matching</text>
+<text x="70" y="226" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Expression evaluation</text>
+<rect x="420" y="60" width="320" height="190" rx="12" fill="#fffafd" stroke="#ec4899" stroke-width="1.5"/>
+<text x="580" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">QUEUE (FIFO)</text>
+<text x="450" y="122" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Printer spooling</text>
+<text x="450" y="148" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• CPU job scheduling</text>
+<text x="450" y="174" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Keyboard buffer</text>
+<text x="450" y="200" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Call-centre waiting line</text>
+<text x="450" y="226" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• Breadth-first search</text></svg>

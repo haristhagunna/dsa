@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" role="img" aria-label="A pointer stores an address, not a value"><rect x="1" y="1" width="698" height="258" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="350.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A pointer stores an address, not a value</text>
+<text x="130" y="62" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">int x = 42;</text>
+<rect x="70" y="80" width="120" height="56" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="130.0" y="115.7" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">42</text>
+<text x="130" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">x</text>
+<text x="130" y="176" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">address 0x1000</text>
+<text x="520" y="62" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">int *p = &amp;x;</text>
+<rect x="460" y="80" width="120" height="56" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="520.0" y="113.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0x1000</text>
+<text x="520" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">p</text>
+<text x="520" y="176" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">address 0x2000</text>
+<path d="M460,100 Q325.0,30.0 190,100" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="190,100 195.4,92.8 199.0,99.7" fill="#ec4899"/>
+<text x="325" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p points to x</text>
+<text x="350" y="232" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">*p = &#x27;go to the address in p&#x27; (42)      &amp;x = &#x27;address of x&#x27; (0x1000)</text></svg>

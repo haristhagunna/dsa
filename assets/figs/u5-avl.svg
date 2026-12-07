@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" role="img" aria-label="AVL rotations: restoring balance (balance factor must stay -1, 0 or +1)"><rect x="1" y="1" width="938" height="518" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">AVL rotations: restoring balance (balance factor must stay -1, 0 or +1)</text>
+<rect x="25" y="50" width="440" height="220" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="245" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">LL imbalance → RIGHT rotation</text>
+<line x1="127" y1="164" x2="85" y2="216" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="169" y1="112" x2="127" y2="164" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="85" cy="216" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="85" y="220.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="127" cy="164" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="127" y="168.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="169" cy="112" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="169" y="116.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<line x1="215" y1="155" x2="275" y2="155" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="275,155 266.9,158.9 266.9,151.1" fill="#4f46e5"/>
+<line x1="367" y1="112" x2="325" y2="164" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="367" y1="112" x2="409" y2="164" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="325" cy="164" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="325" y="168.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="367" cy="112" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="367" y="116.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="409" cy="164" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="409" y="168.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="125" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">unbalanced</text>
+<text x="365" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">balanced</text>
+<rect x="485" y="50" width="440" height="220" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="705" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">RR imbalance → LEFT rotation</text>
+<line x1="587" y1="164" x2="629" y2="216" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="545" y1="112" x2="587" y2="164" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="545" cy="112" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="545" y="116.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="587" cy="164" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="587" y="168.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="629" cy="216" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="629" y="220.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<line x1="675" y1="155" x2="735" y2="155" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="735,155 726.9,158.9 726.9,151.1" fill="#ec4899"/>
+<line x1="827" y1="112" x2="785" y2="164" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="827" y1="112" x2="869" y2="164" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="785" cy="164" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="785" y="168.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="827" cy="112" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="827" y="116.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="869" cy="164" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="869" y="168.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="585" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">unbalanced</text>
+<text x="825" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">balanced</text>
+<rect x="25" y="285" width="440" height="220" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="245" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">LR imbalance → LEFT then RIGHT</text>
+<line x1="85" y1="399" x2="127" y2="451" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="169" y1="347" x2="85" y2="399" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="85" cy="399" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="85" y="403.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="127" cy="451" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="127" y="455.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="169" cy="347" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="169" y="351.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<line x1="215" y1="390" x2="275" y2="390" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="275,390 266.9,393.9 266.9,386.1" fill="#059669"/>
+<line x1="367" y1="347" x2="325" y2="399" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="367" y1="347" x2="409" y2="399" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="325" cy="399" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="325" y="403.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="367" cy="347" r="15" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="367" y="351.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="409" cy="399" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="409" y="403.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="125" y="493" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">unbalanced</text>
+<text x="365" y="493" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">balanced</text>
+<rect x="485" y="285" width="440" height="220" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="705" y="311" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">RL imbalance → RIGHT then LEFT</text>
+<line x1="629" y1="399" x2="587" y2="451" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="545" y1="347" x2="629" y2="399" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="545" cy="347" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="545" y="351.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="587" cy="451" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="587" y="455.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="629" cy="399" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="629" y="403.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<line x1="675" y1="390" x2="735" y2="390" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<polygon points="735,390 726.9,393.9 726.9,386.1" fill="#d97706"/>
+<line x1="827" y1="347" x2="785" y2="399" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="827" y1="347" x2="869" y2="399" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="785" cy="399" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="785" y="403.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="827" cy="347" r="15" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="827" y="351.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="869" cy="399" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="869" y="403.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="585" y="493" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">unbalanced</text>
+<text x="825" y="493" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">balanced</text></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" role="img" aria-label="Header node: a dummy first node that keeps the list from ever being &#x27;empty&#x27;"><rect x="1" y="1" width="858" height="228" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="430.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Header node: a dummy first node that keeps the list from ever being &#x27;empty&#x27;</text>
+<rect x="90" y="80" width="50" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="115.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">#n=3</text>
+<rect x="140" y="80" width="34" height="40" rx="3" fill="#fff" stroke="#d97706" stroke-width="2"/>
+<circle cx="157.0" cy="100" r="4" fill="#d97706"/>
+<text x="130" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">header</text>
+<text x="130" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">(stores count/metadata)</text>
+<line x1="157.0" y1="100" x2="260" y2="100" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="260,100 251.9,103.9 251.9,96.1" fill="#1e1b3a"/>
+<rect x="260" y="80" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="285.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="310" y="80" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="327.0" cy="100" r="4" fill="#4f46e5"/>
+<line x1="327.0" y1="100" x2="400" y2="100" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="400,100 391.9,103.9 391.9,96.1" fill="#1e1b3a"/>
+<rect x="400" y="80" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="425.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="450" y="80" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="467.0" cy="100" r="4" fill="#4f46e5"/>
+<line x1="467.0" y1="100" x2="540" y2="100" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="540,100 531.9,103.9 531.9,96.1" fill="#1e1b3a"/>
+<rect x="540" y="80" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="565.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="590" y="80" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="607.0" cy="100" r="4" fill="#4f46e5"/>
+<text x="690" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="430" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Insert/delete at the front is now the same code as anywhere else - no special case.</text></svg>

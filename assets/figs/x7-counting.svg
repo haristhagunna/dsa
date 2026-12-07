@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" role="img" aria-label="Counting sort: count occurrences, prefix-sum the counts, place items"><rect x="1" y="1" width="898" height="358" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Counting sort: count occurrences, prefix-sum the counts, place items</text>
+<text x="450" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">Input A = 2 5 3 0 2 3 0 3   (values 0..5)</text>
+<text x="30" y="110" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">count[v]</text>
+<text x="30" y="170" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">prefix sums</text>
+<text x="30" y="230" text-anchor="start" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">output</text>
+<text x="225" y="82" text-anchor="middle" font-size="10" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">value 0</text>
+<rect x="190" y="90" width="70" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="225.0" y="114.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="190" y="150" width="70" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="225.0" y="174.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="305" y="82" text-anchor="middle" font-size="10" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">value 1</text>
+<rect x="270" y="90" width="70" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="305.0" y="114.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="270" y="150" width="70" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="305.0" y="174.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="385" y="82" text-anchor="middle" font-size="10" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">value 2</text>
+<rect x="350" y="90" width="70" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="385.0" y="114.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="350" y="150" width="70" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="385.0" y="174.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="465" y="82" text-anchor="middle" font-size="10" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">value 3</text>
+<rect x="430" y="90" width="70" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="465.0" y="114.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="430" y="150" width="70" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="465.0" y="174.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<text x="545" y="82" text-anchor="middle" font-size="10" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">value 4</text>
+<rect x="510" y="90" width="70" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="545.0" y="114.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="510" y="150" width="70" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="545.0" y="174.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<text x="625" y="82" text-anchor="middle" font-size="10" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">value 5</text>
+<rect x="590" y="90" width="70" height="38" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="625.0" y="114.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="590" y="150" width="70" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="625.0" y="174.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<rect x="190" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="219.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="252" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="281.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="314" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="343.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="376" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="405.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="438" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="467.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="500" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="529.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="562" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="591.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="624" y="210" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="653.0" y="234.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<text x="450" y="300" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">prefix[v] = how many items are ≤ v  → tells where the last v belongs.   Scan input RIGHT to LEFT for stability.</text>
+<text x="450" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Time O(n + k), space O(k).  Not comparison-based, so it can beat the n log n bound.</text></svg>

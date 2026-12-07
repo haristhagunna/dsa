@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" width="940" role="img" aria-label="Topological sort (Kahn): repeatedly remove a vertex with in-degree 0"><rect x="1" y="1" width="938" height="418" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Topological sort (Kahn): repeatedly remove a vertex with in-degree 0</text>
+<line x1="99.4878239138924" y1="115.50280986602483" x2="188.56339369471837" y2="94.94690914737268" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="188.56339369471837,94.94690914737268 181.5,100.6 179.8,93.0" fill="#94a3b8"/>
+<line x1="97.60942199844351" y1="129.48199646070034" x2="190.62963580171214" y2="179.56980389322962" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="190.62963580171214,179.56980389322962 181.6,179.2 185.4,172.3" fill="#94a3b8"/>
+<line x1="229.5560482815482" y1="94.19058177461747" x2="328.488346890297" y2="115.39036004792078" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="328.488346890297,115.39036004792078 319.7,117.5 321.4,109.9" fill="#94a3b8"/>
+<line x1="227.88854381999832" y1="181.05572809000085" x2="330.32260179800187" y2="129.83869910099907" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="330.32260179800187,129.83869910099907 324.8,137.0 321.3,130.0" fill="#94a3b8"/>
+<line x1="229.5560482815482" y1="194.19058177461747" x2="328.488346890297" y2="215.39036004792078" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="328.488346890297,215.39036004792078 319.7,217.5 321.4,209.9" fill="#94a3b8"/>
+<line x1="350.0" y1="140.0" x2="350.0" y2="198.0" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="350.0,198.0 346.1,189.9 353.9,189.9" fill="#94a3b8"/>
+<circle cx="80" cy="120" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="80" y="125.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="210" cy="90" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="210" y="95.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="210" cy="190" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="210" y="195.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="350" cy="120" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="350" y="125.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<circle cx="350" cy="220" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="350" y="225.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">E</text>
+<rect x="430" y="60" width="480" height="250" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="440" y="86" text-anchor="start" font-size="11" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Step</text>
+<text x="500" y="86" text-anchor="start" font-size="11" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">remove</text>
+<text x="600" y="86" text-anchor="start" font-size="11" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">in-degrees after (A B C D E)</text>
+<text x="830" y="86" text-anchor="start" font-size="11" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">output</text>
+<text x="440" y="116" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="500" y="116" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">–</text>
+<text x="600" y="116" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0 1 1 2 2</text>
+<text x="830" y="116" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace"></text>
+<text x="440" y="146" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<text x="500" y="146" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A</text>
+<text x="600" y="146" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">– 0 0 2 2</text>
+<text x="830" y="146" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A</text>
+<text x="440" y="176" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="500" y="176" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">B</text>
+<text x="600" y="176" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">– – 0 1 2</text>
+<text x="830" y="176" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A B</text>
+<text x="440" y="206" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="500" y="206" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">C</text>
+<text x="600" y="206" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">– – – 0 1</text>
+<text x="830" y="206" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A B C</text>
+<text x="440" y="236" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="500" y="236" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">D</text>
+<text x="600" y="236" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">– – – – 0</text>
+<text x="830" y="236" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A B C D</text>
+<text x="440" y="266" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<text x="500" y="266" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">E</text>
+<text x="600" y="266" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">– – – – –</text>
+<text x="830" y="266" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A B C D E</text>
+<text x="470" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Order A B C D E  (another valid one: A C B D E).  A DAG may have MANY topological orders.</text>
+<text x="470" y="376" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">If some vertices never reach in-degree 0 there is a CYCLE → no topological order exists.</text>
+<text x="470" y="400" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Uses: course prerequisites, build systems (make), task scheduling.</text></svg>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Unit 2 slides · BCACS202</title>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div class="deck" id="deck" tabindex="0" aria-roledescription="slide deck">
+<section class="slide s-title"><p class="kicker">BCACS202 Data Structures and Algorithms</p><h1>Unit 2</h1><h2>Linear Data Structures: Stacks and Queues</h2><p class="sub">6 lecture hours · Er. Harish Thagunna</p><p class="hint">Use ← → or swipe. Press F for full screen.</p></section>
+<section class="slide"><h2>In this unit</h2><ol><li><b>2.1</b> The stack as an ADT</li><li><b>2.2</b> Stack applications: infix, prefix, postfix</li><li><b>2.3</b> The queue as an ADT</li><li><b>2.4</b> Linear, circular and priority queues</li></ol></section>
+<section class="slide s-section"><p class="kicker">Unit 2</p><h2>2.1 The stack as an ADT</h2><p class="sub">Syllabus 2.1</p></section>
+<section class="slide"><h2>2.1.1 Definition, properties and structural examples</h2><p><b>Definition (Tenenbaum).</b> A stack is an ordered collection of items into which new items may be inserted and from which items may be deleted at one end, called the <i>top</i> of the stack.</p><ul><li><b>Linear order.</b> Elements form a sequence a1, a2, ..., an, where a1 is the bottom and an is the top.</li><li><b>Single access point.</b> Only the top element an can be read or removed; a1 to a(n-1) are hidden.</li><li><b>LIFO removal.</b> If x is pushed after y and both are still in the stack, x is popped before y.</li><li><b>Dynamic size.</b> The number of elements n changes with every push (n + 1) and pop (n - 1); n = 0 is the empty stack.</li></ul><div class="key"><b>Key concept</b> A stack is defined by its <i>access discipline</i>, not by its storage. Whether the elements sit in an array or in linked nodes, a structure is a stack only if insertion and deletion are both restricted to the same single end.</div></section>
+<section class="slide"><h2>2.1.2 Basic stack operations: the ADT view</h2><p>An Abstract Data Type (ADT) specifies <i>what</i> operations do, never <i>how</i>. Following Horowitz &amp; Sahni, the stack ADT is written as a set of objects plus functions with their pre-conditions and results.</p><div class="key"><b>Key concept</b> <code>stackTop</code> is equivalent to a <code>pop</code> followed by a <code>push</code> of the same value. It is provided as one operation because it is cheaper and cannot fail half-way.</div></section>
+<section class="slide"><h2>2.1.3 Stack representations: static array vs dynamically allocated array</h2><p><b>Static array representation.</b> The stack is a structure holding a fixed array <code>items[MAX]</code> and an integer <code>top</code>. MAX is a compile-time constant, so the storage size is fixed for the whole run. If the structure is a local variable it lives in the function's stack frame; if global, in the data segment.</p><div class="key"><b>Key concept</b> Doubling (multiplying capacity by a constant factor) is what makes the dynamic push O(1) amortized. Growing by a fixed amount, for example +10 slots each time, makes n pushes cost O(n squared) in total.</div></section>
+<section class="slide"><h2>2.1.4 Handling boundaries: overflow and underflow</h2><p>A boundary is a state where one more operation of a given kind is illegal.</p><ul><li>Initialise <code>top = -1</code> before any operation (create/init function).</li><li>Test the boundary <i>before</i> changing <code>top</code>, never after.</li><li>Return a status (1 success, 0 failure) and pass the popped value through a pointer parameter, so that no data value is wasted as an error code.</li><li>In a dynamic stack, check every <code>malloc</code>/<code>realloc</code> result for NULL and keep the old pointer until the new one is known to be valid.</li></ul></section>
+<section class="slide s-fig"><h2>Figure 2.1-5 Structural examples of LIFO</h2><figure><img src="../assets/notes/unit2-part1/figure-2.1-5.svg" alt="Figure 2.1-5 Structural examples of LIFO" loading="lazy"><figcaption>Figure 2.1-5. Structural examples of a stack: plate dispenser, browser Back button, undo/redo and the function call stack all add and remove at one end only. (2.1.1)</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.1-1 Stack LIFO anatomy and operations</h2><figure><img src="../assets/notes/unit2-part1/figure-2.1-1.svg" alt="Figure 2.1-1 Stack LIFO anatomy and operations" loading="lazy"><figcaption>Figure 2.1-1. Stack LIFO anatomy and operations: top rises by one on each push, is unchanged by peek, and falls by one on pop; 30, the last value in, is the first value out. (2.1.1 / 2.1.2)</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.1-3 Static vs dynamic array stack</h2><figure><img src="../assets/notes/unit2-part1/figure-2.1-3.svg" alt="Figure 2.1-3 Static vs dynamic array stack" loading="lazy"><figcaption>Figure 2.1-3. Static vs dynamic array stack: the static stack is one fixed 20-byte object; the dynamic stack is a 16-byte header whose data pointer moves to a block twice as large each time the stack fills. (2.1.3)</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.1-2 Underflow vs overflow</h2><figure><img src="../assets/notes/unit2-part1/figure-2.1-2.svg" alt="Figure 2.1-2 Underflow vs overflow" loading="lazy"><figcaption>Figure 2.1-2. Underflow vs overflow: underflow is tested with top == -1 before pop; overflow with top == MAX - 1 before push. The dashed red slots are the out-of-bounds cells an unchecked call would touch. (2.1.4)</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.1-4 Two stacks in one array</h2><figure><img src="../assets/notes/unit2-part1/figure-2.1-4.svg" alt="Figure 2.1-4 Two stacks in one array" loading="lazy"><figcaption>Figure 2.1-4. Two stacks in one array: both stacks share all MAX cells, so neither overflows while any cell is free; the only full condition is top1 + 1 == top2. (2.1.4)</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When asked for "real-life examples", give one physical example (plates, books) and one computing example (call stack, undo, browser Back). Examiners award marks for linking the example to the LIFO rule in one sentence.</li><li>The run-time <i>call stack</i> overflow ("stack overflow" from infinite recursion) is the same idea at the operating-system level: each call pushes a frame, and the fixed-size call stack eventually becomes full.</li><li>In PUSH the order is <i>increment, then store</i>; in POP it is <i>read, then decrement</i>. Reversing either order is the most common error marked down in university answer scripts.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Statement of <code>push</code> (Program 4.1)</th>
+<th>Steps when not full</th>
+<th>Steps when full (overflow)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if (isFull(s))</code> (call + comparison)</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>printf("STACK OVERFLOW...")</code></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>return 0;</code></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>s-&gt;top = s-&gt;top + 1;</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>s-&gt;items[s-&gt;top] = value;</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>return 1;</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>4</strong></td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is a stack, and why is it called a LIFO structure?</dt><dd>A stack is an ordered list in which insertions (push) and deletions (pop) are made at one end only, the top. The element inserted last is the one at the top, so it is the first to be removed: Last-In, First-Out.</dd><dt>What is the difference between pop() and stackTop()/peek()?</dt><dd>Both return the top element and both need a non-empty stack. pop also removes it (top decreases by 1); stackTop only reads it and leaves top unchanged. stackTop is logically a pop followed by a push of the same value.</dd><dt>State the overflow and underflow conditions for an array stack, and say which is a programming error.</dt><dd>Overflow: a push when top == MAX - 1. Underflow: a pop or stackTop when top == -1. Underflow usually signals a logic error (more removals than insertions), whereas overflow is a capacity limit that a dynamic stack can …</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 2</p><h2>2.2 Stack applications: infix, prefix, postfix</h2><p class="sub">Syllabus 2.2</p></section>
+<section class="slide"><h2>2.2.1 Infix, prefix and postfix expressions</h2><p>An <b>arithmetic expression</b> is a well-formed string of operands (variables or constants), binary operators and, optionally, brackets. The three notations differ only in where each binary operator is written relative to its two operands.</p><ul><li><b>No brackets.</b> Grouping is encoded by position. <code>(A + B) <i> C</code> and <code>A + (B </i> C)</code> become <code>A B + C <i></code> and <code>A B C </i> +</code>; no symbol has to be matched.</li><li><b>No precedence or associativity ambiguity.</b> The order of operations is exactly the order in which operators appear (postfix) or the reverse of it …</li><li><b>One linear scan.</b> A postfix string is evaluated in a single left-to-right pass with one operand stack, in Θ(n) time. Infix evaluation needs either …</li><li><b>Direct code generation.</b> Postfix order is the instruction order of a stack machine: <code>A B + C *</code> maps to <code>PUSH A; PUSH B; ADD; PUSH C; MUL</code>.</li></ul><div class="key"><b>Key concept</b> Infix needs three extra pieces of information to be read correctly: brackets, a precedence table and associativity rules. Postfix and prefix carry all of that information in the order of the symbols themselves.</div></section>
+<section class="slide"><h2>2.2.2 Evaluation of arithmetic expressions using a stack</h2><p>A postfix expression is evaluated by one left-to-right scan with an <b>operand stack</b>. An operand is pushed. An operator needs the two most recent unconsumed values, and those are exactly the top two stack entries, because the most recently produced value must be consumed first (LIFO).</p><div class="key"><b>Key concept</b> In postfix, the second pop is the left operand. In prefix, the first pop is the left operand. The computation is always <code>left op right</code>; only the pop that delivers "left" changes.</div></section>
+<section class="slide"><h2>2.2.3 Conversion algorithms</h2><p><b>Infix to postfix (operator-stack method, Dijkstra's shunting idea).</b> Operands are already in the right order for postfix, so they go straight to the output. An operator cannot be output when it is read, because its right operand has not been seen yet; it waits on an <b>operator stack</b>.</p><ul><li>Left-associative (<code><i> / % + -</code>): on equal precedence the </i>older* operator on the stack is popped first, so <code>A - B + C</code> gives <code>A B - C +</code> (the <code>-</code> is …</li><li>Right-associative (<code>^</code>): on equal precedence the older <code>^</code> stays, the new one is pushed on top of it and will be popped first, so <code>A ^ B ^ C</code> gives …</li><li>Reverse the infix string and swap every <code>(</code> with <code>)</code>.</li><li>Convert the result to postfix with a <b>modified</b> rule for equal precedence.</li></ul></section>
+<section class="slide s-fig"><h2>Figure 2.2-1 Expression notations and the expression tree</h2><figure><img src="../assets/notes/unit2-part2/figure-2.2-1.svg" alt="Figure 2.2-1 Expression notations and the expression tree" loading="lazy"><figcaption>Figure 2.2-1 One expression tree, three notations. Preorder, inorder and postorder walks of the tree for (A + B) <i> (C - D) give </i> + A B - C D, (A + B) <i> (C - D) and A B + C D - </i>. Operands keep their order; only operators move, and only infix needs brackets.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.2-2 Operator precedence and associativity tower</h2><figure><img src="../assets/notes/unit2-part2/figure-2.2-2.svg" alt="Figure 2.2-2 Operator precedence and associativity tower" loading="lazy"><figcaption>Figure 2.2-2 Operator precedence and associativity tower, with the stack push/pop decision table. The two equal-precedence rows of the table are the only place associativity enters the conversion algorithms; for infix to prefix those two rows swap.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.2-4 Postfix evaluation stack snapshots</h2><figure><img src="../assets/notes/unit2-part2/figure-2.2-4.svg" alt="Figure 2.2-4 Postfix evaluation stack snapshots" loading="lazy"><figcaption>Figure 2.2-4 Postfix evaluation stack snapshots. Fifteen tokens, fifteen stack frames for 6 2 3 + - 3 8 2 / + * 2 ^ 3 +. The deepest stack is 4 values at token 8; every operator shrinks the stack by one; the single value left, 52, is the answer.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.2-3 Infix to postfix stack pipeline</h2><figure><img src="../assets/notes/unit2-part2/figure-2.2-3.svg" alt="Figure 2.2-3 Infix to postfix stack pipeline" loading="lazy"><figcaption>Figure 2.2-3 Infix to postfix stack pipeline. Operands go straight to the output; '(' and operators wait on the stack; ')' and arrivals of lower or equal precedence pop operators to the output. A <i> ( B + C ) - D becomes A B C + </i> D -.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When an examiner writes <code>A ^ B ^ C</code> they expect the right-associative answer: postfix <code>A B C ^ ^</code>, prefix <code>^ A ^ B C</code>. Writing <code>A B ^ C ^</code> loses the marks for that step.</li><li>Write the two comment lines "first pop = right operand" (postfix) and "first pop = left operand" (prefix) in the algorithm itself. Examiners look for exactly this distinction.</li><li>For the "is infix-to-postfix O(n²) because of the nested while loop?" question, answer with the push/pop argument: each symbol is pushed at most once and popped at most once, so the total inner-loop work over the whole scan is at most n.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Work item</th>
+<th>Count</th>
+<th>Cost each</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan a token, classify it</td>
+<td>n</td>
+<td>c1</td>
+<td>c1 n</td>
+</tr>
+<tr>
+<td>Push an operand</td>
+<td>p = (n + 1)/2</td>
+<td>c2</td>
+<td>c2 (n + 1)/2</td>
+</tr>
+<tr>
+<td>Pop two values, compute, push result</td>
+<td>q = (n - 1)/2</td>
+<td>3 c2 + c3</td>
+<td>(3 c2 + c3)(n - 1)/2</td>
+</tr>
+<tr>
+<td>Final pop and validity check</td>
+<td>1</td>
+<td>c4</td>
+<td>c4</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why is postfix notation called parenthesis-free, and why do compilers use it?</dt><dd>In postfix each operator follows its two operands, so the grouping is fixed by position and no brackets or precedence table are needed.</dd><dt>In evaluating postfix <code>8 2 /</code>, which value is the divisor and why?</dt><dd>The first value popped, 2, is the divisor (right operand), because 8 was pushed earlier and lies below it. The result is 8 / 2 = 4. In prefix <code>/ 8 2</code>, scanned right to left, the first pop is 8, the dividend.</dd><dt>What do you do with a <code>(</code> and a <code>)</code> during infix-to-postfix conversion?</dt><dd><code>(</code> is always pushed and is never popped by an operator, because its in-stack precedence is 0. On <code>)</code>, operators are popped to the output until the matching <code>(</code>, which is then popped and discarded;</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 2</p><h2>2.3 The queue as an ADT</h2><p class="sub">Syllabus 2.3</p></section>
+<section class="slide"><h2>2.3.1 Definition, properties and standard operations</h2><p><b>Definition (Tenenbaum).</b> A queue is an ordered collection of items from which items may be deleted at one end, called the <b>front</b> of the queue, and into which items may be inserted at the other end, called the <b>rear</b> of the queue.</p><ul><li>A line at a railway ticket counter: a new passenger joins at the back, the counter serves the person at the front.</li><li>A printer spooler: documents print in the order they were sent.</li><li>CPU scheduling (first-come first-served), keyboard buffers, and packets waiting in a network router.</li><li>Breadth-first search of a graph (Unit 6) visits vertices in the order they were discovered, using a queue.</li></ul><div class="key"><b>Key concept</b> A queue is a stack with its two ends separated. A stack inserts and deletes at the same end (LIFO); a queue inserts at the rear and deletes at the front (FIFO). Elements leave in exactly the order in which they arrived.</div></section>
+<section class="slide"><h2>2.3.2 Queue boundaries: Overflow and Underflow conditions</h2><p>Every bounded queue has two boundaries, and each operation must test its own boundary <b>before</b> it changes anything.</p><ul><li><b>Overflow</b> is an attempt to <b>enqueue</b> into a queue that cannot accept another element. In a linear array queue this is detected by `rear == MAX - …</li><li><b>Underflow</b> is an attempt to <b>dequeue</b> (or peek) from a queue that holds no element. It is detected by <code>front == -1</code> (equivalently, count == 0).</li></ul><div class="key"><b>Key concept</b> Underflow is frequently a normal event, not a bug: a "process until the queue is empty" loop stops exactly when dequeue reports underflow. Overflow is a capacity problem: the item being inserted is lost unless the program grows the storage.</div></section>
+<section class="slide s-fig"><h2>Figure 2.3-1 Queue anatomy and front/rear movement</h2><figure><img src="../assets/notes/unit2-part3/figure-2.3-1.svg" alt="Figure 2.3-1 Queue anatomy and front/rear movement" loading="lazy"><figcaption>Figure 2.3-1. Queue anatomy. Enqueue moves only rear, dequeue moves only front, so both indices travel left to right. After ENQ 10, 20, 30, DEQ, ENQ 40 the queue holds 20 30 40 with front = 1, rear = 3, count = 3.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.3-3 Static versus dynamic queue structures</h2><figure><img src="../assets/notes/unit2-part3/figure-2.3-3.svg" alt="Figure 2.3-3 Static versus dynamic queue structures" loading="lazy"><figcaption>Figure 2.3-3. Static versus dynamic queue structures. The static queue packs a 5-int array and two indices into 28 bytes. The dynamic header is 24 bytes (8-byte pointer, three ints, 4 bytes padding) and points to a heap block that realloc() can double, so over</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.3-2 Overflow and underflow boundaries</h2><figure><img src="../assets/notes/unit2-part3/figure-2.3-2.svg" alt="Figure 2.3-2 Overflow and underflow boundaries" loading="lazy"><figcaption>Figure 2.3-2. Overflow and underflow boundaries. Underflow is front == -1 tested before a dequeue; overflow is rear == MAX - 1 tested before an enqueue. Both checks are O(1) and a refused operation changes nothing.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.3-4 False overflow and data drift</h2><figure><img src="../assets/notes/unit2-part3/figure-2.3-4.svg" alt="Figure 2.3-4 False overflow and data drift" loading="lazy"><figcaption>Figure 2.3-4. False overflow and data drift (preview of 2.4). Numerical 1's queue after steps 3, 6, 7 and 10. Once rear reaches index 4, every enqueue is refused even with 4 empty slots, because a linear queue never reuses the slots that dequeue leaves behind.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When asked to "define a queue", always state all three parts: (1) ordered list, (2) insertion at rear and deletion at front, (3) FIFO. Many examiners deduct marks if the two ends are not named.</li><li>In the ENQUEUE algorithm the overflow test comes first (Step 1) and the FRONT := 0 assignment comes second (Step 2). Writing Step 2 before Step 1 is harmless in a linear queue but loses marks because the boundary check must precede every state change.</li><li>If asked "Why is dequeue O(1)?", answer in one line: the elements are not moved; only the integer front is incremented. If asked why a linear queue wastes space, point to the slots before front, which this O(1) dequeue never reclaims.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Steps (overflow path)</th>
+<th>Steps (first insert)</th>
+<th>Steps (other insert)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if (isFull(q))</code> (one comparison)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>printf</code> + <code>return 0</code></td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>if (q-&gt;front == -1)</code></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>q-&gt;front = 0</code></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>q-&gt;rear = q-&gt;rear + 1</code></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>q-&gt;items[q-&gt;rear] = value</code></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>return 1</code></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>3</strong></td>
+<td><strong>6</strong></td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Define a queue and name its two ends.</dt><dd>A queue is an ordered list in which insertions are made at one end, the rear, and deletions at the other end, the front. The first element inserted is the first removed, so it is a FIFO list.</dd><dt>What is the difference between overflow and underflow in a queue?</dt><dd>Overflow is an attempt to enqueue when no slot is available (REAR = MAX - 1 in a linear array). Underflow is an attempt to dequeue or peek when the queue is empty (FRONT = -1). Both are checked before any index changes.</dd><dt>Why is dequeue O(1) in an array queue?</dt><dd>The elements are not moved. Only the integer FRONT is incremented (or both indices reset when the last element leaves), which takes a constant number of steps.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 2</p><h2>2.4 Linear, circular and priority queues</h2><p class="sub">Syllabus 2.4</p></section>
+<section class="slide"><h2>2.4.1 Linear queue: array representation and its two implementations</h2><p><b>Definition (Tenenbaum).</b> A queue is an ordered collection of items from which items are deleted at one end, the <i>front</i>, and into which items are inserted at the other end, the <i>rear</i>. In an array representation the queue is a block <code>items[0..MAX-1]</code> plus integer indices that mark where the live part begins and ends.</p><ul><li><b>Implementation A, moving front (two indices).</b> Both <code>front</code> and <code>rear</code> travel left to right. ENQUEUE does <code>rear = rear + 1</code> and stores;</li><li><b>Implementation B, fixed front (shifting).</b> The front element always sits in <code>items[0]</code>, so only <code>rear</code> is stored. DEQUEUE reads <code>items[0]</code> and …</li></ul><div class="key"><b>Key concept</b> <i>Data drift</i> is the steady march of the occupied window <code>items[front..rear]</code> towards the right end of the array. Because DEQUEUE never moves <code>front</code> back, slots <code>0..front-1</code> are dead. When rear reaches MAX - 1, ENQUEUE reports overflow even though <code>front</code> slots are empty: a <b>false overflow</b>.</div></section>
+<section class="slide"><h2>2.4.2 Circular queue on a dynamic array</h2><p><b>Definition.</b> A circular queue treats the array as a ring: the slot after <code>items[MAX-1]</code> is <code>items[0]</code>. Both indices advance with modulo arithmetic, <code>i = (i + 1) % MAX</code>, so slots freed by DEQUEUE at the left end are reused by later ENQUEUEs. It keeps Implementation A's O(1) operations and removes data drift.</p><ul><li>EMPTY: <code>front == -1</code></li><li>FULL: <code>(rear + 1) % MAX == front</code>, which is the same as count == MAX</li><li>COUNT: <code>(rear - front + MAX) % MAX + 1</code> when not empty. The <code>+ MAX</code> keeps the dividend non-negative after rear has wrapped behind front.</li></ul><div class="key"><b>Key concept</b> A circular queue is a <i>logical</i> ring over a <i>physical</i> straight array. Memory does not bend; only the index arithmetic wraps.</div></section>
+<section class="slide"><h2>2.4.3 Priority queues: ascending and descending</h2><p><b>Definition (Tenenbaum).</b> A priority queue is a data structure in which the intrinsic ordering of the elements decides the result of its basic operations. An <b>ascending priority queue</b> (apq) is a collection into which items can be inserted arbitrarily and from which only the <i>smallest</i> item can be removed (<code>pqmindelete</code>).</p><ul><li><b>Unordered array.</b> INSERT appends at the end in O(1). DELETE scans all n elements for the minimum (apq) or maximum (dpq), takes the first such …</li><li><b>Ordered array.</b> The array is kept sorted in service order, with the next element to leave in <code>items[count-1]</code>. INSERT shifts larger-or-later …</li><li><b>Lipschutz's two-dimensional array.</b> One circular queue per priority level (row p holds priority p). INSERT goes into row p in O(1);</li></ul><div class="key"><b>Key concept</b> "Ascending" and "descending" describe which end of the priority scale leaves first, not how the array is printed. An ascending PQ serves priorities in ascending order: 1, 2, 2, 4, 5.</div></section>
+<section class="slide s-fig"><h2>Figure 2.4-1 Linear queue: moving front versus fixed front</h2><figure><img src="../assets/notes/unit2-part4/figure-2.4-1.svg" alt="Figure 2.4-1 Linear queue: moving front versus fixed front" loading="lazy"><figcaption>Figure 2.4-1. Linear queue: moving front versus fixed front. Implementation A keeps both operations O(1) but strands every slot left of front, so ENQ 60 is refused with [0] free. Implementation B keeps the front at [0] and reuses every slot, at the price of on</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.4-2 Circular queue ring and the full condition</h2><figure><img src="../assets/notes/unit2-part4/figure-2.4-2.svg" alt="Figure 2.4-2 Circular queue ring and the full condition" loading="lazy"><figcaption>Figure 2.4-2. Circular queue ring and the full condition. The ring and the physical array describe the same five ints. Rear has wrapped from [4] to [0] and [1], so FIFO order is 33 44 55 66 77 and the next ENQUEUE is refused because (rear + 1) % MAX equals fro</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.4-3 Dynamic circular queue doubling with an unwrapping copy</h2><figure><img src="../assets/notes/unit2-part4/figure-2.4-3.svg" alt="Figure 2.4-3 Dynamic circular queue doubling with an unwrapping copy" loading="lazy"><figcaption>Figure 2.4-3. Dynamic circular queue: doubling with an unwrapping copy. grow() copies old[front], old[front+1], ... (mod 4) into new[0..3] in FIFO order, frees the old ring and resets front = 0, rear = n - 1. A bare realloc() would keep 50 60 ahead of 30 40, a</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2.4-4 Ascending versus descending priority queues</h2><figure><img src="../assets/notes/unit2-part4/figure-2.4-4.svg" alt="Figure 2.4-4 Ascending versus descending priority queues" loading="lazy"><figcaption>Figure 2.4-4. Ascending versus descending priority queues. One ordered-array routine serves both kinds: only the comparison flips. An ascending PQ serves B D A C, a descending PQ serves C A B D. The unordered layout keeps arrival order and pays for it with a f</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>In a linear queue the number of elements is <code>rear - front + 1</code>, the free slots at the rear are <code>MAX - 1 - rear</code>, and the wasted slots are <code>front</code>. The queue is <i>truly</i> full only when front = 0 and rear = MAX - 1.</li><li>Horowitz and Sahni use a different convention: front = rear = 0 when empty, and <code>front</code> points one slot <i>before</i> the first element. Then empty is <code>front == rear</code>, full is <code>(rear + 1) % MAX == front</code>, and one slot always stays unused, so a queue of MAX = 5 holds at most 4 elements. State which convention you are using in every answer.</li><li>Examiners often ask for "insertion and deletion in a priority queue" without naming the layout. Write which layout you chose in the first line of your answer and quote its cost: unordered = O(1) insert and O(n) delete; ordered = O(n) insert and O(1) delete.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Linear A</th>
+<th>Linear B</th>
+<th>Circular (static)</th>
+<th>Circular (dynamic)</th>
+<th>PQ ordered</th>
+<th>PQ unordered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1) amortized, O(n) worst</td>
+<td>Ω(1), Θ(n), O(n)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Θ(1)</td>
+<td>Ω(1), Θ(n), O(n)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Traverse</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>4·MAX + 8 B</td>
+<td>4·MAX + 4 B (+ 8 B move counter in the lab program)</td>
+<td>4·MAX + 8 B</td>
+<td>24 B + 4·cap B</td>
+<td>8·MAX + 8 B</td>
+<td>8·MAX + 8 B</td>
+</tr>
+<tr>
+<td>Auxiliary space per operation</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(n) during grow, else O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is a false overflow in a linear queue?</dt><dd>ENQUEUE reports overflow because rear = MAX - 1, although slots <code>0..front-1</code> are empty. The queue is not full; the moving-front design simply cannot reach the freed slots.</dd><dt>Name two remedies for data drift and their costs.</dt><dd>Shift on every dequeue (front fixed at 0): DEQUEUE becomes O(n). Use a circular queue: both operations stay O(1).</dd><dt>Why is <code>% MAX</code> used, and what does it do at the last slot?</dt><dd>It maps index MAX - 1 + 1 = MAX back to 0, so the array behaves as a ring and freed slots at the start are reused.</dd></dl></section>
+<section class="slide s-title"><h2>Now practise</h2><p class="sub">Solved numericals, simulations and MCQs are on the unit pages of the study site.</p></section></div>
+<nav class="deck-nav" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&#8249;</button>
+<span id="count" aria-live="polite">1 / 1</span>
+<button type="button" id="next" aria-label="Next slide">&#8250;</button>
+<button type="button" id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+<div class="deck-bar"><i id="bar"></i></div>
+<script src="deck.js"></script>
+</body></html>

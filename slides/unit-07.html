@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Unit 7 slides · BCACS202</title>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div class="deck" id="deck" tabindex="0" aria-roledescription="slide deck">
+<section class="slide s-title"><p class="kicker">BCACS202 Data Structures and Algorithms</p><h1>Unit 7</h1><h2>Searching, Hashing, Sorting and Real-World Case Studies</h2><p class="sub">7 lecture hours · Er. Harish Thagunna</p><p class="hint">Use ← → or swipe. Press F for full screen.</p></section>
+<section class="slide"><h2>In this unit</h2><ol><li><b>7.1</b> Bubble, selection, insertion and shell sort</li><li><b>7.2</b> Quick, merge and heap sort</li><li><b>7.3</b> Sequential and binary search</li><li><b>7.4</b> Hashing</li><li><b>7.5</b> Case studies</li></ol></section>
+<section class="slide s-section"><p class="kicker">Unit 7</p><h2>7.1 Bubble, selection, insertion and shell sort</h2><p class="sub">Syllabus 7.1.1-7.1.2</p></section>
+<section class="slide"><h2>1.1 What sorting is</h2><p><b>Sorting</b> rearranges a list of records R₁, R₂, …, Rₙ so that their <b>keys</b> K₁, K₂, …, Kₙ are in order: K₁ ≤ K₂ ≤ … ≤ Kₙ (ascending) or the reverse (Horowitz &amp; Sahni Ch. 7, Lipschutz §9.1, Tenenbaum Ch. 6). Formally a sort finds a <b>permutation</b> σ of 1..n with Kσ(1) ≤ Kσ(2) ≤ … ≤ Kσ(n).</p></section>
+<section class="slide"><h2>1.2 Internal and external sorting (7.1.1)</h2><p>External sorting works in two phases (Figure 7.1-1 C):</p><ul><li><b>Run creation:</b> read M records (as many as fit in memory), sort them with an internal sort, write them out as a sorted <b>run</b>.</li><li><b>Merging:</b> merge the runs k at a time, keeping only the front record of each run in memory, until one run remains.</li></ul><div class="key"><b>Key concept</b> Internal vs external is decided by <b>where the data is</b>, not by the algorithm. Merge sort is used both ways; bubble sort is never used externally because it needs random access to neighbours over many passes.</div></section>
+<section class="slide"><h2>1.3 Properties used to classify sorts</h2></section>
+<section class="slide"><h2>1.4 The four elementary comparison sorts (7.1.2) in one paragraph each</h2><p><b>Bubble sort (exchange sort, 7.1.2.1).</b> Compare each pair of neighbours from left to right and swap them if they are out of order. After pass 1 the largest key has "bubbled" to the last position; after pass p the last p positions are final. A <b>swap flag</b> stops the sort when a whole pass makes no swap.</p></section>
+<section class="slide"><h2>1.5 Side-by-side comparison</h2></section>
+<section class="slide s-fig"><h2>Figure 7.1-1</h2><figure><img src="../assets/notes/unit7-part1/figure-7.1-1.png" alt="Figure 7.1-1" loading="lazy"><figcaption>Figure 7.1-1. A. Internal sorting keeps all records in main memory and is measured by comparisons and moves; external sorting handles files larger than memory and is measured by disk passes. B. The properties used to compare the four elementary sorts of this p</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-2</h2><figure><img src="../assets/notes/unit7-part1/figure-7.1-2.png" alt="Figure 7.1-2" loading="lazy"><figcaption>Figure 7.1-2. Bubble sort on the running array R. Each pass compares neighbours left to right and swaps any pair that is out of order, so the largest remaining key bubbles to the end of the unsorted part (green). Pass 1 moves 90 to the end with 6 swaps. Pass 5</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-3</h2><figure><img src="../assets/notes/unit7-part1/figure-7.1-3.png" alt="Figure 7.1-3" loading="lazy"><figcaption>Figure 7.1-3. A. Selection sort scans the whole unsorted part on every pass to find the minimum and makes at most one swap, so it always does n(n-1)/2 = 28 comparisons for n = 8 but only 5 swaps on R. B. Insertion sort takes the next key and shifts the larger </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-4</h2><figure><img src="../assets/notes/unit7-part1/figure-7.1-4.png" alt="Figure 7.1-4" loading="lazy"><figcaption>Figure 7.1-4. Shell sort on R. With gap 4 the array splits into four sublists of keys 4 apart, each insertion-sorted (only 64 and 11 swap places). With gap 2 there are two sublists. The final gap-1 pass is an ordinary insertion sort, but the array is now nearl</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-5</h2><figure><img src="../assets/notes/unit7-part1/figure-7.1-5.png" alt="Figure 7.1-5" loading="lazy"><figcaption>Figure 7.1-5. A. Key comparisons for 4000 keys. Selection sort always makes n(n-1)/2 = 7,998,000; bubble (with flag) and insertion drop to n - 1 = 3,999 on sorted input and rise to the same maximum on reversed input; shell sort stays below 0.1 million in every</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>"Final position after each pass" questions: in bubble sort the largest keys reach their <b>final</b> places at the right; in selection sort the smallest keys reach their final places at the left; in insertion sort the left part is sorted but <b>not final</b> (a later key such as 11 can still push everything right).</li><li>For "compare bubble, selection and insertion sort", always mention three facts: selection sort's comparisons do not depend on the input; bubble swaps and insertion shifts both equal the number of inversions; insertion sort is the best of the three on nearly sorted data and is the one used inside library quicksorts for small subarrays.</li><li>When a question gives an array and says "show the passes", draw a vertical bar for the sorted boundary in every row and write the comparisons and swaps beside it. It shows the examiner which part is final (bubble, selection) or only relatively sorted (insertion).</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Gap sequence</th>
+<th>Worst case</th>
+<th>Average (empirical)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shell: n/2, n/4, …, 1</td>
+<td>Θ(n²) (e.g. keys arranged so even and odd positions never mix until gap 1)</td>
+<td>about n^1.25 to n^1.5</td>
+</tr>
+<tr>
+<td>Hibbard: 2ᵏ − 1</td>
+<td>O(n^1.5)</td>
+<td>about n^1.25</td>
+</tr>
+<tr>
+<td>Knuth: (3ᵏ − 1)/2 = 1, 4, 13, 40, …</td>
+<td>O(n^1.5)</td>
+<td>about n^1.25</td>
+</tr>
+<tr>
+<td>Pratt: 2ⁱ 3ʲ</td>
+<td>O(n log² n)</td>
+<td>n log² n</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is the difference between internal and external sorting?</dt><dd>Internal sorting is used when all records fit in main memory, so any element can be accessed directly and the cost is counted in comparisons and moves. External sorting is used when the file is larger than memory;</dd><dt>What is a stable sort? Name a stable and an unstable algorithm from this part.</dt><dd>A sort is stable if records with equal keys appear in the output in the same relative order as in the input. Bubble and insertion sort are stable because they only move a key past a strictly larger neighbour.</dd><dt>Why is insertion sort preferred over bubble and selection sort for nearly sorted data?</dt><dd>Its work is proportional to n + I, where I is the number of inversions. For nearly sorted data I is small, so it runs in almost linear time: 3,999 comparisons for 4000 sorted keys.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 7</p><h2>7.2 Quick, merge and heap sort</h2><p class="sub">Syllabus 7.1.3-7.1.4</p></section>
+<section class="slide"><h2>1.1 Divide and conquer (7.1.3)</h2><p><b>Divide and conquer</b> solves a problem of size n by three steps (Horowitz &amp; Sahni Ch. 3):</p><ul><li><b>Divide</b> the problem into smaller subproblems of the same kind.</li><li><b>Conquer</b> each subproblem recursively; a subproblem small enough (here, 0 or 1 key) is solved directly.</li><li><b>Combine</b> the sub-solutions into a solution of the whole.</li></ul></section>
+<section class="slide"><h2>1.2 Quick sort (7.1.3.1)</h2><p><b>Idea.</b> Choose a <b>pivot</b> (here the first key, as in Horowitz and Tenenbaum). <b>Partition</b> the array so that every key left of the pivot is ≤ pivot and every key right of it is ≥ pivot. The pivot is now in its <b>final</b> position. Sort the left and right parts recursively.</p><div class="key"><b>Key concept</b> After one partition the pivot never moves again. Quick sort is fast when the pivot splits the array nearly in half (depth log₂ n) and slow when it splits 0 : n−1 (depth n−1), which is exactly what happens on <b>already sorted</b> input with the first key as pivot.</div></section>
+<section class="slide"><h2>1.3 Merge sort (7.1.3.2)</h2><p><b>Idea.</b> Split the array at mid = (low + high)/2, sort both halves recursively, then <b>merge</b> the two sorted halves with two fingers: repeatedly compare the front keys of the two halves and copy the smaller one into a temporary array; when one half is used up, copy the rest of the other.</p><div class="key"><b>Key concept</b> Merging two sorted lists of total length m takes at most m − 1 comparisons. Every level of the recursion merges all n keys, and there are ⌈log₂ n⌉ levels, so merge sort makes at most about n log₂ n comparisons on <b>every</b> input. It is stable (take from the left half on ties) but needs an extra array of n keys.</div></section>
+<section class="slide"><h2>1.4 Heap sort (7.1.3.3)</h2><p><b>Idea.</b> A <b>max-heap</b> is a complete binary tree stored in an array where every parent ≥ its children (Unit 5 Part 5). With 0-based indexing, the children of a[i] are a[2i+1] and a[2i+2] and its parent is a[(i−1)/2].</p><ul><li><b>Build:</b> call ADJUST (sift-down) on every internal node from i = n/2 − 1 down to 0. Now a[0] is the maximum.</li><li><b>Sort:</b> swap a[0] with the last key of the heap, shrink the heap by one, and ADJUST the new root. Repeat n − 1 times.</li></ul></section>
+<section class="slide"><h2>1.5 Rigorous complexity comparison (7.1.4)</h2><p><b>The lower bound.</b> Any comparison sort is a binary decision tree with at least n! leaves (one per permutation), so its height, the worst-case number of comparisons, is at least ⌈log₂ n!⌉ ≈ n log₂ n − 1.44n. For n = 16000 that is 200,378 comparisons; merge sort used 203,347, only 1.5% more.</p></section>
+<section class="slide s-fig"><h2>Figure 7.1-6</h2><figure><img src="../assets/notes/unit7-part2/figure-7.1-6.png" alt="Figure 7.1-6" loading="lazy"><figcaption>Figure 7.1-6. A. The first partition of R around the pivot 64: i stops at 90 and j at 50, which are swapped; the pointers then cross at i = 7, j = 6, and 64 is swapped into a[6], its final position. B. The recursion tree of the whole sort: five partition calls</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-7</h2><figure><img src="../assets/notes/unit7-part2/figure-7.1-7.png" alt="Figure 7.1-7" loading="lazy"><figcaption>Figure 7.1-7. Merge sort on R. The top half splits the array at mid = (low + high) / 2 until every piece has one key; the bottom half merges neighbouring sorted pieces with the two-finger merge. The four merges of pairs take 1 comparison each, the two merges o</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-8</h2><figure><img src="../assets/notes/unit7-part2/figure-7.1-8.png" alt="Figure 7.1-8" loading="lazy"><figcaption>Figure 7.1-8. Heap sort on R. A. The build phase adjusts the internal nodes a[3], a[2], a[1], a[0] from the bottom up, turning R into the max-heap 90 50 64 25 11 12 37 22. B. The same heap drawn as a complete binary tree. C. Each sort step swaps the root (the </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-9</h2><figure><img src="../assets/notes/unit7-part2/figure-7.1-9.png" alt="Figure 7.1-9" loading="lazy"><figcaption>Figure 7.1-9. A. Comparisons for 16,000 random keys: the three quadratic sorts need 64 to 128 million, while shell, heap, quick and merge sort need 0.2 to 0.5 million; merge sort is within 1.5 percent of the information-theoretic lower bound ceil(log2 n!) = 20</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.1-10</h2><figure><img src="../assets/notes/unit7-part2/figure-7.1-10.png" alt="Figure 7.1-10" loading="lazy"><figcaption>Figure 7.1-10. A. Best, average and worst number of comparisons, extra space, stability and in-place property for every sort in Unit 7, with radix sort for contrast. Quick sort's worst case and merge sort's O(n) extra array are the two weak points of the fast </figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>"Which is the best sorting algorithm?" has no single answer. Quote the trade-off: quick sort is fastest on average but O(n²) in the worst case; merge sort is guaranteed O(n log n) and stable but needs O(n) extra space; heap sort is guaranteed O(n log n) and in place but not stable and slower in practice.</li><li>Heap sort questions usually ask for "the heap after the build phase" and "the array after each deletion". Build bottom-up from the last internal node (index n/2 − 1, or ⌊n/2⌋ in 1-based numbering), not by inserting keys one at a time; the two methods can give different heaps.</li><li>Write the three recurrences side by side: quick worst T(n) = T(n−1) + n, quick/merge best T(n) = 2T(n/2) + n, and heap sort as "O(n) build + (n−1) × O(log n) deletions". Most 5-mark complexity questions on this topic are these three lines plus their solutions.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Best Ω</th>
+<th>Average Θ</th>
+<th>Worst O</th>
+<th>Aux. space</th>
+<th>Stable</th>
+<th>Measured n = 16000 (cmp)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bubble</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>yes</td>
+<td>127,987,535</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td>n²</td>
+<td>n²</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>no</td>
+<td>127,992,000</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>yes</td>
+<td>64,290,538</td>
+</tr>
+<tr>
+<td>Shell (n/2 gaps)</td>
+<td>n log n</td>
+<td>≈ n^1.25</td>
+<td>n²</td>
+<td>O(1)</td>
+<td>no</td>
+<td>500,811</td>
+</tr>
+<tr>
+<td>Quick</td>
+<td>n log n</td>
+<td>n log n (1.39)</td>
+<td>n²</td>
+<td>O(log n) avg, O(n) worst</td>
+<td>no</td>
+<td>271,772</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>O(n)</td>
+<td>yes</td>
+<td>203,347</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>n log n</td>
+<td>n log n (≈ 2)</td>
+<td>n log n</td>
+<td>O(1)</td>
+<td>no</td>
+<td>397,626</td>
+</tr>
+<tr>
+<td>lower bound</td>
+<td></td>
+<td></td>
+<td>log₂ n!</td>
+<td></td>
+<td></td>
+<td>200,378</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why is quick sort's worst case O(n²), and when does it occur?</dt><dd>If the pivot is always the smallest or largest key, each partition removes only the pivot and leaves n − 1 keys, so the recurrence is T(n) = T(n−1) + n, which sums to about n²/2.</dd><dt>Why does merge sort need extra memory, and why is it still used?</dt><dd>The merge step cannot easily interleave two halves inside the same array, so it writes into a temporary array of n keys and copies back, giving O(n) extra space.</dd><dt>How is a heap built in O(n) time rather than O(n log n)?</dt><dd>By adjusting nodes bottom-up from the last internal node n/2 − 1 to the root. Half of the nodes are leaves and need no work, a quarter sift down at most one level, an eighth at most two, and so on;</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 7</p><h2>7.3 Sequential and binary search</h2><p class="sub">Syllabus 7.2</p></section>
+<section class="slide"><h2>1.1 What searching means</h2><p><b>Searching</b> is the operation of finding the location of a given element, called the <b>ITEM</b> or <b>search key</b>, in a collection of data (Lipschutz). The search is <b>successful</b> if ITEM is found, and it returns its location LOC.</p></section>
+<section class="slide"><h2>1.2 Sequential (linear) search (7.2.1)</h2><p>Sequential search compares ITEM with A[1], A[2], A[3], and so on, one after another, until it finds a match or runs out of elements. It needs <b>no ordering</b> and works on arrays, linked lists, and files on tape.</p><ul><li><b>Best case:</b> ITEM is A[1], so 1 comparison.</li><li><b>Worst case:</b> ITEM is A[n] or absent, so n comparisons.</li><li><b>Average (successful, equally likely):</b> (n+1)/2 comparisons.</li></ul><div class="key"><b>Key concept</b> Sequential search is the only general method for <b>unsorted</b> data and for structures without random access (linked lists, tapes). It is O(n), but has zero set-up cost.</div></section>
+<section class="slide"><h2>1.3 Binary search (7.2.2)</h2><p>Binary search works on a <b>sorted array</b>. It compares ITEM with the <b>middle</b> element A[MID]. If they are equal, the search is over. If ITEM is smaller, only the left half can hold it. If ITEM is larger, only the right half can. Each probe throws away half of the remaining elements.</p><ul><li><b>BEG</b> (low): the first index of the segment still being searched.</li><li><b>END</b> (high): the last index of that segment.</li><li><b>MID</b> = INT((BEG + END)/2): the middle index.</li></ul></section>
+<section class="slide"><h2>1.4 Sequential versus binary search</h2></section>
+<section class="slide"><h2>1.5 Where searching is used</h2><p>- Looking up a roll number, account number, or ISBN. - The <code>bsearch()</code> function of the C library, and binary search inside database indexes (B-trees generalise it). - Finding the insertion point in insertion sort (binary insertion sort). - Debugging with <code>git bisect</code>, which is binary search over commits.</p><ul><li>Looking up a roll number, account number, or ISBN.</li><li>The <code>bsearch()</code> function of the C library, and binary search inside database indexes (B-trees generalise it).</li><li>Finding the insertion point in insertion sort (binary insertion sort).</li><li>Debugging with <code>git bisect</code>, which is binary search over commits.</li></ul></section>
+<section class="slide s-fig"><h2>Figure 7.2-1</h2><figure><img src="../assets/notes/unit7-part3/figure-7.2-1.png" alt="Figure 7.2-1" loading="lazy"><figcaption>Figure 7.2-1. Sequential search on R: a successful search for 37 (7 comparisons), an unsuccessful search for 99 (8 comparisons), the sentinel version, and a table comparing sequential search, binary search and hashing.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.2-2</h2><figure><img src="../assets/notes/unit7-part3/figure-7.2-2.png" alt="Figure 7.2-2" loading="lazy"><figcaption>Figure 7.2-2. Binary search on S. Blue cells are the segment still searched, orange is the probed middle element, white cells are discarded. A: key 31 found at position 7 after 4 probes. B: key 60 not found after 4 probes.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.2-3</h2><figure><img src="../assets/notes/unit7-part3/figure-7.2-3.png" alt="Figure 7.2-3" loading="lazy"><figcaption>Figure 7.2-3. Binary search decision trees. A: n = 15, a full tree with 1, 2, 4 and 8 keys on levels 1 to 4. B: n = 10, where the failure squares lie on two levels.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.2-4</h2><figure><img src="../assets/notes/unit7-part3/figure-7.2-4.png" alt="Figure 7.2-4" loading="lazy"><figcaption>Figure 7.2-4. Average comparisons measured by p3_search_measure.c for n = 15 to 1,000,000, as a table and as a log-log plot. Linear search grows in proportion to n, binary search in proportion to log2 n.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.2-5</h2><figure><img src="../assets/notes/unit7-part3/figure-7.2-5.png" alt="Figure 7.2-5" loading="lazy"><figcaption>Figure 7.2-5. Search variants: first and last occurrence with duplicates, ordered sequential search, and the measured break-even between m linear searches and sorting once followed by m binary searches.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When asked to "compare linear and binary search", always mention the precondition (sorted + random access), the complexities O(n) vs O(log n), and a worked number such as 1,000,000 keys: 1,000,000 vs 20 comparisons.</li><li>Lipschutz writes the loop condition as "BEG &lt;= END and DATA[MID] != ITEM". Many examiners expect exactly this form, with MID recomputed at the end of the loop body. Write the algorithm in numbered steps with square-bracket comments.</li><li>"Derive the complexity of binary search": write the recurrence T(n) = T(n/2) + 1, unroll it to log2 n + 1, then state best Ω(1), average and worst O(log n), and space O(1) iterative / O(log n) recursive.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Extra space</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear, iterative</td>
+<td>O(1)</td>
+<td>index i and count</td>
+</tr>
+<tr>
+<td>Sentinel</td>
+<td>O(1)</td>
+<td>one extra array cell</td>
+</tr>
+<tr>
+<td>Binary, iterative</td>
+<td>O(1)</td>
+<td>low, high, mid</td>
+</tr>
+<tr>
+<td>Binary, recursive</td>
+<td>O(log n)</td>
+<td>one stack frame per probe, depth at most floor(log2 n) + 1 = 20 frames for a million keys</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why can binary search not be used on a linked list or an unsorted array?</dt><dd>On an unsorted array, the comparison with the middle element says nothing about which half holds the key, so discarding a half may throw the key away.</dd><dt>What is a sentinel, and what does it save?</dt><dd>A sentinel is a copy of the search key placed just past the last element (a[n] in C, DATA[N+1] in Lipschutz). Because the key is now certain to be found, the loop needs only the test a[i] != key and can drop the …</dd><dt>How many comparisons does binary search need for 1,000,000 keys, and why?</dt><dd>At most 20, because floor(log2 1,000,000) + 1 = 19 + 1 = 20. Each probe halves the segment, and 2^20 = 1,048,576 is the first power of two above one million. Sequential search may need 1,000,000.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 7</p><h2>7.4 Hashing</h2><p class="sub">Syllabus 7.3</p></section>
+<section class="slide"><h2>1.1 Why hashing?</h2><p>Sequential search costs O(n) comparisons and binary search O(log n) (7.2). Both locate a key by <b>comparing</b> it with other keys. <b>Hashing</b> computes the address of a record directly from its key, so in the ideal case a search takes <b>one probe, whatever n is</b>: O(1).</p></section>
+<section class="slide"><h2>1.2 Definitions (Lipschutz, Horowitz &amp; Sahni)</h2><p>A perfect hash function (no collisions) is possible only when all keys are known in advance. For example, with 1,000 roll numbers drawn from 10,000,000 possible values, collisions are unavoidable (pigeonhole principle; birthday paradox).</p></section>
+<section class="slide"><h2>1.3 Hash functions (7.3.1)</h2><p>A good hash function is <b>fast to compute</b> and <b>spreads keys uniformly</b> over the m addresses, so that each slot is equally likely.</p></section>
+<section class="slide"><h2>1.4 Collision resolution (7.3.2)</h2><p><b>A. Open addressing</b> stores every key in the table itself. On a collision, the probe sequence h(K, 0), h(K, 1), h(K, 2), ... is tried until a free slot appears.</p><div class="key"><b>Key concept</b> The performance of every hashing method depends on the <b>load factor</b> alpha = n/m, not on n itself. A table of a million keys at alpha = 0.5 is as fast as a table of ten keys at alpha = 0.5.</div></section>
+<section class="slide"><h2>1.5 Applications</h2><p>- Symbol tables in compilers and assemblers (identifier to its attributes). - Database indexes and file organisation on disk (bucket hashing). - Dictionaries and sets in programming languages (Python dict, C++ unordered_map, Java HashMap). - Caches (web cache, DNS cache) and duplicate detection.</p><ul><li>Symbol tables in compilers and assemblers (identifier to its attributes).</li><li>Database indexes and file organisation on disk (bucket hashing).</li><li>Dictionaries and sets in programming languages (Python dict, C++ unordered_map, Java HashMap).</li><li>Caches (web cache, DNS cache) and duplicate detection.</li></ul></section>
+<section class="slide s-fig"><h2>Figure 7.3-1</h2><figure><img src="../assets/notes/unit7-part4/figure-7.3-1.png" alt="Figure 7.3-1" loading="lazy"><figcaption>Figure 7.3-1. A: every key of H sent to its home slot by K mod 11, with the collisions at slots 0 and 9 in red. B: division, mid-square and folding applied to Lipschutz's keys 3205, 7148 and 2345. C: measured effect of the table size on keys that are all multi</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.3-2</h2><figure><img src="../assets/notes/unit7-part4/figure-7.3-2.png" alt="Figure 7.3-2" loading="lazy"><figcaption>Figure 7.3-2. A: the collisions of 44, 55 and 20 under linear probing; 20 wraps round from slot 9 to slot 3, and slots 0..3 form a primary cluster. B: deleting 44 leaves a DEL marker so that the search for 55 still passes slot 1 and reaches slot 2.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.3-3</h2><figure><img src="../assets/notes/unit7-part4/figure-7.3-3.png" alt="Figure 7.3-3" loading="lazy"><figcaption>Figure 7.3-3. A: separate chaining on H with m = 11; colliding keys are appended to the chain of their home slot. B: bucket hashing with 4 buckets of 2 slots; 77 finds its bucket full and goes to the overflow area.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.3-4</h2><figure><img src="../assets/notes/unit7-part4/figure-7.3-4.png" alt="Figure 7.3-4" loading="lazy"><figcaption>Figure 7.3-4. A: the same five keys under linear probing, quadratic probing and double hashing, with the probes each key needed. B: occupancy maps at load factor 0.7 and the measured longest and average cluster for a 10,007-slot table; linear probing builds cl</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.3-5</h2><figure><img src="../assets/notes/unit7-part4/figure-7.3-5.png" alt="Figure 7.3-5" loading="lazy"><figcaption>Figure 7.3-5. A: measured probes for an unsuccessful search as the table fills, on a log scale; linear probing follows 0.5(1 + 1/(1 - alpha) squared), double hashing 1/(1 - alpha), and chaining alpha. B: the measured averages and a timing of one million search</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>For "What is a collision? Explain the methods to resolve it", define collision with an example (H(77) = H(44) = 0 for m = 11), then describe open addressing (linear, quadratic, double) and chaining, with one small table each.</li><li>In the linear probing algorithm, state the two termination conditions of the search explicitly: "an EMPTY slot is reached" (not found) and "m slots have been probed" (table full, not found). Missing the second one gives an infinite loop on a full table.</li><li>When asked "Hashing is O(1), so why do we still use BSTs?", answer: O(1) is the <b>average</b> under uniform hashing at a bounded load factor. The worst case is O(n). And a hash table cannot list keys in order, find the minimum, or answer range queries, which a balanced BST does in O(log n).</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>alpha</th>
+<th>U linear (formula)</th>
+<th>U linear (measured)</th>
+<th>U uniform (formula)</th>
+<th>U chaining</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.50</td>
+<td>2.50</td>
+<td>2.492</td>
+<td>2.00</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>0.75</td>
+<td>8.50</td>
+<td>9.090</td>
+<td>4.00</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td>50.50</td>
+<td>59.635</td>
+<td>10.00</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>0.95</td>
+<td>200.50</td>
+<td>200.314</td>
+<td>20.00</td>
+<td>0.95</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is hashing, and why is it faster than binary search?</dt><dd>Hashing stores each record at an address computed from its key by a hash function, for example H(K) = K mod m. A search computes H(K) and looks there, so on average it needs a constant number of probes, independent of …</dd><dt>What is a collision, and how can it be resolved?</dt><dd>A collision occurs when two different keys get the same address, for example 77 and 44 with m = 11 (both give 0). There are two families of solutions.</dd><dt>Why should the table size be a prime number in the division method?</dt><dd>K mod m keeps only the information in K that is not shared with m. If keys share a factor with m, only some slots are ever used.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 7</p><h2>7.5 Case studies</h2><p class="sub">Syllabus 7.4</p></section>
+<section class="slide"><h2>1.1 Stack: function calls and the run-time stack</h2><p>When a function is called, the machine must remember three things: the <b>parameters</b>, the <b>local variables</b>, and the <b>return address</b> (the instruction in the caller where execution continues). These are packed into an <b>activation record</b> (stack frame) and <b>pushed</b> onto the run-time stack.</p><div class="key"><b>Key concept</b> The depth of the run-time stack is the longest chain of unfinished calls, not the total number of calls. fib(20) makes 21,891 calls, but never more than 20 frames are on the stack at once (measured). A stack that is too small gives <b>stack overflow</b>.</div></section>
+<section class="slide"><h2>1.2 Queue: job scheduling and round robin</h2><p>A multitasking operating system keeps the processes that are ready to run in a <b>ready queue</b>.</p><ul><li><b>FCFS (first come, first served):</b> the job at the front runs to completion. This is a plain FIFO queue. Short jobs stuck behind a long one wait a …</li><li><b>Round robin (RR):</b> each job runs for at most one <b>time quantum</b> q. If it is not finished, it is <b>enqueued at the rear</b> and the next job is …</li></ul></section>
+<section class="slide"><h2>1.3 Linked list: free-block (free-list) management</h2><p>A memory manager (malloc in C, or the OS) owns a large pool and hands out blocks of different sizes. The unused pieces, called <b>holes</b>, are kept in a <b>free list</b>: a linked list of nodes {start, size, next}, sorted by address (Horowitz &amp; Sahni, "dynamic storage management").</p><ul><li><b>Allocation</b> of n units searches the free list for a hole of size at least n:</li><li><b>First fit:</b> take the first hole that is big enough. It is fast, because the search stops early.</li><li><b>Best fit:</b> take the smallest hole that is big enough. It leaves big holes intact but creates tiny leftovers.</li><li><b>Worst fit:</b> take the largest hole. The leftover is as large as possible. The hole is then <b>split</b>: the front part is allocated and the rest …</li></ul></section>
+<section class="slide"><h2>1.4 Tree: the file-system hierarchy</h2><p>A file system is a <b>rooted tree</b>: the root directory "/" contains directories and files, directories contain more of the same, and files are <b>leaves</b>. A path such as /home/student/dsa/lab1.c is the unique root-to-node path.</p></section>
+<section class="slide s-fig"><h2>Figure 7.4-1</h2><figure><img src="../assets/notes/unit7-part5/figure-7.4-1.png" alt="Figure 7.4-1" loading="lazy"><figcaption>Figure 7.4-1: The run-time stack. (A) Frame snapshots for fact(4): four pushes, then four pops giving 1, 2, 6, 24. (B) Nested calls main, A, B, C with the saved return addresses (OS, main line 12, A line 7, B line 4). (C) A frame stack limited to 5 frames over</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.4-2</h2><figure><img src="../assets/notes/unit7-part5/figure-7.4-2.png" alt="Figure 7.4-2" loading="lazy"><figcaption>Figure 7.4-2: Round robin with a circular ready queue. (A) Queue contents at each dispatch for data set 1 with q = 2. (B) Gantt charts for RR and FCFS on the same data. (C) Average TAT, WT and RT: RR 7.75 / 4.75 / 1.75 against FCFS 7.50 / 4.50 / 4.50.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.4-3</h2><figure><img src="../assets/notes/unit7-part5/figure-7.4-3.png" alt="Figure 7.4-3" loading="lazy"><figcaption>Figure 7.4-3: Free-list management. (A) The pool and its address-ordered free list after freeing B and D. (B) First fit and best fit serving F 180 and G 220: first fit fails G with 470 units free. (C) Coalescing when C is freed: three neighbouring pieces becom</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.4-4</h2><figure><img src="../assets/notes/unit7-part5/figure-7.4-4.png" alt="Figure 7.4-4" loading="lazy"><figcaption>Figure 7.4-4: The file system tree. (A) The general tree built by the program. (B) The same tree in first-child / next-sibling form. (C) Which traversal each command uses, with the du results: / is 5164 KB and /home/student is 4120 KB.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7.4-5</h2><figure><img src="../assets/notes/unit7-part5/figure-7.4-5.png" alt="Figure 7.4-5" loading="lazy"><figcaption>Figure 7.4-5: The four case studies side by side: the data structure each one uses, its main operations, cost per operation and the textbook chapter it builds on.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>For any "case study" question, use the same four-part frame: the problem, why this data structure (its access order), the operations with a small worked example, and the complexity.</li><li>Best fit always examines every hole (3 holes examined for each request above), while first fit stops at the first hole that is big enough (1 hole examined for F). Best fit saves big holes but leaves tiny useless slivers (20 and 30 here).</li><li>Coalescing is Θ(1) only because the free list is kept in <b>address order</b>. Then the two possible neighbours of a freed block are the nodes just before and just after its insert position. In an unsorted list you would have to search the whole list for each neighbour.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>fact(n) time</th>
+<th>fib(n) time</th>
+<th>Stack space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best Ω</td>
+<td>Ω(n)</td>
+<td>Ω(φⁿ)</td>
+<td>n frames</td>
+</tr>
+<tr>
+<td>Average Θ</td>
+<td>Θ(n)</td>
+<td>Θ(φⁿ)</td>
+<td>n frames</td>
+</tr>
+<tr>
+<td>Worst O</td>
+<td>O(n)</td>
+<td>O(φⁿ)</td>
+<td>n frames (overflow if n &gt; capacity)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is stored in an activation record, and why is the run-time stack a stack and not a queue?</dt><dd>A frame holds the actual parameters, local variables, the return address and saved registers (and often the return value). Calls are nested: the function called last must finish first so that its caller can continue.</dd><dt>fib(n) makes an exponential number of calls. Why does it not need exponential stack space?</dt><dd>Only the frames on the current path from the root of the call tree to the node being executed are on the stack at any moment. That path has at most n frames.</dd><dt>Why is the ready queue in round robin a circular queue, and how does the value of q affect scheduling?</dt><dd>Processes keep leaving at the front and rejoining at the rear, so a linear array would run out of space at the rear while the front slots stay empty.</dd></dl></section>
+<section class="slide s-title"><h2>Now practise</h2><p class="sub">Solved numericals, simulations and MCQs are on the unit pages of the study site.</p></section></div>
+<nav class="deck-nav" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&#8249;</button>
+<span id="count" aria-live="polite">1 / 1</span>
+<button type="button" id="next" aria-label="Next slide">&#8250;</button>
+<button type="button" id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+<div class="deck-bar"><i id="bar"></i></div>
+<script src="deck.js"></script>
+</body></html>

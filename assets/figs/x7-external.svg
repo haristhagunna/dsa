@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" width="940" role="img" aria-label="External merge sort: sort chunks in RAM, then merge the sorted runs from disk"><rect x="1" y="1" width="938" height="378" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">External merge sort: sort chunks in RAM, then merge the sorted runs from disk</text>
+<rect x="30" y="50" width="170" height="280" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="115" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DISK: 12 numbers</text>
+<text x="115" y="110" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9 4 7 1</text>
+<text x="115" y="127" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8 2 6 3</text>
+<text x="115" y="144" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5 12 10 11</text>
+<text x="115" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">RAM holds only 4 at a time</text>
+<line x1="205" y1="190" x2="270" y2="190" stroke="#1e1b3a" stroke-width="3" stroke-linecap="round"/>
+<polygon points="270,190 261.9,193.9 261.9,186.1" fill="#1e1b3a"/>
+<text x="360" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PASS 1: sort each chunk → 3 RUNS</text>
+<rect x="275" y="90" width="170" height="46" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="360.0" y="118.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1 4 7 9</text>
+<rect x="275" y="160" width="170" height="46" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="360.0" y="188.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2 3 6 8</text>
+<rect x="275" y="230" width="170" height="46" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="360.0" y="258.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5 10 11 12</text>
+<line x1="450" y1="190" x2="520" y2="190" stroke="#1e1b3a" stroke-width="3" stroke-linecap="round"/>
+<polygon points="520,190 511.9,193.9 511.9,186.1" fill="#1e1b3a"/>
+<text x="690" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PASS 2: k-way merge of runs</text>
+<text x="690" y="150" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">keep the front item of each run in RAM,</text>
+<text x="690" y="165" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">repeatedly output the smallest</text>
+<rect x="530" y="220" width="380" height="50" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="720.0" y="249.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1 2 3 4 5 6 7 8 9 10 11 12</text>
+<text x="470" y="360" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Cost counted in DISK PASSES: 1 + ⌈log_k(runs)⌉.  Used for databases and huge files.</text></svg>

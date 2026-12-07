@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" role="img" aria-label="An algorithm must have five properties"><rect x="1" y="1" width="778" height="298" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="390.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">An algorithm must have five properties</text>
+<rect x="25" y="70" width="135" height="56" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="92.5" y="103.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Input</text>
+<text x="92" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0 or more</text>
+<text x="92" y="175" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">values given</text>
+<line x1="92" y1="126" x2="92" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="92,142 88.1,133.9 95.9,133.9" fill="#94a3b8"/>
+<rect x="175" y="70" width="135" height="56" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="242.5" y="103.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Output</text>
+<text x="242" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">at least 1</text>
+<text x="242" y="175" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">result</text>
+<line x1="242" y1="126" x2="242" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="242,142 238.1,133.9 245.9,133.9" fill="#94a3b8"/>
+<rect x="325" y="70" width="135" height="56" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="392.5" y="103.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Definiteness</text>
+<text x="392" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">every step is</text>
+<text x="392" y="175" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">clear, unambiguous</text>
+<line x1="392" y1="126" x2="392" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="392,142 388.1,133.9 395.9,133.9" fill="#94a3b8"/>
+<rect x="475" y="70" width="135" height="56" rx="7" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+<text x="542.5" y="103.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Finiteness</text>
+<text x="542" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stops after a</text>
+<text x="542" y="175" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">finite number of steps</text>
+<line x1="542" y1="126" x2="542" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="542,142 538.1,133.9 545.9,133.9" fill="#94a3b8"/>
+<rect x="625" y="70" width="135" height="56" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="692.5" y="103.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Effectiveness</text>
+<text x="692" y="160" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">each step is basic</text>
+<text x="692" y="175" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">enough to do by hand</text>
+<line x1="692" y1="126" x2="692" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="692,142 688.1,133.9 695.9,133.9" fill="#94a3b8"/>
+<text x="390" y="250" text-anchor="middle" font-size="13" font-weight="500" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Memory aid:  I O D F E  -  &#x27;I Order Dumplings For Everyone&#x27;</text></svg>

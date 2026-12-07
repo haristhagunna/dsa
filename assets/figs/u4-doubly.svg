@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" role="img" aria-label="Doubly linked list: every node knows both neighbours"><rect x="1" y="1" width="898" height="248" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Doubly linked list: every node knows both neighbours</text>
+<text x="56" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">head</text>
+<rect x="110" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="127.0" cy="120" r="4" fill="#7c3aed"/>
+<rect x="144" y="100" width="50" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="169.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="194" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="211.0" cy="120" r="4" fill="#7c3aed"/>
+<rect x="330" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="347.0" cy="120" r="4" fill="#7c3aed"/>
+<rect x="364" y="100" width="50" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="389.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="414" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="431.0" cy="120" r="4" fill="#7c3aed"/>
+<rect x="550" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="567.0" cy="120" r="4" fill="#7c3aed"/>
+<rect x="584" y="100" width="50" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="609.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="634" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="651.0" cy="120" r="4" fill="#7c3aed"/>
+<line x1="211.0" y1="108" x2="330" y2="108" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="330,108 321.9,111.9 321.9,104.1" fill="#1e1b3a"/>
+<line x1="347.0" y1="126" x2="228" y2="126" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="228,126 236.1,122.1 236.1,129.9" fill="#ec4899"/>
+<line x1="431.0" y1="108" x2="550" y2="108" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="550,108 541.9,111.9 541.9,104.1" fill="#1e1b3a"/>
+<line x1="567.0" y1="126" x2="448" y2="126" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="448,126 456.1,122.1 456.1,129.9" fill="#ec4899"/>
+<line x1="70" y1="102" x2="110" y2="112" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="110,112 101.2,113.8 103.1,106.2" fill="#ec4899"/>
+<text x="690" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="98" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="450" y="215" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Pink arrows = prev.  Delete or insert BEFORE a node without searching from head.</text></svg>

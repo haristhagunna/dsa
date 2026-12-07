@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" role="img" aria-label="Max-heap insert 95: place at the end, then sift up"><rect x="1" y="1" width="898" height="328" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Max-heap insert 95: place at the end, then sift up</text>
+<text x="150" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1. add 95 at next free spot</text>
+<line x1="78" y1="200" x2="40" y2="250" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="116" y1="150" x2="78" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="116" y1="150" x2="154" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="268" y1="150" x2="230" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="268" y1="150" x2="306" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="192" y1="100" x2="116" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="192" y1="100" x2="268" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="40" cy="250" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="40" y="253.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">95</text>
+<circle cx="78" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="78" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<circle cx="116" cy="150" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="116" y="153.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">70</text>
+<circle cx="154" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="154" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60</text>
+<circle cx="192" cy="100" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="192" y="103.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">90</text>
+<circle cx="230" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="230" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="268" cy="150" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="268" y="153.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">80</text>
+<circle cx="306" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="306" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<text x="450" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2. 95 &gt; 40 → swap; 95 &gt; 70 → swap</text>
+<line x1="368" y1="200" x2="330" y2="250" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="406" y1="150" x2="368" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="406" y1="150" x2="444" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="558" y1="150" x2="520" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="558" y1="150" x2="596" y2="200" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="482" y1="100" x2="406" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="482" y1="100" x2="558" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="330" cy="250" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="330" y="253.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<circle cx="368" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="368" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">70</text>
+<circle cx="406" cy="150" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="406" y="153.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">90</text>
+<circle cx="444" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="444" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60</text>
+<circle cx="482" cy="100" r="14" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="482" y="103.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">95</text>
+<circle cx="520" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="520" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="558" cy="150" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="558" y="153.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">80</text>
+<circle cx="596" cy="200" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="596" y="203.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<text x="760" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3. 95 &gt; 90 → swap, now root</text>
+<text x="760" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Final array:</text>
+<rect x="640" y="145" width="32" height="34" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="656.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">95</text>
+<text x="656.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="672" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="688.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">90</text>
+<text x="688.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="704" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="720.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">80</text>
+<text x="720.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="736" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="752.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">70</text>
+<text x="752.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="768" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="784.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">60</text>
+<text x="784.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="800" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="816.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="816.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<rect x="832" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="848.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="848.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="864" y="145" width="32" height="34" rx="4" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+<text x="880.0" y="165.85" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<text x="880.0" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="450" y="306" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Only the nodes on one root-to-leaf path are touched  →  O(log n).</text></svg>

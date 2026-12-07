@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" role="img" aria-label="Recursion versus iteration"><rect x="1" y="1" width="818" height="318" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="410.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Recursion versus iteration</text>
+<rect x="30" y="55" width="370" height="240" rx="12" fill="#fafaff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="215" y="85" text-anchor="middle" font-size="16" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">RECURSION</text>
+<rect x="420" y="55" width="370" height="240" rx="12" fill="#fffafd" stroke="#ec4899" stroke-width="1.5"/>
+<text x="605" y="85" text-anchor="middle" font-size="16" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ITERATION</text>
+<text x="55" y="122" text-anchor="start" font-size="13" font-weight="500" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">+ short, mirrors the maths</text>
+<text x="445" y="122" text-anchor="start" font-size="13" font-weight="500" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">+ fast, constant extra memory</text>
+<text x="55" y="155" text-anchor="start" font-size="13" font-weight="500" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">+ perfect for trees, TOH, DFS</text>
+<text x="445" y="155" text-anchor="start" font-size="13" font-weight="500" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">+ no stack-overflow danger</text>
+<text x="55" y="188" text-anchor="start" font-size="13" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">- uses stack memory per call</text>
+<text x="445" y="188" text-anchor="start" font-size="13" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">- code can be longer</text>
+<text x="55" y="221" text-anchor="start" font-size="13" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">- slower (call overhead)</text>
+<text x="445" y="221" text-anchor="start" font-size="13" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">- awkward for tree problems</text>
+<text x="55" y="254" text-anchor="start" font-size="13" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">- risk: stack overflow</text>
+<text x="445" y="254" text-anchor="start" font-size="13" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">- needs explicit stack sometimes</text></svg>

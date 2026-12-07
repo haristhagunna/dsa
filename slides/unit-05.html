@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Unit 5 slides · BCACS202</title>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div class="deck" id="deck" tabindex="0" aria-roledescription="slide deck">
+<section class="slide s-title"><p class="kicker">BCACS202 Data Structures and Algorithms</p><h1>Unit 5</h1><h2>Non-Linear Data Structures: Hierarchical Trees</h2><p class="sub">13 lecture hours · Er. Harish Thagunna</p><p class="hint">Use ← → or swipe. Press F for full screen.</p></section>
+<section class="slide"><h2>In this unit</h2><ol><li><b>5.1</b> Tree terms, representation and types</li><li><b>5.2</b> Binary tree traversals</li><li><b>5.3</b> Binary search tree</li><li><b>5.4</b> AVL tree rotations</li><li><b>5.5</b> Threaded tree, heaps and Huffman</li></ol></section>
+<section class="slide s-section"><p class="kicker">Unit 5</p><h2>5.1 Tree terms, representation and types</h2><p class="sub">Syllabus 5.1.1-5.1.3</p></section>
+<section class="slide"><h2>5.1.1 Tree: definition, properties and basic terminologies</h2><p><b>Definition (Horowitz &amp; Sahni, Tenenbaum).</b> A <b>tree</b> is a finite set of one or more nodes such that (i) there is one specially designated node called the <b>root</b>, and (ii) the remaining nodes are partitioned into n ≥ 0 disjoint sets T1, T2, …, Tn, each of which is itself a tree. T1 … Tn are the <b>subtrees</b> of the root.</p><div class="key"><b>Key concept</b> A binary tree is <i>not</i> just “a tree whose nodes have at most two children”. Two differences matter in exams: (1) a binary tree may be <b>empty</b>, a general tree may not; (2) in a binary tree <b>left and right are different positions</b>, so a node with only a left child and a node with only a right child are two <i>different</i> binary trees, while as general trees they are the same.</div></section>
+<section class="slide"><h2>5.1.2 Binary tree representation: array vs linked list</h2><p>A binary tree must be stored in linear memory. There are two standard ways (5.1.2.1).</p><ul><li>left child of <code>TREE[k]</code> is in <code>TREE[2k]</code></li><li>right child of <code>TREE[k]</code> is in <code>TREE[2k + 1]</code></li><li>parent of <code>TREE[k]</code> (k &gt; 1) is in <code>TREE[⌊k / 2⌋]</code></li><li>a position with no node holds a special empty marker (<code>-</code> or NULL)</li></ul><div class="key"><b>Key concept</b> A tree with n nodes in linked form always has exactly <b>n + 1 NULL links</b>: there are 2n link fields and only n − 1 of them are used (one per edge). Threaded binary trees (Part 5) put those wasted NULL fields to work.</div></section>
+<section class="slide"><h2>5.1.3 Types of binary tree</h2><p>Relationships: every perfect tree is both full and complete; a tree can be full without being complete (ABC--FG), complete without being full (ABCDEF), or both without being perfect (ABCDE). Tree T is none of the three (C and D each have one child; H sits at position 10 while slot 9 is empty).</p></section>
+<section class="slide s-fig"><h2>Figure 5.1-1 Tree T and its vocabulary</h2><figure><img src="../assets/notes/unit5-part1/figure-5.1-1.svg" alt="Figure 5.1-1 Tree T and its vocabulary" loading="lazy"><figcaption>Figure 5.1-1. Tree T level by level with every term; the per-node table printed by p1_tree_terms.c; depth (down from the root) vs height (down to the deepest leaf); and degree in a general tree of degree 3.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1-2 Array representation</h2><figure><img src="../assets/notes/unit5-part1/figure-5.1-2.svg" alt="Figure 5.1-2 Array representation" loading="lazy"><figcaption>Figure 5.1-2. Tree T numbered level by level; the 1-based and 0-based index formulas; and the 11-slot array, with E in slot 5 pointing to its children in slots 10 and 11 and its parent in slot 2.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1-3 Linked representation</h2><figure><img src="../assets/notes/unit5-part1/figure-5.1-3.svg" alt="Figure 5.1-3 Linked representation" loading="lazy"><figcaption>Figure 5.1-3. Tree T in linked form with every node’s real address (built in pre-order, so malloc hands out 0x4072c0, 0x4072e0, 0x407300, … 32 bytes apart); the 24-byte node layout; and the array-vs-linked comparison.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1-4 Full, complete and perfect binary trees</h2><figure><img src="../assets/notes/unit5-part1/figure-5.1-4.svg" alt="Figure 5.1-4 Full, complete and perfect binary trees" loading="lazy"><figcaption>Figure 5.1-4. Four trees classified by p3_tree_types.c, the set diagram (perfect = full ∩ complete with all leaves on one level), and the counts each type guarantees.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1-5 Counting nodes and memory</h2><figure><img src="../assets/notes/unit5-part1/figure-5.1-5.svg" alt="Figure 5.1-5 Counting nodes and memory" loading="lazy"><figcaption>Figure 5.1-5. Node bounds by height; n0 = n2 + 1 checked on four trees from this part and 100,000 random trees; and the array slots a right-skewed chain wastes (10 nodes need 1,023 slots).</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Books disagree on where counting starts. These notes (and Tenenbaum, Cormen) count <b>edges</b> and put the root on <b>level 0</b>, so Tree T has height 3. Lipschutz defines depth/height as the number of <b>nodes</b> on the longest branch, and Horowitz &amp; Sahni put the root on <b>level 1</b>: both give Tree T a height of <b>4</b>. Either is accepted if you <b>write your convention in the first line of the answer</b> and use it consistently.</li><li>A <b>skewed</b> binary tree is one where every node has only one child, all on the same side (left-skewed or right-skewed). It has the maximum height n − 1 for n nodes and is the worst case for both array storage and BST search.</li><li>A one-line alternative for PERFECT: compute N and H, then the tree is perfect if and only if N = 2^(H+1) − 1.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Time</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best Ω</td>
+<td>Ω(n)</td>
+<td>every node must be seen; no early exit is possible</td>
+</tr>
+<tr>
+<td>Average Θ</td>
+<td>Θ(n)</td>
+<td>the recurrence gives exactly (c + c0)n + c0 for any shape</td>
+</tr>
+<tr>
+<td>Worst O</td>
+<td>O(n)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Auxiliary space</td>
+<td>O(h)</td>
+<td>one stack frame per level on the current path: O(log n) for a complete tree, <strong>O(n)</strong> for a skewed one</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>How is a binary tree different from a general tree with degree 2?</dt><dd>A binary tree may be empty, and its two children are ordered positions (left and right). A general tree always has a root, and a single child has no “side”.</dd><dt>What is the difference between the height and the depth of a node? Give both for the root and for a leaf.</dt><dd>Depth is the number of edges from the root down to the node; height is the number of edges on the longest path from the node down to a leaf. The root has depth 0 and height = height of the tree;</dd><dt>Why does the array representation suit complete trees and heaps but not BSTs?</dt><dd>In a complete tree the nodes fill slots 1..n with no gaps, so no memory is wasted and parent/child are found by index arithmetic in O(1). A BST can become skewed;</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 5</p><h2>5.2 Binary tree traversals</h2><p class="sub">Syllabus 5.1.4</p></section>
+<section class="slide"><h2>1.1 What a traversal is</h2><p>A <b>traversal</b> of a binary tree visits every node <b>exactly once</b> in a fixed, systematic order. To <i>visit</i> a node means to process it once: print it, add it to a sum, compare it, or free it.</p><div class="key"><b>Key concept</b> A binary tree is recursive: it is either empty, or a root N with a left subtree L and a right subtree R, both binary trees. A traversal therefore has only three jobs at every node: <b>visit N</b>, <b>traverse L</b>, <b>traverse R</b>. The three depth-first traversals differ only in <b>where N is placed</b> among the three jobs. L always comes before R.</div></section>
+<section class="slide"><h2>1.2 The three depth-first traversals (Lipschutz definitions)</h2><p><b>5.1.4.1 Pre-order (NLR).</b> (1) Process the root N. (2) Traverse the left subtree of N in pre-order. (3) Traverse the right subtree of N in pre-order.</p></section>
+<section class="slide"><h2>1.3 Running example: Tree T from Part 1</h2><p>Tree T is the array form <code>ABCDE-FG-HI</code> (n = 9, height 3), that is A(B(D(G, -), E(H, I)), C(-, F)).</p></section>
+<section class="slide"><h2>1.4 Real-world analogies</h2></section>
+<section class="slide"><h2>1.5 Comparison of traversal techniques</h2></section>
+<section class="slide"><h2>1.6 The six possible orders</h2><p>With three jobs N, L, R there are 3! = 6 orders: NLR, LNR, LRN, NRL, RNL, RLN. The last three are the mirror images (right subtree first). The syllabus and every standard text use only the three with <b>L before R</b>. RNL (reverse in-order) is worth knowing: on a BST it gives keys in descending order.</p></section>
+<section class="slide s-fig"><h2>Figure 5.1.4-1 Euler tour of Tree T</h2><figure><img src="../assets/notes/unit5-part2/figure-5.1.4-1.svg" alt="Figure 5.1.4-1 Euler tour of Tree T" loading="lazy"><figcaption>Figure 5.1.4-1. Walking around Tree T passes each node three times: on its left (pre-order), below it (in-order) and on its right (post-order). The numbered flags are each node's position in the three sequences.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.4-2 Stack and queue snapshots</h2><figure><img src="../assets/notes/unit5-part2/figure-5.1.4-2.svg" alt="Figure 5.1.4-2 Stack and queue snapshots" loading="lazy"><figcaption>Figure 5.1.4-2. Every column is one step printed by p2_iterative_trace.c for Tree T. A: in-order, 18 steps, maximum stack 4 = h + 1. B: post-order, where B stays on the stack until both D and E are finished. C: level-order uses a queue; its largest size is 4.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.4-3 Rebuilding a tree</h2><figure><img src="../assets/notes/unit5-part2/figure-5.1.4-3.svg" alt="Figure 5.1.4-3 Rebuilding a tree" loading="lazy"><figcaption>Figure 5.1.4-3. Nine recursive calls rebuild the tree of Numerical 2. In each call the next pre-order item (ochre) splits the current in-order part into a left part (blue) and a right part (green).</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.4-4 Expression tree</h2><figure><img src="../assets/notes/unit5-part2/figure-5.1.4-4.svg" alt="Figure 5.1.4-4 Expression tree" loading="lazy"><figcaption>Figure 5.1.4-4. Expression tree of ((A + B) * C - D) / (E ^ F). Pre-order gives the prefix form, in-order the infix form once brackets are added, post-order the postfix form. The chips show each subtree's value for A=6, B=2, C=3, D=4, E=2, F=2; the root's valu</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.4-5 Space depends on shape</h2><figure><img src="../assets/notes/unit5-part2/figure-5.1.4-5.svg" alt="Figure 5.1.4-5 Space depends on shape" loading="lazy"><figcaption>Figure 5.1.4-5. The same 7 nodes as a perfect tree need at most 4 stack frames during recursive in-order, and as a right-skewed chain they need 8. Both shapes make 15 calls: time is Θ(n) either way, space is Θ(h).</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>On an expression tree, pre-order and post-order give the <i>Polish</i> and <i>reverse Polish</i> notation. If a question says "write the Polish notation of the tree", give the pre-order.</li><li>Lipschutz writes post-order with a single stack that pushes a node with a <b>negative sign</b> to mark "right subtree still pending". Our LAST pointer does the same job without changing the data. Either version earns full marks if the trace is right.</li><li><code>freeTree</code> is a post-order traversal. Freeing in pre-order would release a node and then read its <code>left</code> field from freed memory.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>Shape</th>
+<th>Total calls</th>
+<th>NULL calls</th>
+<th>Max frames on stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>perfect</td>
+<td>15</td>
+<td>8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>right-skewed</td>
+<td>15</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>15</td>
+<td>perfect</td>
+<td>31</td>
+<td>16</td>
+<td>5</td>
+</tr>
+<tr>
+<td>15</td>
+<td>right-skewed</td>
+<td>31</td>
+<td>16</td>
+<td>16</td>
+</tr>
+<tr>
+<td>1023</td>
+<td>perfect</td>
+<td>2047</td>
+<td>1024</td>
+<td>11</td>
+</tr>
+<tr>
+<td>1023</td>
+<td>right-skewed</td>
+<td>2047</td>
+<td>1024</td>
+<td>1024</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why are they called pre-, in- and post-order?</dt><dd>The prefix tells where the root (N) is processed relative to its two subtrees: before them (pre), between them (in) or after them (post). The left subtree is always traversed before the right.</dd><dt>Which traversal would you use to delete every node of a tree, and why?</dt><dd>Post-order. A node is freed only after both its children are freed, so no freed node's LEFT or RIGHT field is ever read.</dd><dt>A tree has 50 nodes. How many times is the recursive in-order function called?</dt><dd>2n + 1 = 101 times: 50 calls with a node and 51 calls with a NULL link (n + 1 NULL links).</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 5</p><h2>5.3 Binary search tree</h2><p class="sub">Syllabus 5.1.5</p></section>
+<section class="slide"><h2>1.1 Definition (5.1.5)</h2><p>A <b>binary search tree</b> is a binary tree, possibly empty. If it is not empty, it satisfies these four rules (Horowitz &amp; Sahni):</p><ul><li>Every node holds a key, and no two nodes hold the same key.</li><li>Every key in the <b>left subtree</b> of a node is <b>smaller</b> than the node's key.</li><li>Every key in the <b>right subtree</b> of a node is <b>larger</b> than the node's key.</li><li>The left and right subtrees are themselves binary search trees.</li></ul><div class="key"><b>Key concept</b> The BST property is about whole <b>subtrees</b>, not just the two children. Each node therefore lives inside an open interval (lo, hi) set by its ancestors. In tree R, node 35 must lie in (30, 40), because it is right of 30 and left of 40.</div></section>
+<section class="slide"><h2>1.2 Properties that follow from the definition</h2></section>
+<section class="slide"><h2>1.3 The BST as an ADT (Horowitz &amp; Sahni style)</h2><p>The ADT says nothing about pointers or arrays. Section 4 implements it with linked nodes, which is the standard choice because the array form (Part 1) wastes space on the sparse shapes that BSTs often take.</p></section>
+<section class="slide"><h2>1.4 Intuition and real-world analogies</h2><p>- <b>Higher or lower game.</b> Guessing a number from 1 to 100 by always guessing the middle needs at most 7 guesses. A balanced BST is that strategy frozen into a tree: each node is a guess, each edge is "higher" or "lower".</p><ul><li><b>Higher or lower game.</b> Guessing a number from 1 to 100 by always guessing the middle needs at most 7 guesses. A balanced BST is that strategy …</li><li><b>Dictionary lookup.</b> You open near the middle, decide whether the word is before or after, and never look at the other half again.</li><li><b>Organisation chart sorted by employee id.</b> Each manager knows that every id in the left team is smaller and every id in the right team is larger.</li><li><b>Real systems.</b> Symbol tables in compilers, in-memory indexes, and the ordered map of C++ (std::map) and Java (TreeMap) are balanced BSTs.</li></ul></section>
+<section class="slide"><h2>1.5 Searching (5.1.5.1): the idea</h2><p>Start at the root and compare. Equal means found. Smaller means the key can only be in the left subtree, so go left. Larger means go right. Reaching a NULL link means the key is not in the tree. One comparison per level gives at most h + 1 comparisons.</p></section>
+<section class="slide"><h2>1.6 Inserting a node (5.1.5.2): the idea</h2><p>Insert is a search that is expected to fail. Search for the new key. If it is found, it is a duplicate and is rejected. Otherwise the search stops at a NULL link, and that link is exactly where the new key must go to keep the BST property. A new node is therefore <b>always attached as a leaf</b>, and no existing node moves.</p></section>
+<section class="slide"><h2>1.7 Deleting a node (5.1.5.3): the three cases</h2><p>First search for the node (LOC) and remember its parent (PAR). What happens next depends on how many children LOC has.</p><div class="key"><b>Key concept</b> In Case 3 the successor is the next key in sorted order. Every other key in LOC's right subtree is larger than it, and every key in LOC's left subtree is smaller, so it can sit in LOC's place without breaking the BST property. The in-order predecessor (largest key of the left subtree) works for the same reason.</div></section>
+<section class="slide s-fig"><h2>Figure 5.1.5-1 BST property, intervals and memory layout</h2><figure><img src="../assets/notes/unit5-part3/figure-5.1.5-1.svg" alt="Figure 5.1.5-1 BST property, intervals and memory layout" loading="lazy"><figcaption>Figure 5.1.5-1. A: tree R with the open interval each key must lie in. B: in-order prints the keys in ascending order. C: the heap layout printed by p2_bst_trace.c; 12 of the 22 links are NULL (n + 1).</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.5-2 Search and insert paths</h2><figure><img src="../assets/notes/unit5-part3/figure-5.1.5-2.svg" alt="Figure 5.1.5-2 Search and insert paths" loading="lazy"><figcaption>Figure 5.1.5-2. A: search for 45 succeeds in 4 comparisons. B: search for 63 falls off below 65, which is where INSERT 63 would attach the new leaf. C: the insertion log for tree R: each key's path, the one link it fills and the address malloc returned (23 com</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.5-3 Three cases of deletion</h2><figure><img src="../assets/notes/unit5-part3/figure-5.1.5-3.svg" alt="Figure 5.1.5-3 Three cases of deletion" loading="lazy"><figcaption>Figure 5.1.5-3. Case 1 cuts a leaf; Case 2 links the parent to the only child; Case 3 moves the in-order successor 35 into 30's place after its own right child 38 moves up. The pointer statements are copied from p2_bst_trace.c.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.5-4 Case 3 pointer level and conventions</h2><figure><img src="../assets/notes/unit5-part3/figure-5.1.5-4.svg" alt="Figure 5.1.5-4 Case 3 pointer level and conventions" loading="lazy"><figcaption>Figure 5.1.5-4. A: the successor walk (right once, then left to the end). B: the five pointer writes with the addresses the program printed. C: deleting root 45 of Numerical 1's tree gives root 50 with the successor rule and root 15 with the predecessor rule.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.5-5 Shape decides cost</h2><figure><img src="../assets/notes/unit5-part3/figure-5.1.5-5.svg" alt="Figure 5.1.5-5 Shape decides cost" loading="lazy"><figcaption>Figure 5.1.5-5. The same seven keys build a chain or a perfect tree depending only on insertion order. For 127 keys a successful search averages 64.00 comparisons in the chain, 7.95 for random order and 6.06 when balanced (p3_bst_cost.c).</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>"Why a BST instead of a sorted array?" The array searches fast but inserts and deletes slowly (shifting). The linked list inserts fast but searches slowly. A balanced BST does all three in O(log n). The price is two pointers per node and the risk of a skewed shape.</li><li>If the question does not say which rule to use, write "using the in-order successor" in your answer. Numerical 2 shows how the predecessor rule gives a different but equally valid tree.</li><li>In the lab viva, examiners often ask why bst_insert returns a Node pointer. The new node must be written into the parent's left or right field. Returning the subtree root and assigning it (<code>root-&gt;left = bst_insert(root-&gt;left, ...)</code>) does that without a separate parent pointer, and it also handles the empty tree (<code>root = bst_insert(NULL, ...)</code>).</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Insertion order</th>
+<th>Comparisons to build</th>
+<th>n = 1023 (measured)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sorted (worst)</td>
+<td>0 + 1 + ... + (n - 1) = n(n - 1)/2 = O(n²)</td>
+<td>522753</td>
+</tr>
+<tr>
+<td>Median first (best)</td>
+<td>about n log2 n = O(n log n)</td>
+<td>8194</td>
+</tr>
+<tr>
+<td>Random (average)</td>
+<td>about 1.39 n log2 n = Θ(n log n)</td>
+<td>11266.9</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>How is a binary search tree different from a binary tree?</dt><dd>A binary tree only limits each node to two children. A BST adds the ordering rule: every key in the left subtree is smaller and every key in the right subtree is larger than the node's key.</dd><dt>Why does in-order traversal of a BST give sorted output?</dt><dd>In-order visits the left subtree, then the node, then the right subtree. By the BST property everything in the left subtree is smaller and everything in the right subtree is larger, so applied recursively the keys come …</dd><dt>While deleting a node with two children, why do we use the in-order successor, and can the successor have two children?</dt><dd>The successor is the next larger key, so it is larger than everything left of the node and smaller than everything else on the right; it can take the node's place without breaking the BST property.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 5</p><h2>5.4 AVL tree rotations</h2><p class="sub">Syllabus 5.1.6.1-5.1.6.4</p></section>
+<section class="slide"><h2>1.1 Why a BST needs balancing</h2><p>Part 3 showed that every BST operation costs O(h), where h is the height. Height depends only on the <b>order</b> of insertions: keys 1, 2, ..., n inserted in sorted order give a chain of height n - 1, and search becomes a linear scan.</p></section>
+<section class="slide"><h2>1.2 Definitions</h2><p>- <b>Balance factor</b> of a node x: BF(x) = h(x-&gt;left) - h(x-&gt;right), with h(empty) = -1. - <b>AVL tree</b> (Adelson-Velsky and Landis, 1962): a binary search tree in which <b>every</b> node has BF in {-1, 0, +1}. Horowitz &amp; Sahni state it recursively: an empty tree is height-balanced;</p><ul><li><b>Balance factor</b> of a node x: BF(x) = h(x-&gt;left) - h(x-&gt;right), with h(empty) = -1.</li><li><b>AVL tree</b> (Adelson-Velsky and Landis, 1962): a binary search tree in which <b>every</b> node has BF in {-1, 0, +1}. Horowitz &amp; Sahni state it …</li><li><b>Pivot (critical node), A</b>: after an insertion, the <b>nearest</b> ancestor of the new node whose balance factor has become +2 or -2.</li><li><b>B</b>: the child of A on the heavy side (the side the new key went into). <b>C</b>: the child of B on the side the new key went into.</li></ul><div class="key"><b>Key concept</b> A rotation never changes the in-order sequence of keys. It only changes which key sits higher. That is why an AVL tree is still a BST after every rotation, and why in-order traversal still prints the keys in ascending order.</div></section>
+<section class="slide"><h2>1.3 Properties</h2></section>
+<section class="slide"><h2>1.4 The AVL tree as an ADT</h2><p>In Horowitz &amp; Sahni style, the AVL tree is the BST ADT of Part 3 with a stronger invariant:</p></section>
+<section class="slide"><h2>1.5 Intuition: the four imbalance cases</h2><p>Think of the pivot A as a see-saw that has tipped. The name of the case is the <b>path from A to the new key</b>, two steps long:</p></section>
+<section class="slide"><h2>1.6 Comparison with other approaches</h2><p>AVL trees are more strictly balanced than red-black trees, so searches are slightly faster and updates do slightly more work.</p></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-1 Balance factor and the AVL condition</h2><figure><img src="../assets/notes/unit5-part4/figure-5.1.6-1.svg" alt="Figure 5.1.6-1 Balance factor and the AVL condition" loading="lazy"><figcaption>Figure 5.1.6-1. Balance factor and the AVL condition. A: Tree V with each node's height (left) and BF (right). B: the same keys in a plain BST: five nodes have |BF| &gt;= 2 and the height is 4. C: what each BF value means and when to rotate.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-2 Single rotations LL and RR</h2><figure><img src="../assets/notes/unit5-part4/figure-5.1.6-2.svg" alt="Figure 5.1.6-2 Single rotations LL and RR" loading="lazy"><figcaption>Figure 5.1.6-2. Single rotations. A: LL fixed by one right rotation about A; T2 changes parent. B: RR, the mirror image, fixed by one left rotation. C: the two single rotations met while building Tree V, with the heap addresses p2_avl_trace.c printed.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-3 Double rotations LR and RL</h2><figure><img src="../assets/notes/unit5-part4/figure-5.1.6-3.svg" alt="Figure 5.1.6-3 Double rotations LR and RL" loading="lazy"><figcaption>Figure 5.1.6-3. Double rotations. A: LR, a left rotation about B followed by a right rotation about A, lifts the grandchild C to the top. B: RL, the mirror image. Green links are the ones the rotations write.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-4 Building Tree V step by step</h2><figure><img src="../assets/notes/unit5-part4/figure-5.1.6-4.svg" alt="Figure 5.1.6-4 Building Tree V step by step" loading="lazy"><figcaption>Figure 5.1.6-4. Building Tree V step by step. One rotation of each kind: LL at 50, RR at 50, LR at 30 and RL at 70. The pivot (red) is the nearest ancestor of the new key (green) whose BF became +2 or -2.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-5 What rotations buy</h2><figure><img src="../assets/notes/unit5-part4/figure-5.1.6-5.svg" alt="Figure 5.1.6-5 What rotations buy" loading="lazy"><figcaption>Figure 5.1.6-5. What rotations buy. A: with sorted input a plain BST becomes a chain while the AVL tree stays at height floor(log2 n). B: over 1000 random orders the AVL height stays under the worst-case bound, with about 0.45 rotations per insertion. C: Fibon</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Identify the case from the <b>first two steps</b> from the pivot towards the new key, not from where the new key finally sits. If the path from A goes left and then right, it is LR even if the new key is ten levels further down.</li><li>To read the sideways display, turn the page 90 degrees clockwise: the left edge becomes the top, so 40 is the root, 60 its right child and 20 its left child. Deleting 10 and 30 empties 40's left side, so BF(40) = -2 and BF(60) = -1: an RR case, and 60 becomes the root.</li><li>When asked "why is AVL search O(log n) in the worst case?" write the recurrence N(h) = N(h-1) + N(h-2) + 1, say that it grows like the Fibonacci numbers, and conclude h &lt; 1.44 log2(n + 2). That is the full-marks answer.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cost</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per node</td>
+<td>24 bytes (int key, int height, 2 pointers)</td>
+<td>malloc rounds to 32 bytes on glibc</td>
+</tr>
+<tr>
+<td>Extra over a plain BST</td>
+<td>0 bytes here: the height int fits in the padding after key</td>
+<td>BF alone would need 2 bits</td>
+</tr>
+<tr>
+<td>Tree of n nodes</td>
+<td>Θ(n)</td>
+<td>9 nodes of Tree V = 9 x 32 B = 288 B of heap</td>
+</tr>
+<tr>
+<td>Auxiliary space, recursive insert/delete</td>
+<td>O(h) = O(log n) stack frames</td>
+<td>at most 1.44 log2 n + 2 frames; 18 frames for n = 100000</td>
+</tr>
+<tr>
+<td>Auxiliary space, iterative insert (p2)</td>
+<td>explicit stack of MAXH = 64 pointers</td>
+<td>64 is enough for n up to 10^13 nodes</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td>O(1)</td>
+<td>three to five local pointer variables</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is an AVL tree and why is it needed?</dt><dd>A height-balanced BST in which the heights of the two subtrees of every node differ by at most one. A plain BST can degrade into a chain (height n - 1) with sorted input;</dd><dt>Define balance factor. What values are allowed?</dt><dd>BF(x) = height of the left subtree minus height of the right subtree. In an AVL tree BF is -1, 0 or +1 at every node; +2 or -2 after an update means a rotation is needed.</dd><dt>How do you decide which rotation to apply?</dt><dd>Find the pivot (nearest ancestor with |BF| = 2) and follow the first two steps from it towards the new key: LL needs a right rotation, RR a left rotation, LR a left-then-right double rotation, RL a right-then-left …</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 5</p><h2>5.5 Threaded tree, heaps and Huffman</h2><p class="sub">Syllabus 5.1.6.5-5.1.6.7</p></section>
+<section class="slide"><h2>1.1 Threaded binary tree: the idea</h2><p>A linked binary tree with n nodes has 2n link fields but only n - 1 of them point to children (every node except the root has exactly one parent). So <b>n + 1 links are NULL</b>: more than half the links store nothing. Tree T has 9 nodes, 18 links, 8 children and 10 NULLs.</p><ul><li>a NULL <b>left</b> link is replaced by a <b>thread</b> to the node's <b>in-order predecessor</b>;</li><li>a NULL <b>right</b> link is replaced by a thread to the node's <b>in-order successor</b>.</li></ul></section>
+<section class="slide"><h2>1.2 Telling threads from children</h2><p>A thread and a child pointer are both just addresses, so each node carries two flags (Horowitz &amp; Sahni):</p><div class="key"><b>Key concept</b> In a threaded tree, insucc(t) is: if t's right link is a thread, follow it (one step); otherwise go to the right child and then keep going left until you reach a node whose left link is a thread. That node is the successor.</div></section>
+<section class="slide"><h2>1.3 Advantages and disadvantages of threading</h2></section>
+<section class="slide"><h2>1.4 Heap: definitions</h2><p>A <b>heap</b> (binary heap) is a binary tree that satisfies two properties:</p><ul><li><b>Shape property:</b> it is a <b>complete</b> binary tree (Part 1): every level is full except possibly the last, which is filled from the left.</li><li><b>Order (heap) property:</b></li><li><b>Max heap:</b> every node's key is greater than or equal to its children's keys. The maximum is at the root.</li><li><b>Min heap:</b> every node's key is less than or equal to its children's keys. The minimum is at the root.</li></ul></section>
+<section class="slide"><h2>1.5 The heap as an ADT (priority queue)</h2><p>A heap is the standard implementation of the <b>priority queue</b> ADT from 2.4.3. The ordered and unordered array implementations of Unit 2 cost O(n) for one of insert or delete; the heap makes both O(log n).</p></section>
+<section class="slide"><h2>1.6 Max heap vs min heap vs BST</h2></section>
+<section class="slide"><h2>1.7 Huffman coding: the problem</h2><p>A <b>fixed-length code</b> gives every symbol the same number of bits: 6 symbols need ceil(log2 6) = 3 bits each. If some symbols are far more frequent than others, a <b>variable-length code</b> that gives frequent symbols short codes uses fewer bits in total.</p></section>
+<section class="slide"><h2>1.8 Huffman's algorithm in words</h2><p>1. Make each symbol a one-node tree, weighted by its frequency, and put all trees in a min heap. 2. Remove the two lightest trees, x then y. 3. Join them under a new internal node of weight w(x) + w(y), x as left child and y as right. 4. Put the new tree back in the heap. 5.</p><ul><li>Make each symbol a one-node tree, weighted by its frequency, and put all trees in a min heap.</li><li>Remove the two lightest trees, x then y.</li><li>Join them under a new internal node of weight w(x) + w(y), x as left child and y as right.</li><li>Put the new tree back in the heap.</li></ul><div class="key"><b>Key concept</b> WPL = the sum of the weights of all internal nodes. Each internal node's weight counts every leaf below it once, and a leaf at depth d lies below exactly d internal nodes. For the running example 14 + 25 + 30 + 55 + 100 = 224 bits.</div></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-6</h2><figure><img src="../assets/notes/unit5-part5/figure-5.1.6-6.svg" alt="Figure 5.1.6-6" loading="lazy"><figcaption>Figure 5.1.6-6. In-order threaded binary tree. A: Tree T with its 10 threads (ochre = to predecessor, green = to successor) and the header node. B: the node table with addresses. C: node layout and the meaning of the two flags.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-7</h2><figure><img src="../assets/notes/unit5-part5/figure-5.1.6-7.svg" alt="Figure 5.1.6-7" loading="lazy"><figcaption>Figure 5.1.6-7. Threaded traversal and insertion. A: the two cases of insucc. B: the stack-free in-order loop. C: inserting X as B's right child; H's left thread must be re-aimed from B to X.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-8</h2><figure><img src="../assets/notes/unit5-part5/figure-5.1.6-8.svg" alt="Figure 5.1.6-8" loading="lazy"><figcaption>Figure 5.1.6-8. Max heap and min heap. A: the running keys as a max heap; B: as a min heap; each drawn as a tree and as the array it is stored in. C: index facts (height, leaves, last parent).</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-9</h2><figure><img src="../assets/notes/unit5-part5/figure-5.1.6-9.svg" alt="Figure 5.1.6-9" loading="lazy"><figcaption>Figure 5.1.6-9. Reheap up and reheap down, drawn as trees: the moving key in green, the key it is about to swap with in red.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5.1.6-10</h2><figure><img src="../assets/notes/unit5-part5/figure-5.1.6-10.svg" alt="Figure 5.1.6-10" loading="lazy"><figcaption>Figure 5.1.6-10. Huffman's algorithm. A: the heap of trees after each of the 5 merges. B: the final tree with 0/1 edge labels. C: the code table, total bits and saving.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Always state your tie-breaking and left/right rule before drawing a Huffman tree. Examiners accept any valid Huffman tree, but they check that the total bits (WPL) is the minimum. Give the WPL and the average bits per symbol as a check.</li><li>Lipschutz presents Huffman's algorithm as "repeatedly combine the two smallest weights in a list". The heap is simply the fast way to find the two smallest: with a sorted list each step costs O(n), with a heap O(log n).</li><li>"Why is build-heap O(n)?" Answer in three lines: half the nodes are leaves and do no work; a quarter can move 1 level, an eighth 2 levels, and so on; the sum n(1/4 + 2/8 + 3/16 + ...) = n is linear.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Best Ω</th>
+<th>Average Θ</th>
+<th>Worst O</th>
+<th>Measured (running keys)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert</td>
+<td>Ω(1): new key not larger than its parent</td>
+<td>Θ(1) on random input (about 1.6 levels, Knuth)</td>
+<td>O(log n): new maximum climbs to a[1]</td>
+<td>44 needed 3 swaps = height of a[8]</td>
+</tr>
+<tr>
+<td>Delete root</td>
+<td>Ω(1) only for tiny heaps</td>
+<td>Θ(log n): the last leaf is small, sinks to the bottom</td>
+<td>O(log n)</td>
+<td>3 swaps for n = 10</td>
+</tr>
+<tr>
+<td>Peek (top)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>a[1]</td>
+</tr>
+<tr>
+<td>Search arbitrary key</td>
+<td>Ω(1)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>heaps are not search structures</td>
+</tr>
+<tr>
+<td>Growth by realloc</td>
+<td>amortised O(1) per insert</td>
+<td></td>
+<td>O(n) for the copy</td>
+<td>capacity 4 -&gt; 8 -&gt; 16</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why does an in-order threaded tree with n nodes have exactly n + 1 threads?</dt><dd>A binary tree with n nodes has 2n link fields. Every node except the root is pointed to by exactly one link, so n - 1 links are used.</dd><dt>What is the purpose of the header node in a threaded tree?</dt><dd>It removes the two special cases. The first node's left thread and the last node's right thread both point to the header instead of NULL, so insucc and inpred never test for NULL, and the traversal loop simply stops …</dd><dt>Why is a heap stored in an array rather than with pointers, and why 1-based?</dt><dd>A heap is always a complete binary tree, so the array has no gaps and no space is wasted; parent and child positions are found by arithmetic instead of pointers, which saves 16 bytes per node on a 64-bit machine.</dd></dl></section>
+<section class="slide s-title"><h2>Now practise</h2><p class="sub">Solved numericals, simulations and MCQs are on the unit pages of the study site.</p></section></div>
+<nav class="deck-nav" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&#8249;</button>
+<span id="count" aria-live="polite">1 / 1</span>
+<button type="button" id="next" aria-label="Next slide">&#8250;</button>
+<button type="button" id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+<div class="deck-bar"><i id="bar"></i></div>
+<script src="deck.js"></script>
+</body></html>

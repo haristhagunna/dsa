@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" role="img" aria-label="Balanced brackets with a stack:   { [ ( ) ] }"><rect x="1" y="1" width="898" height="418" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Balanced brackets with a stack:   { [ ( ) ] }</text>
+<rect x="55" y="55" width="70" height="40" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="90.0" y="82.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">{</text>
+<rect x="55" y="200" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="55" y="160" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="55" y="120" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="55" y="200" width="70" height="38" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="90.0" y="224.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">{</text>
+<text x="90" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push</text>
+<rect x="198" y="55" width="70" height="40" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="233.0" y="82.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">[</text>
+<rect x="198" y="200" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="198" y="160" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="198" y="120" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="198" y="200" width="70" height="38" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="233.0" y="224.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">{</text>
+<rect x="198" y="160" width="70" height="38" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="233.0" y="184.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">[</text>
+<text x="233" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push</text>
+<rect x="341" y="55" width="70" height="40" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="376.0" y="82.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<rect x="341" y="200" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="341" y="160" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="341" y="120" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="341" y="200" width="70" height="38" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="376.0" y="224.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">{</text>
+<rect x="341" y="160" width="70" height="38" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="376.0" y="184.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">[</text>
+<rect x="341" y="120" width="70" height="38" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="376.0" y="144.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<text x="376" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push</text>
+<rect x="484" y="55" width="70" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="519.0" y="82.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">)</text>
+<rect x="484" y="200" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="484" y="160" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="484" y="120" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="484" y="200" width="70" height="38" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="519.0" y="224.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">{</text>
+<rect x="484" y="160" width="70" height="38" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="519.0" y="184.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">[</text>
+<text x="519" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">( matches ) → pop</text>
+<rect x="627" y="55" width="70" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="662.0" y="82.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">]</text>
+<rect x="627" y="200" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="627" y="160" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="627" y="120" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="627" y="200" width="70" height="38" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="662.0" y="224.95" text-anchor="middle" font-size="17" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">{</text>
+<text x="662" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">[ matches ] → pop</text>
+<rect x="770" y="55" width="70" height="40" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="805.0" y="82.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">}</text>
+<rect x="770" y="200" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="770" y="160" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="770" y="120" width="70" height="38" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="805" y="262" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">{ matches } → pop</text>
+<rect x="40" y="300" width="820" height="90" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+<text x="450" y="330" text-anchor="middle" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Stack empty at the end → BALANCED ✓</text>
+<text x="450" y="358" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Fails if: a closing bracket meets the wrong opener  ( ]  ,  a closer arrives on an empty stack,</text>
+<text x="450" y="378" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">or the stack is not empty at the end  ( ( ).</text></svg>

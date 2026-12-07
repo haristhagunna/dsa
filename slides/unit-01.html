@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Unit 1 slides · BCACS202</title>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div class="deck" id="deck" tabindex="0" aria-roledescription="slide deck">
+<section class="slide s-title"><p class="kicker">BCACS202 Data Structures and Algorithms</p><h1>Unit 1</h1><h2>Foundations of Algorithm Analysis &amp; Memory Management</h2><p class="sub">6 lecture hours · Er. Harish Thagunna</p><p class="hint">Use ← → or swipe. Press F for full screen.</p></section>
+<section class="slide"><h2>In this unit</h2><ol><li><b>1.1</b> Data, ADTs, pointers and memory</li><li><b>1.2</b> Structured data representation</li><li><b>1.3</b> Algorithm analysis framework</li></ol></section>
+<section class="slide s-section"><p class="kicker">Unit 1</p><h2>1.1 Data, ADTs, pointers and memory</h2><p class="sub">Syllabus 1.1-1.2</p></section>
+<section class="slide"><h2>1A Data and data types (syllabus 1.1.1)</h2><p><b>Data</b> is a set of raw facts or figures with no meaning on their own: <code>25</code>, <code>Ram</code>, <code>5.8</code>, <code>Pokhara</code>. <b>Information</b> is data that has been processed and put in context so it means something: "Ram is 25 years old and 5.8 ft tall." Computers store and move data; people consume information.</p><ul><li><b>What values it may hold</b> (the domain), for example whole numbers only.</li><li><b>How much memory it needs</b> and how its bits are laid out.</li><li><b>Which operations are legal</b> on it, for example <code>%</code> is defined for <code>int</code> but not for <code>float</code>.</li><li><b>Derived types</b> are built from primitives by the language: arrays (<code>int a[10]</code>), pointers (<code>int *p</code>), functions.</li></ul><div class="key"><b>Key concept</b> A data type is a pair (values, operations). The type, not the value, tells the compiler how many bytes to reserve and which machine instructions to use.</div></section>
+<section class="slide"><h2>1B Data structures (syllabus 1.1.2)</h2><p>A <b>data structure</b> is a particular way of storing and organising data in memory so that it can be accessed and changed efficiently. The same set of contact names can sit in an unsorted array, a sorted array, a linked list or a tree. The data is identical; the time to find one name differs by orders of magnitude.</p><ul><li><b>Primitive data structures</b> are the primitive types themselves: <code>int</code>, <code>float</code>, <code>char</code>, <code>double</code>, pointer. They hold one value and are manipulated …</li><li><b>Non-primitive data structures</b> are built from primitives and hold many values:</li><li><b>Linear:</b> elements form a sequence, and each element (except the first and last) has exactly one predecessor and one successor.</li><li><b>Non-linear:</b> an element can be connected to several others, forming a hierarchy or network. Examples: tree, graph, heap, trie.</li></ul><div class="key"><b>Key concept</b> Linear vs non-linear is about the relationship between elements (one successor or many), not about how they sit in memory. A linked list is linear even though its nodes are scattered across the heap.</div></section>
+<section class="slide"><h2>1C Abstract Data Types (syllabus 1.1.3)</h2><p>An <b>Abstract Data Type (ADT)</b> is a mathematical model of a data type defined purely by its <b>behaviour</b>: the set of values it can hold and the operations that can be performed on them, together with the rules those operations obey. An ADT says <b>what</b> the type does and never <b>how</b> it is stored.</p><ul><li><b>Name</b> of the type, for example <code>Stack</code>.</li><li><b>Value definition</b>: what a value of the type is, for example a finite ordered sequence of elements.</li><li><b>Operations</b>, each with a signature (inputs and output), a <b>precondition</b> that must hold before the call and a <b>postcondition</b> that holds after …</li><li><b>Axioms</b> (optional): rules that relate the operations.</li></ul><div class="key"><b>Key concept</b> An ADT is a contract. It promises behaviour (LIFO for a stack) and says nothing about arrays, pointers or memory.</div></section>
+<section class="slide"><h2>1D ADT vs concrete data structure (syllabus 1.1.4)</h2><p>A <b>concrete data structure</b> (also called a data structure implementation) is a specific arrangement of bytes in memory, together with the code that manipulates it, that realises an ADT. The ADT is the contract; the concrete structure fulfils it.</p></section>
+<section class="slide"><h2>1E Pointers (syllabus 1.2.1)</h2><p>Every byte of main memory has a numeric <b>address</b>. A <b>pointer</b> is a variable whose value is the address of another object. If <code>x</code> is an <code>int</code> stored at address <code>0x7ffd1000</code>, then a pointer <code>p</code> that holds <code>0x7ffd1000</code> is said to <b>point to</b> <code>x</code>.</p><ul><li><code>&amp;</code> (<b>address-of</b>): <code>&amp;x</code> gives the address of <code>x</code>.</li><li><code><i></code> (<b>dereference</b> or indirection): <code></i>p</code> gives the object stored at the address in <code>p</code>.</li><li><b>Pointer + integer</b> and <b>pointer − integer</b>: <code>p + k</code> moves k <b>elements</b>, not k bytes.</li><li><b>Increment and decrement</b>: <code>p++</code>, <code>p--</code>.</li></ul><div class="key"><b>Key concept</b> address(p + k) = address(p) + k × sizeof(*p). The pointer's type sets the step size and how many bytes a dereference reads.</div></section>
+<section class="slide"><h2>1F The C memory model and static allocation (syllabus 1.2.2)</h2><p>When a C program runs, the operating system gives it a <b>virtual address space</b> divided into segments. From low addresses to high addresses:</p><ul><li><b>Global variables</b> and <b><code>static</code> variables</b> (in <code>.data</code> or <code>.bss</code>). They exist for the whole run and are zero-initialised if no initialiser is …</li><li><b>Fixed-size local arrays and variables</b> (on the stack). Strictly these are <b>automatic</b> storage: the size is fixed at compile time, but the space …</li><li>The size must be known in advance. Declaring <code>int marks[1000]</code> for a class of 40 wastes 960 × 4 = 3,840 bytes; a class of 1,001 overflows it.</li><li>The size cannot change while the program runs.</li></ul><div class="key"><b>Key concept</b> Static storage (Data, BSS) lives for the whole program; automatic storage (stack) lives for one function call; dynamic storage (heap) lives until <code>free</code>.</div></section>
+<section class="slide"><h2>1G Dynamic memory allocation (syllabus 1.2.3)</h2><p><b>Dynamic (run-time) allocation</b> requests memory from the <b>heap</b> while the program runs, in exactly the amount needed, and returns it when finished. The four functions are declared in <code>&lt;stdlib.h&gt;</code>, and <code>size_t</code> is an unsigned integer type.</p><ul><li><b>Shrink or grow in place:</b> if there is free space right after the block, it is extended, and the same address is returned.</li><li><b>Move:</b> otherwise a new block of <code>new_size</code> bytes is allocated, the old contents are copied, the old block is freed, and the new address is …</li><li><b>Special arguments:</b> <code>realloc(NULL, n)</code> behaves like <code>malloc(n)</code>. <code>realloc(p, 0)</code> is implementation-defined before C23 and undefined behaviour in …</li><li>Pass only a pointer that came from <code>malloc</code>, <code>calloc</code> or <code>realloc</code> and has not already been freed. Freeing a stack address or a pointer into the …</li></ul></section>
+<section class="slide"><h2>1H Dangling pointers, memory leaks and other heap errors (syllabus 1.2.3)</h2><p>A <b>dangling pointer</b> still holds an address, but the object at that address no longer exists. Using it (reading, writing or freeing again) is undefined behaviour: the program may print stale data, corrupt other data, or crash. Three common causes:</p><ul><li><b>Use after free:</b></li><li><b>Returning the address of a local variable:</b></li><li><b>Variable going out of scope, or <code>realloc</code> moving a block</b> while another pointer still points to the old place.</li><li><b>Double free:</b> calling <code>free</code> twice on the same block corrupts the allocator's lists. Setting the pointer to <code>NULL</code> after the first <code>free</code> makes …</li></ul><div class="key"><b>Key concept</b> Dangling pointer = pointer without memory. Memory leak = memory without pointer. One <code>free</code> per allocation, followed by <code>p = NULL;</code>, prevents both.</div></section>
+<section class="slide s-fig"><h2>Figure 5. Primitive data types as bytes in memory</h2><figure><img src="../assets/notes/unit1-part1/figure-5.png" alt="Figure 5. Primitive data types as bytes in memory" loading="lazy"><figcaption>Figure 5. Each primitive type as a row of bytes. <code>int</code>, <code>float</code>, <code>long</code> and <code>double</code> all store 25, but the size and bit pattern differ with the type.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 1. Classification of data structures</h2><figure><img src="../assets/notes/unit1-part1/figure-1.png" alt="Figure 1. Classification of data structures" loading="lazy"><figcaption>Figure 1. Primitive vs non-primitive, then linear vs non-linear, with examples of each.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2. ADT encapsulation architecture</h2><figure><img src="../assets/notes/unit1-part1/figure-2.png" alt="Figure 2. ADT encapsulation architecture" loading="lazy"><figcaption>Figure 2. The application layer calls only the public interface; the concrete implementation stays hidden behind the encapsulation boundary.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6. One ADT, many concrete data structures</h2><figure><img src="../assets/notes/unit1-part1/figure-6.png" alt="Figure 6. One ADT, many concrete data structures" loading="lazy"><figcaption>Figure 6. The Stack ADT realised by a fixed array, a dynamic array and a singly linked list. Costs differ; behaviour does not.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7. A pointer, and how its type sets the step size</h2><figure><img src="../assets/notes/unit1-part1/figure-7.png" alt="Figure 7. A pointer, and how its type sets the step size" loading="lazy"><figcaption>Figure 7. (a) A pointer holding the address of an <code>int</code>. (b) The same base address stepped as <code>char <i></code> (1 byte), <code>int </i></code> (4 bytes) and <code>double *</code> (8 bytes).</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 8. Double pointer and array of pointers</h2><figure><img src="../assets/notes/unit1-part1/figure-8.png" alt="Figure 8. Double pointer and array of pointers" loading="lazy"><figcaption>Figure 8. <code>pp</code> points to <code>ap[0]</code>; each <code>ap[i]</code> points into <code>nums</code>. Follow two arrows for <code>**pp</code>.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 3. Memory layout of a running C program</h2><figure><img src="../assets/notes/unit1-part1/figure-3.png" alt="Figure 3. Memory layout of a running C program" loading="lazy"><figcaption>Figure 3. Text, Data and BSS at low addresses; the heap grows up and the stack grows down toward the free gap.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4. What malloc, calloc and realloc hand back</h2><figure><img src="../assets/notes/unit1-part1/figure-4.png" alt="Figure 4. What malloc, calloc and realloc hand back" loading="lazy"><figcaption>Figure 4. <code>malloc</code> returns garbage, <code>calloc</code> returns zeros, <code>realloc</code> grows in place (Case A) or moves and copies (Case B), and <code>free</code> leaves a dangling pointer until it is set to NULL.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 9. Dangling pointer vs memory leak</h2><figure><img src="../assets/notes/unit1-part1/figure-9.png" alt="Figure 9. Dangling pointer vs memory leak" loading="lazy"><figcaption>Figure 9. A dangling pointer is a pointer without memory; a leak is memory without a pointer.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>A classification question is worth full marks only with the tree diagram (Figure 1) and at least two examples per leaf category.</li><li>For "Differentiate ADT and data structure", draw the one-to-many picture (one Stack ADT, two implementations; Figure 2) beside the comparison table. Examiners reward the example as much as the table.</li><li><code>malloc</code> vs <code>calloc</code> in one line: <code>malloc</code> takes one argument and leaves garbage; <code>calloc</code> takes two arguments (count, size) and zeroes every byte.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Best case Ω</th>
+<th>Average case Θ</th>
+<th>Worst case O</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address of <code>a[k]</code> (Algorithm 3.1), <code>*p</code>, <code>p + k</code></td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Traverse or sum an array of n elements (Program 4.3)</td>
+<td>Ω(n)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><code>push</code> / <code>pop</code> / <code>peek</code> on the array stack (Algorithm 3.5)</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><code>malloc(n * W)</code> (allocator model below)</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>the block itself, n × W bytes</td>
+</tr>
+<tr>
+<td><code>calloc(n, W)</code></td>
+<td>Ω(n)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>n × W bytes</td>
+</tr>
+<tr>
+<td><code>realloc</code> from n to m elements</td>
+<td>Ω(1), in place</td>
+<td>depends on heap state</td>
+<td>O(min(n, m)), when the block moves</td>
+<td>m × W bytes (both blocks exist briefly while copying)</td>
+</tr>
+<tr>
+<td>RESIZE_ARRAY with zeroing (Algorithm 3.3), growing n to m</td>
+<td>Ω(m − n)</td>
+<td>Θ(m − n) to Θ(m)</td>
+<td>O(m)</td>
+<td>O(1) beyond the block</td>
+</tr>
+<tr>
+<td><code>free(p)</code> / RELEASE (Algorithm 3.4)</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>ALLOC_2D with R rows of C columns (Algorithm 3.6)</td>
+<td>Ω(R × C)</td>
+<td>Θ(R × C)</td>
+<td>O(R × C)</td>
+<td>R × C × W + R × 8 bytes</td>
+</tr>
+<tr>
+<td>Append to a doubling dynamic array (5.5)</td>
+<td>Ω(1)</td>
+<td>Θ(1) amortised</td>
+<td>O(n) for the single append that triggers a copy</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is the difference between an Abstract Data Type and a data structure?</dt><dd>An ADT defines a type by its values and operations only, saying what can be done (for example, a Stack with push, pop and isEmpty obeying LIFO).</dd><dt>If <code>int *p</code> holds 0x2000, what is <code>p + 3</code>, and why?</dt><dd>0x200C. Pointer arithmetic moves in units of the pointed-to type: 0x2000 + 3 × sizeof(int) = 0x2000 + 12 = 0x200C. For <code>char <i></code> it would be 0x2003; for <code>double </i></code>, 0x2018.</dd><dt>Differentiate <code>malloc</code> and <code>calloc</code>.</dt><dd><code>malloc(size)</code> takes one argument, allocates <code>size</code> bytes and leaves them uninitialised. <code>calloc(n, size)</code> takes two arguments, allocates n × size bytes and sets every byte to zero.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 1</p><h2>1.2 Structured data representation</h2><p class="sub">Syllabus 1.3</p></section>
+<section class="slide"><h2>1.3.1 Dynamic multidimensional arrays and structures</h2><p>A <b>multidimensional array</b> is a collection of elements of one type, each reached by two or more subscripts. A 2D array <code>A</code> with <code>M</code> rows and <code>N</code> columns holds <code>M × N</code> elements; <code>A[i][j]</code> is the element in row <code>i</code>, column <code>j</code>. Main memory, however, is one long line of byte addresses.</p><div class="key"><b>Key concept</b> <code>int *<i></code> is not a 2D array type. It is a pointer to a pointer. It only behaves like a matrix because we built an array of row pointers for it to point at. A static <code>int a[3][4]</code> decays to <code>int (</i>)[4]</code>, never to <code>int <b></code>, so <code>a</code> cannot be passed where <code>int </b></code> is expected.</div></section>
+<section class="slide"><h2>1.3.2 Representations of sparse matrices and optimized multi-dimensional arrays</h2><p>A matrix is <b>dense</b> when most of its entries are non-zero and <b>sparse</b> when most are zero. There is no single cut-off;</p><ul><li>Row 0 is a <b>header</b>: <code>(number of rows m, number of columns n, number of non-zero values k)</code>.</li><li>Rows 1 to <code>k</code> hold the triples in <b>row-major order</b>: sorted by row, and by column within a row. Scanning the matrix row by row produces this order …</li><li><b>Count:</b> <code>row_terms[c]</code> = number of terms of <code>A</code> in column <code>c</code> (this will be the number of terms in row <code>c</code> of <code>B</code>).</li><li><b>Prefix sum:</b> <code>starting_pos[0] = 1</code>, and <code>starting_pos[c] = starting_pos[c−1] + row_terms[c−1]</code>. This is the index in <code>B</code> where row <code>c</code> of <code>B</code> …</li></ul><div class="key"><b>Key concept</b> Fast transpose is a counting sort keyed on the column number. <code>row_terms</code> is the histogram and <code>starting_pos</code> is its running total. The same trick reappears later as counting sort and radix sort.</div></section>
+<section class="slide"><h2>1.3.3 Polynomial representation and operations using dynamic arrays</h2><p>A polynomial in one variable is a sum of <b>terms</b> <code>aᵢxᵉⁱ</code>, each with a <b>coefficient</b> <code>aᵢ</code> and a non-negative integer <b>exponent</b> <code>eᵢ</code>. The <b>degree</b> is the largest exponent with a non-zero coefficient.</p><ul><li>If <code>P1[i].exp &gt; P2[j].exp</code>, copy <code>P1[i]</code> to <code>R[k]</code>; advance <code>i</code> and <code>k</code>.</li><li>If <code>P1[i].exp &lt; P2[j].exp</code>, copy <code>P2[j]</code> to <code>R[k]</code>; advance <code>j</code> and <code>k</code>.</li><li>If they are equal, add the coefficients; store the term only if the sum is non-zero; advance <code>i</code> and <code>j</code> (and <code>k</code> only if stored).</li><li>When one array runs out, copy the rest of the other.</li></ul><div class="key"><b>Key concept</b> The <code>{coeff, exp}</code> array is the polynomial version of the triplet table: store only non-zero entries together with their position (here the exponent). The same idea, a value plus its "address", runs through all of topic 1.3.</div></section>
+<section class="slide s-fig"><h2>Fig. 1.3.1-A Dynamic 2D array memory layout</h2><figure><img src="../assets/notes/unit1-part2/fig-A.svg" alt="Fig. 1.3.1-A Dynamic 2D array memory layout" loading="lazy"><figcaption>Fig. 1.3.1-A. Dynamic 2D array memory layout: (a) one contiguous 48-byte block indexed as a[i·4 + j]; (b) an int ** pointing to an array of three row pointers, each pointing to its own 16-byte row on the heap.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.1-B Row-major vs column-major mapping of a 3 x 4 matrix</h2><figure><img src="../assets/notes/unit1-part2/fig-B.svg" alt="Fig. 1.3.1-B Row-major vs column-major mapping of a 3 x 4 matrix" loading="lazy"><figcaption>Fig. 1.3.1-B. Row-major vs column-major mapping of a 3 × 4 matrix into linear addresses 0x1000 to 0x102C. Colour marks the row of each element, so the interleaving in column-major order is visible at a glance.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.1-C Array of structures vs self-referential structures</h2><figure><img src="../assets/notes/unit1-part2/fig-C.svg" alt="Fig. 1.3.1-C Array of structures vs self-referential structures" loading="lazy"><figcaption>Fig. 1.3.1-C. Array of structures vs self-referential structures: (a) three padded Student records in one 48-byte block, with field offsets +0, +4 and +8; (b) three Node structs allocated separately and linked through next, ending in NULL.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.2-A Sparse 5 x 6 matrix to 3-tuple table</h2><figure><img src="../assets/notes/unit1-part2/fig-D.svg" alt="Fig. 1.3.2-A Sparse 5 x 6 matrix to 3-tuple table" loading="lazy"><figcaption>Fig. 1.3.2-A. Sparse 5 × 6 matrix compressed into its (k+1) × 3 triplet table. Red badges number each non-zero in scan order, which is its row in the table; the bars compare 120 bytes dense with 96 bytes as triplets.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.2-B Fast transpose trace</h2><figure><img src="../assets/notes/unit1-part2/fig-E.svg" alt="Fig. 1.3.2-B Fast transpose trace" loading="lazy"><figcaption>Fig. 1.3.2-B. Fast transpose: row_terms counts each column, starting_pos turns the counts into start positions, and each arrow drops one term of A straight into its final slot in B. Column 4 is empty, so it gets no slot.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.2-C Lower-triangular and tridiagonal packing</h2><figure><img src="../assets/notes/unit1-part2/fig-F.svg" alt="Fig. 1.3.2-C Lower-triangular and tridiagonal packing" loading="lazy"><figcaption>Fig. 1.3.2-C. Optimized storage: lower-triangular and tridiagonal 6 × 6 matrices packed into 1-D arrays of 21 and 16 cells. A[4][2] maps to k = 12 (address 0x4030) and A[4][5] to k = 13 (address 0x4034) with base 0x4000.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.3-A Dynamic array polynomial addition</h2><figure><img src="../assets/notes/unit1-part2/fig-G.svg" alt="Fig. 1.3.3-A Dynamic array polynomial addition" loading="lazy"><figcaption>Fig. 1.3.3-A. Dynamic array polynomial representation: P1 and P2 stored as arrays of {coeff, exp} structs are merged by two pointers into the resultant array R. Equal exponents are added; the cancelled x terms are dropped, so R uses 4 of its 8 slots.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Fig. 1.3.3-B Horner's method</h2><figure><img src="../assets/notes/unit1-part2/fig-H.svg" alt="Fig. 1.3.3-B Horner&#x27;s method" loading="lazy"><figcaption>Fig. 1.3.3-B. Horner's method evaluating P1(x) = 7x⁵ + 4x³ + 9x + 2 at x = 2 as a synthetic-division table: each running sum is doubled and added to the next coefficient, giving 276 with 5 multiplications instead of 15.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Always compute <code>M</code> and <code>N</code> from the bounds first: <code>M = U1 − L1 + 1</code>. Most lost marks come from using <code>U1</code> in place of <code>M</code>, or forgetting the <code>+1</code> when a lower bound is negative, for example <code>A[−3..6]</code> has 10 rows, not 9.</li><li>Count the header row. A table for <code>k</code> non-zeros has <code>k + 1</code> rows, not <code>k</code>. Forgetting it gives the wrong break-even point and the wrong percentage.</li><li>In a written answer, state the precondition ("terms are stored in decreasing order of exponent") before the algorithm. Without it the merge is wrong, and examiners look for it.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Best Ω</th>
+<th>Average Θ</th>
+<th>Worst O</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contiguous allocate / free</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Row-pointer allocate / free</td>
+<td>m</td>
+<td>m</td>
+<td>m</td>
+<td>Θ(m) pointers</td>
+</tr>
+<tr>
+<td>Fill / traverse m × n</td>
+<td>mn</td>
+<td>mn</td>
+<td>mn</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Address of A[i][j] (either order)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>s[i] in array of structures</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>i-th node of a chain</td>
+<td>1</td>
+<td>n</td>
+<td>n</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why is <code>arr[i][j]</code> valid for `int</dt><dd>arr<code> when </code>arr<code> is not a 2D array?*<i> A: </code>arr[i]<code> means </code></i>(arr + i)<code>, which reads the i-th row pointer; </code>[j]` then indexes that row. Two pointer dereferences produce the element.</dd><dt>Give one advantage and one disadvantage of the `int</dt><dd>` layout over one contiguous block.** A: Advantage: rows can have different lengths (jagged arrays) and can be swapped by swapping pointers.</dd><dt>In what order must a row-pointer array be freed, and why?</dt><dd>Every row first, then the pointer array. Freeing the pointer array first destroys the only copies of the row addresses, so the rows leak.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 1</p><h2>1.3 Algorithm analysis framework</h2><p class="sub">Syllabus 1.4</p></section>
+<section class="slide"><h2>1. Conceptual Theory &amp; Intuition</h2><p><b>Definition (Horowitz &amp; Sahni).</b> An <i>algorithm</i> is a finite set of instructions that, if followed, accomplishes a particular task. In addition, every algorithm must satisfy the following criteria.</p><div class="key"><b>Key concept</b> Finiteness is about <i>every</i> valid input, not just the inputs you tried. To show finiteness you give a <i>termination argument</i>: a non-negative integer quantity that strictly decreases each iteration (for Euclid, the second argument n).</div></section>
+<section class="slide"><h2>2. Visual Figures &amp; Memory/Structure Diagrams</h2><p>The algorithm is a black box that maps a well-defined input set to an output set; the five characteristics are the contract around the box.</p></section>
+<section class="slide"><h2>3. Formal Algorithm</h2><p><b>Algorithm 1.1 GCD(M, N)</b> (Euclid; Lipschutz numbered-step style)</p><ul><li><b>Input:</b> Integers M ≥ 0, N ≥ 0, not both zero.</li><li><b>Output:</b> G = gcd(M, N), the largest integer dividing both.</li><li><b>Data Structures Used:</b> Three scalar integer variables M, N, R (no arrays).</li><li><b>Edge/Boundary Conditions:</b> M = N = 0 is rejected (gcd undefined). N = 0 returns M immediately (zero iterations). Negative values are rejected by …</li></ul></section>
+<section class="slide"><h2>4. Complete, Compilable C Implementation</h2><p>/<i> Returns gcd(m, n) for m &gt;= 0, n &gt;= 0, not both zero. </i> <i>iters receives the number of loop iterations performed. </i>/ int gcd(int m, int n, int <i>iters) { int r; </i>iters = 0; while (n != 0) { /<i> Definite test: n != 0 </i>/ r = m % n; /<i> Effective: one integer division </i>/ m = n; n = r;</p></section>
+<section class="slide"><h2>5. Rigorous Complexity Analysis</h2><p>Let k be the number of loop iterations; each iteration does a constant number c of steps (test, mod, two assignments, counter), so T = c·k + c′.</p><ul><li><b>Best case Ω(1):</b> N = 0 (k = 0) or N divides M (k = 1). Example: gcd(17, 0), gcd(18, 6).</li><li><b>Key lemma:</b> if R = M mod N with M ≥ N &gt; 0, then R &lt; M / 2. Proof: if N ≤ M/2 then R &lt; N ≤ M/2; if N &gt; M/2 then M/N &lt; 2, so the quotient is 1 and R …</li><li><b>Worst case O(log N):</b> by the lemma the first argument at least halves every two iterations, so k ≤ 2·⌈log₂ M⌉ + 1. Lamé's theorem sharpens this: …</li><li><b>Average case Θ(log N):</b> over random inputs the expected number of divisions is about 0.843 · ln N (Knuth, TAOCP Vol. 2), which is Θ(log N).</li></ul></section>
+<section class="slide"><h2>6. Fully Solved University Exam Numericals</h2><p><b>Numerical 1.1 (standard).</b> State, with reason, whether each procedure is an algorithm. If not, name the property violated.</p><ul><li>(a) Step 1: Set I := 1. Step 2: Repeat while I &gt; 0: Set I := I + 1. Step 3: Write I.</li><li>(b) Step 1: Read X. Step 2: Add 6 or 7 to X. Step 3: Write X.</li><li>(c) Step 1: Read A, B. Step 2: Set S := A + B. Step 3: Exit.</li><li>(d) Step 1: Set X := π × e exactly (all digits). Step 2: Write X.</li></ul></section>
+<section class="slide"><h2>7. Quick Revision &amp; Viva-Voce Bank</h2><p>1. <b>Q: Name the five characteristics of an algorithm.</b> A: Finiteness, Definiteness, Input (zero or more), Output (one or more), Effectiveness. 2. <b>Q: Is an operating system an algorithm?</b> A: No. It is designed never to terminate, so it violates Finiteness; it is a program (Horowitz &amp; Sahni's own example). 3.</p><ul><li><b>Q: Name the five characteristics of an algorithm.</b> A: Finiteness, Definiteness, Input (zero or more), Output (one or more), Effectiveness.</li><li><b>Q: Is an operating system an algorithm?</b> A: No. It is designed never to terminate, so it violates Finiteness; it is a program (Horowitz &amp; Sahni's …</li><li><b>Q: Difference between Definiteness and Effectiveness?</b> A: Definiteness asks whether a step has one exact meaning; Effectiveness asks whether that …</li><li><b>Q: Can an algorithm have no input?</b> A: Yes, zero inputs are allowed (print the first 10 primes). It must have at least one output.</li></ul></section>
+<section class="slide"><h2>1. Conceptual Theory &amp; Intuition</h2><p><b>Definition (Horowitz &amp; Sahni).</b> The time T(P) taken by a program P is the sum of its compile time and its run time. Compile time does not depend on the instance, so analysis concentrates on the run time t_P(n), expressed as a count of <i>program steps</i>.</p><ul><li><i>Global counter method:</i> insert <code>count++</code> after every statement and loop test; run and print count. Program 1.4.2.1 below does exactly this.</li><li><i>Step table method:</i> for each line write s/e (steps per execution) and frequency (how many times it executes); total steps = Σ (s/e × frequency).</li></ul><div class="key"><b>Key concept</b> Best, average and worst case are three different <i>functions</i> of n. O, Θ and Ω are three different <i>bounds</i> that can be applied to any one of them. "The worst case of linear search is Θ(n)" is a correct and complete statement.</div></section>
+<section class="slide s-fig"><h2>Figure 1</h2><figure><img src="../assets/notes/unit1-part3/figure-1.svg" alt="Figure 1" loading="lazy"><figcaption>Figure 1. The five characteristics of an algorithm, with a valid procedure (Euclid) and four invalid ones, each failing one property.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 2</h2><figure><img src="../assets/notes/unit1-part3/figure-2.svg" alt="Figure 2" loading="lazy"><figcaption>Figure 2. Frequency step-count breakdown: the dependent nested loop annotated line by line with s/e, frequency and total, summing to T(n) = n² + 3n + 1.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 3</h2><figure><img src="../assets/notes/unit1-part3/figure-3.svg" alt="Figure 3" loading="lazy"><figcaption>Figure 3. Best, average and worst case of linear search on ten elements, with the step count for each key position.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4</h2><figure><img src="../assets/notes/unit1-part3/figure-4.svg" alt="Figure 4" loading="lazy"><figcaption>Figure 4. Space complexity breakdown: total memory S(P) split into the fixed part (instructions, constants, simple variables) and the variable part (dynamic arrays, recursion stack frames).</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 5</h2><figure><img src="../assets/notes/unit1-part3/figure-5.svg" alt="Figure 5" loading="lazy"><figcaption>Figure 5. Iterative vs recursive array sum for n = 100: one 28-byte frame against 101 frames of 20 bytes each, with the 400-byte array shared by both.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 8</h2><figure><img src="../assets/notes/unit1-part3/figure-8.svg" alt="Figure 8" loading="lazy"><figcaption>Figure 8. Finding c and n₀ for f(n) = 5n³ + 3n² + 7n + 10: f crosses below 6n³ at n = 5 and lies below 25n³ from n = 1.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 9</h2><figure><img src="../assets/notes/unit1-part3/figure-9.svg" alt="Figure 9" loading="lazy"><figcaption>Figure 9. The Theta sandwich for f(n) = 4n² − 6n + 2 between n² and 4n²; at n = 1, f(1) = 0 falls outside the band, so n₀ = 2.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 7</h2><figure><img src="../assets/notes/unit1-part3/figure-7.svg" alt="Figure 7" loading="lazy"><figcaption>Figure 7. Growth-rate comparison of 1, log n, n, n log n, n² and 2ⁿ for n = 1 to 16: the exponential curve leaves the 300-step chart at about n = 8.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6</h2><figure><img src="../assets/notes/unit1-part3/figure-6.svg" alt="Figure 6" loading="lazy"><figcaption>Figure 6. Asymptotic curves for O, Θ and Ω side by side, each showing f(n) bounded by c · g(n) after the threshold n₀.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When a question asks "Is the following an algorithm? Justify", name the exact property violated and point to the exact step that violates it. A table with the five properties and a yes/no column earns full marks.</li><li>Worst-case analysis is the default in exams and in practice because it is a guarantee: the algorithm never takes longer. Always state which case you analysed.</li><li>In S(P) questions, state your sizeof assumptions first (int = 4 B, pointer = 8 B, return address = 8 B), then list every variable in a table with its size. Examiners give marks for the table even if the final arithmetic slips.</li></ul></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Name the five characteristics of an algorithm.</dt><dd>Finiteness, Definiteness, Input (zero or more), Output (one or more), Effectiveness.</dd><dt>Is an operating system an algorithm?</dt><dd>No. It is designed never to terminate, so it violates Finiteness; it is a program (Horowitz &amp; Sahni's own example).</dd><dt>Difference between Definiteness and Effectiveness?</dt><dd>Definiteness asks whether a step has one exact meaning; Effectiveness asks whether that meaning can actually be carried out in finite time with basic operations. "Divide by 0" fails Definiteness;</dd></dl></section>
+<section class="slide s-title"><h2>Now practise</h2><p class="sub">Solved numericals, simulations and MCQs are on the unit pages of the study site.</p></section></div>
+<nav class="deck-nav" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&#8249;</button>
+<span id="count" aria-live="polite">1 / 1</span>
+<button type="button" id="next" aria-label="Next slide">&#8250;</button>
+<button type="button" id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+<div class="deck-bar"><i id="bar"></i></div>
+<script src="deck.js"></script>
+</body></html>

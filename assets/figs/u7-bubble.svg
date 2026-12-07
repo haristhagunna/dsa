@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" role="img" aria-label="Bubble sort: the biggest value &#x27;bubbles&#x27; to the end each pass"><rect x="1" y="1" width="898" height="538" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Bubble sort: the biggest value &#x27;bubbles&#x27; to the end each pass</text>
+<text x="108" y="77.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p1: 5&gt;1</text>
+<rect x="120" y="55" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="143.0" y="76.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="166" y="55" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="189.0" y="76.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="212" y="55" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="235.0" y="76.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="258" y="55" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="281.0" y="76.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="304" y="55" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="327.0" y="76.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="123.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p1: 5&gt;4</text>
+<rect x="120" y="101" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="122.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="101" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="189.0" y="122.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="212" y="101" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="235.0" y="122.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="258" y="101" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="281.0" y="122.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="304" y="101" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="327.0" y="122.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="169.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p1: 5&gt;2</text>
+<rect x="120" y="147" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="168.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="147" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="189.0" y="168.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="212" y="147" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="235.0" y="168.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="258" y="147" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="281.0" y="168.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="304" y="147" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="327.0" y="168.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="215.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p1: 5≤8</text>
+<rect x="120" y="193" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="214.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="193" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="189.0" y="214.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="212" y="193" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="235.0" y="214.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="258" y="193" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="281.0" y="214.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="304" y="193" width="46" height="34" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="327.0" y="214.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="273.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">after pass 1</text>
+<rect x="120" y="251" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="272.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="251" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="189.0" y="272.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="212" y="251" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="235.0" y="272.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="258" y="251" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="281.0" y="272.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="304" y="251" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="327.0" y="272.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="319.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">after pass 2</text>
+<rect x="120" y="297" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="318.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="297" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="189.0" y="318.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="212" y="297" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="235.0" y="318.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="258" y="297" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="281.0" y="318.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="304" y="297" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="327.0" y="318.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="365.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">after pass 3</text>
+<rect x="120" y="343" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="364.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="343" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="189.0" y="364.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="212" y="343" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="235.0" y="364.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="258" y="343" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="281.0" y="364.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="304" y="343" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="327.0" y="364.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="108" y="411.0" text-anchor="end" font-size="11" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">after pass 4</text>
+<rect x="120" y="389" width="46" height="34" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="143.0" y="410.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="166" y="389" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="189.0" y="410.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="212" y="389" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="235.0" y="410.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="258" y="389" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="281.0" y="410.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="304" y="389" width="46" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="327.0" y="410.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="430" y="453" text-anchor="middle" font-size="11" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Compare neighbours, swap if out of order.  Green = already in final place.  Worst/avg O(n²), best O(n) with a &#x27;no swap&#x27; flag.  Stable, in-place.</text>
+<text x="640" y="90" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Pass 1 in detail</text>
+<text x="640" y="105" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">(amber = being compared)</text></svg>

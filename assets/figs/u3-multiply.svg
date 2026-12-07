@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" role="img" aria-label="Multiplication of natural numbers by recursion:  mul(4, 3)"><rect x="1" y="1" width="778" height="228" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="390.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Multiplication of natural numbers by recursion:  mul(4, 3)</text>
+<rect x="25" y="70" width="170" height="46" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="110.0" y="97.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">mul(4,3)</text>
+<line x1="197" y1="93" x2="213" y2="93" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="213,93 204.9,96.9 204.9,89.1" fill="#94a3b8"/>
+<rect x="215" y="70" width="170" height="46" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="300.0" y="97.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4 + mul(4,2)</text>
+<line x1="387" y1="93" x2="403" y2="93" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="403,93 394.9,96.9 394.9,89.1" fill="#94a3b8"/>
+<rect x="405" y="70" width="170" height="46" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="490.0" y="97.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4 + 4 + mul(4,1)</text>
+<line x1="577" y1="93" x2="593" y2="93" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="593,93 584.9,96.9 584.9,89.1" fill="#94a3b8"/>
+<rect x="595" y="70" width="170" height="46" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="680.0" y="97.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4 + 4 + 4</text>
+<text x="390" y="160" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">mul(a, 1) = a   (base)        mul(a, b) = a + mul(a, b-1)   (recursive)</text>
+<text x="390" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Result = 12</text></svg>

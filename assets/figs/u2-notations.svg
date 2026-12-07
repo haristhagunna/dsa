@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" role="img" aria-label="The same expression in three notations"><rect x="1" y="1" width="798" height="248" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="400.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The same expression in three notations</text>
+<rect x="40" y="60" width="220" height="46" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="150.0" y="90.7" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A + B</text>
+<text x="150" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">INFIX  operator between</text>
+<rect x="290" y="60" width="220" height="46" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="400.0" y="90.7" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+ A B</text>
+<text x="400" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">PREFIX (Polish)  operator before</text>
+<rect x="540" y="60" width="220" height="46" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="650.0" y="90.7" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A B +</text>
+<text x="650" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">POSTFIX (Reverse Polish)  operator after</text>
+<text x="400" y="190" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Prefix and postfix need NO brackets and NO precedence rules - that is why compilers love them.</text></svg>

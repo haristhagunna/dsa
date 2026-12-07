@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" role="img" aria-label="Program memory model"><rect x="1" y="1" width="638" height="398" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="320.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Program memory model</text>
+<rect x="60" y="50" width="240" height="55" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="180.0" y="82.4" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Code (text)</text>
+<text x="320" y="82" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">your compiled instructions</text>
+<rect x="60" y="105" width="240" height="55" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="180.0" y="137.4" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Static / global data</text>
+<text x="320" y="137" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">globals, static variables</text>
+<rect x="60" y="160" width="240" height="55" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="180.0" y="192.4" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Heap</text>
+<text x="320" y="192" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">malloc() / free()  - grows toward the stack</text>
+<rect x="60" y="235" width="240" height="55" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="180.0" y="267.4" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">... free space ...</text>
+<rect x="60" y="290" width="240" height="55" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="180.0" y="322.4" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Stack</text>
+<text x="320" y="322" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">locals, return addresses - grows toward the heap</text>
+<text x="30" y="60" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">low</text>
+<text x="30" y="74" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">address</text>
+<text x="30" y="340" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">high</text>
+<text x="30" y="354" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">address</text>
+<line x1="150" y1="218" x2="150" y2="240" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="150,240 146.1,231.9 153.9,231.9" fill="#059669"/>
+<line x1="210" y1="322" x2="210" y2="300" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="210,300 213.9,308.1 206.1,308.1" fill="#4f46e5"/></svg>

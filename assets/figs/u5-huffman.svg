@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" role="img" aria-label="Huffman algorithm: build the optimal prefix code"><rect x="1" y="1" width="938" height="518" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Huffman algorithm: build the optimal prefix code</text>
+<text x="470" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">Frequencies:  A 5   B 9   C 12   D 13   E 16   F 45</text>
+<line x1="158.0" y1="260" x2="122" y2="330" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="128.0" y="295.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+<line x1="158.0" y1="260" x2="194" y2="330" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="188.0" y="295.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<line x1="302.0" y1="330" x2="266" y2="400" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="272.0" y="365.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+<line x1="302.0" y1="330" x2="338" y2="400" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="332.0" y="365.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<line x1="356.0" y1="260" x2="302.0" y2="330" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="317.0" y="295.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+<line x1="356.0" y1="260" x2="410" y2="330" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="395.0" y="295.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<line x1="257.0" y1="190" x2="158.0" y2="260" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="195.5" y="225.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+<line x1="257.0" y1="190" x2="356.0" y2="260" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="318.5" y="225.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<line x1="153.5" y1="120" x2="50" y2="190" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="89.75" y="155.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">0</text>
+<line x1="153.5" y1="120" x2="257.0" y2="190" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<text x="217.25" y="155.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<circle cx="50" cy="190" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="50" y="194.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">45</text>
+<text x="50" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">F</text>
+<circle cx="122" cy="330" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="122" y="334.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">12</text>
+<text x="122" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="194" cy="330" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="194" y="334.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">13</text>
+<text x="194" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<circle cx="158.0" cy="260" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="158.0" y="264.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">25</text>
+<circle cx="266" cy="400" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="266" y="404.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<text x="266" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="338" cy="400" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="338" y="404.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">9</text>
+<text x="338" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="302.0" cy="330" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="302.0" y="334.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">14</text>
+<circle cx="410" cy="330" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="410" y="334.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">16</text>
+<text x="410" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">E</text>
+<circle cx="356.0" cy="260" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="356.0" y="264.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="257.0" cy="190" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="257.0" y="194.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">55</text>
+<circle cx="153.5" cy="120" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="153.5" y="124.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">100</text>
+<rect x="640" y="100" width="270" height="290" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="775" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Resulting codes</text>
+<text x="680" y="160" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">F</text>
+<text x="740" y="160" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="680" y="192" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<text x="740" y="192" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">100</text>
+<text x="680" y="224" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<text x="740" y="224" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">101</text>
+<text x="680" y="256" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<text x="740" y="256" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">1100</text>
+<text x="680" y="288" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<text x="740" y="288" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">1101</text>
+<text x="680" y="320" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">E</text>
+<text x="740" y="320" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">111</text>
+<text x="775" y="362" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Frequent letters get short codes</text>
+<text x="470" y="478" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Method: repeatedly merge the TWO smallest weights into a new node (left = 0, right = 1) until one tree remains.</text>
+<text x="470" y="502" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">5+9=14 → 12+13=25 → 14+16=30 → 25+30=55 → 45+55=100</text></svg>

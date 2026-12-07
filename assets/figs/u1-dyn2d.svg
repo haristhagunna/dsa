@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" role="img" aria-label="Dynamic 2-D array = array of row pointers"><rect x="1" y="1" width="758" height="328" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Dynamic 2-D array = array of row pointers</text>
+<text x="110" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">int **a</text>
+<rect x="70" y="85" width="80" height="44" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<circle cx="110" cy="107" r="5" fill="#ec4899"/>
+<text x="52" y="112" text-anchor="end" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">a[0]</text>
+<line x1="115" y1="107" x2="300" y2="107" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300,107 291.9,110.9 291.9,103.1" fill="#ec4899"/>
+<rect x="300" y="85" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="331.0" y="112.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">00</text>
+<rect x="362" y="85" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="393.0" y="112.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">01</text>
+<rect x="424" y="85" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="455.0" y="112.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">02</text>
+<rect x="486" y="85" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="517.0" y="112.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">03</text>
+<rect x="70" y="147" width="80" height="44" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<circle cx="110" cy="169" r="5" fill="#ec4899"/>
+<text x="52" y="174" text-anchor="end" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">a[1]</text>
+<line x1="115" y1="169" x2="300" y2="169" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300,169 291.9,172.9 291.9,165.1" fill="#ec4899"/>
+<rect x="300" y="147" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="331.0" y="174.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="362" y="147" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="393.0" y="174.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">11</text>
+<rect x="424" y="147" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="455.0" y="174.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<rect x="486" y="147" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="517.0" y="174.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">13</text>
+<rect x="70" y="209" width="80" height="44" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<circle cx="110" cy="231" r="5" fill="#ec4899"/>
+<text x="52" y="236" text-anchor="end" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">a[2]</text>
+<line x1="115" y1="231" x2="300" y2="231" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300,231 291.9,234.9 291.9,227.1" fill="#ec4899"/>
+<rect x="300" y="209" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="331.0" y="236.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="362" y="209" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="393.0" y="236.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">21</text>
+<rect x="424" y="209" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="455.0" y="236.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">22</text>
+<rect x="486" y="209" width="62" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="517.0" y="236.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">23</text>
+<text x="555" y="300" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">each row is its own malloc() block - rows may even have different lengths</text>
+<text x="555" y="72" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">a[i][j]  =  *( *(a+i) + j )</text></svg>

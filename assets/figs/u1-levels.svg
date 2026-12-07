@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" role="img" aria-label="Three levels of thinking about data"><rect x="1" y="1" width="758" height="328" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Three levels of thinking about data</text>
+<rect x="40" y="60" width="250" height="60" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="165.0" y="95.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Data type</text>
+<text x="320" y="86" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">What kind of value?</text>
+<text x="320" y="102" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">int, float, char</text>
+<rect x="40" y="135" width="250" height="60" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="165.0" y="170.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Data structure</text>
+<text x="320" y="161" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">How are many values organised</text>
+<text x="320" y="177" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">in memory? array, list, tree</text>
+<rect x="40" y="210" width="250" height="60" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="165.0" y="245.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Abstract Data Type</text>
+<text x="320" y="236" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">What operations are allowed?</text>
+<text x="320" y="252" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">(no talk of memory at all)</text>
+<line x1="165" y1="120" x2="165" y2="135" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="165,135 161.1,126.9 168.9,126.9" fill="#94a3b8"/>
+<line x1="165" y1="195" x2="165" y2="210" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="165,210 161.1,201.9 168.9,201.9" fill="#94a3b8"/>
+<text x="380" y="305" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Going down = more abstract. The user sees only the ADT; the programmer picks the structure.</text></svg>

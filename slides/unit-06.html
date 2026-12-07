@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Unit 6 slides · BCACS202</title>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div class="deck" id="deck" tabindex="0" aria-roledescription="slide deck">
+<section class="slide s-title"><p class="kicker">BCACS202 Data Structures and Algorithms</p><h1>Unit 6</h1><h2>Non-Linear Data Structures: Graphs and Network Algorithms</h2><p class="sub">7 lecture hours · Er. Harish Thagunna</p><p class="hint">Use ← → or swipe. Press F for full screen.</p></section>
+<section class="slide"><h2>In this unit</h2><ol><li><b>6.1</b> Graph foundations and representations</li><li><b>6.2</b> Transitive closure and Warshall</li><li><b>6.3</b> Graph traversals: DFS and BFS</li><li><b>6.4</b> Spanning trees: Kruskal and Prim</li><li><b>6.5</b> Dijkstra's shortest path</li></ol></section>
+<section class="slide s-section"><p class="kicker">Unit 6</p><h2>6.1 Graph foundations and representations</h2><p class="sub">Syllabus 6.1-6.2</p></section>
+<section class="slide"><h2>1.1 Definitions (6.1.1)</h2><p><b>Graph.</b> A graph G = (V, E) is a finite nonempty set V of <b>vertices</b> (nodes) and a set E of <b>edges</b>, each edge being a pair of vertices (Horowitz &amp; Sahni; Lipschutz Ch. 8).</p><ul><li><b>Undirected graph:</b> an edge is an <i>unordered</i> pair (u, v); (u, v) and (v, u) are the same edge.</li><li><b>Directed graph (digraph):</b> an edge (an <b>arc</b>) is an <i>ordered</i> pair \&lt;u, v&gt;; u is the <b>tail</b> (origin), v the <b>head</b> (destination).</li><li><b>Weighted graph (network):</b> each edge carries a number w(u, v), its cost, length or capacity.</li></ul></section>
+<section class="slide"><h2>1.2 Properties (6.1.2)</h2><p>A graph with e close to n(n-1)/2 is <b>dense</b>; one with e close to n is <b>sparse</b>. Most real graphs (roads, the web, social networks) are sparse, and that single fact decides the representation in Section 1.5.</p></section>
+<section class="slide"><h2>1.3 Applications (6.1.3)</h2></section>
+<section class="slide"><h2>1.4 Graph as an ADT (6.1.4)</h2><p>Following Horowitz &amp; Sahni, the ADT says <i>what</i> a graph offers, independent of how it is stored:</p></section>
+<section class="slide"><h2>1.5 Representations of graphs (6.2.1)</h2><p><b>Adjacency matrix.</b> For n vertices numbered 0 to n-1, an n x n array with</p><ul><li>Undirected graph: A is <b>symmetric</b> (A[i][j] = A[j][i]), so only the upper triangle, n(n-1)/2 entries, needs storing. Row sum of i = deg(i).</li><li>Digraph: row = from, column = to. Row sum = outdegree, column sum = indegree.</li><li>Memory is always n^2 cells, whatever e is.</li><li>Undirected graph: each edge (u, v) appears <b>twice</b>, in u's list and in v's list: 2e nodes.</li></ul><div class="key"><b>Key concept</b> For an undirected graph with 4-byte ints and 16-byte list nodes, the matrix costs 4n^2 bytes and the list 8n + 32e bytes. They break even at e = n(n-2)/8, a density of about 1/4. Below that the list wins, and real graphs are almost always far below it (Figure 6.2-3, Numerical 4).</div></section>
+<section class="slide s-fig"><h2>Figure 6.1-1</h2><figure><img src="../assets/notes/unit6-part1/figure-6.1-1.svg" alt="Figure 6.1-1" loading="lazy"><figcaption>Figure 6.1-1. Graph vocabulary. A: G1 with each vertex's degree, the path A-B-D-F (red) and the cycle C-E-F-D-C (green). B: D1 with (indegree, outdegree) tags, the directed cycle A-&gt;B-&gt;D-&gt;A and the sink E. C: the defining words with an example of each.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.1-2</h2><figure><img src="../assets/notes/unit6-part1/figure-6.1-2.svg" alt="Figure 6.1-2" loading="lazy"><figcaption>Figure 6.1-2. Eight kinds of graph and the count or test that identifies each: simple, multigraph, weighted, complete K5 (10 edges), disconnected (2 components), strongly versus weakly connected, tree (e = n - 1), and the 2-regular bipartite cycle C6.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.1-3</h2><figure><img src="../assets/notes/unit6-part1/figure-6.1-3.svg" alt="Figure 6.1-3" loading="lazy"><figcaption>Figure 6.1-3. Four applications with what a vertex and an edge stand for, and the Graph ADT with the cost of each function on an adjacency list (p1_graph_adt.c).</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.2-1</h2><figure><img src="../assets/notes/unit6-part1/figure-6.2-1.svg" alt="Figure 6.2-1" loading="lazy"><figcaption>Figure 6.2-1. Adjacency matrices. A: G1's 6 x 6 matrix is symmetric, each undirected edge appears twice and each row sum is a degree. B: D1's 5 x 5 matrix is not symmetric; row sums are outdegrees, column sums indegrees. C: the matrix is one row-major block, s</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.2-2</h2><figure><img src="../assets/notes/unit6-part1/figure-6.2-2.svg" alt="Figure 6.2-2" loading="lazy"><figcaption>Figure 6.2-2. Adjacency lists with the real addresses printed by p2_repr_trace.c. A: G1 needs 2e = 14 nodes because every undirected edge is entered in both endpoint lists. B: D1 needs e = 6 nodes and E's head is NULL. C: reading degree and indegree off the li</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.2-3</h2><figure><img src="../assets/notes/unit6-part1/figure-6.2-3.svg" alt="Figure 6.2-3" loading="lazy"><figcaption>Figure 6.2-3. Memory of the two representations for n = 500 as the edge count grows, with the break-even point at density 0.25, and the time cost of every operation in each representation.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When asked “Can a simple graph have degree sequence ...?”, check three things in order: (1) the sum is even (handshake), (2) no degree exceeds n - 1, (3) the Havel-Hakimi reduction ends in all zeros. Numerical 3 does all three.</li><li>In a “draw the representations” question, examiners look for three things: the matrix with row and column labels, the list with a head array and NULL at every list end, and one line stating the memory of each (n^2 versus n + 2e). Draw all three even if not asked for the memory.</li><li>Write the space of an adjacency list as O(n + e), never O(e) alone: a graph with no edges still needs n head pointers, and an isolated vertex still has a NULL head.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Matrix</th>
+<th>List: best (Omega)</th>
+<th>List: worst (O)</th>
+<th>Derivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adjacent(u, v)?</td>
+<td>Theta(1)</td>
+<td>Omega(1): v first in list</td>
+<td>O(deg u)</td>
+<td>sequential search of u's list</td>
+</tr>
+<tr>
+<td>InsertEdge</td>
+<td>Theta(1)</td>
+<td>Omega(1): empty list</td>
+<td>O(deg u + deg v)</td>
+<td>duplicate check on both lists</td>
+</tr>
+<tr>
+<td>DeleteEdge</td>
+<td>Theta(1)</td>
+<td>Omega(1): first node</td>
+<td>O(deg u + deg v)</td>
+<td>search with PREV pointer</td>
+</tr>
+<tr>
+<td>Neighbours of u</td>
+<td>Theta(n)</td>
+<td>Theta(deg u)</td>
+<td>Theta(deg u)</td>
+<td>row scan vs list walk</td>
+</tr>
+<tr>
+<td>deg(u), undirected</td>
+<td>Theta(n)</td>
+<td>Theta(deg u)</td>
+<td>Theta(deg u)</td>
+<td>row sum vs list length</td>
+</tr>
+<tr>
+<td>indeg(u), digraph</td>
+<td>Theta(n)</td>
+<td>Theta(n + e)</td>
+<td>Theta(n + e)</td>
+<td>column sum vs scan of every list</td>
+</tr>
+<tr>
+<td>DeleteVertex(x)</td>
+<td>Theta(n^2) to compact; Theta(n) to zero row and column</td>
+<td>Omega(n + deg x)</td>
+<td>O(n + e)</td>
+<td>Step 2 searches every list for x</td>
+</tr>
+<tr>
+<td>Visit every edge</td>
+<td>Theta(n^2)</td>
+<td>Theta(n + e)</td>
+<td>Theta(n + e)</td>
+<td>each cell vs each node once</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>How is a graph different from a tree?</dt><dd>A tree is a special graph: connected, acyclic and with exactly n - 1 edges, usually with one vertex chosen as root so that every other node has one parent.</dd><dt>State and prove the handshake lemma.</dt><dd>In any undirected graph the sum of the degrees equals 2e. Each edge (u, v) is incident on exactly two vertices, so it adds 1 to deg(u) and 1 to deg(v): 2 per edge, 2e in total.</dd><dt>When would you choose an adjacency matrix over an adjacency list?</dt><dd>When the graph is dense (density above about 1/4 for an int matrix), when the main operation is “is there an edge between u and v?” (Theta(1) instead of O(deg u)), or when the algorithm itself works cell by cell, as …</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 6</p><h2>6.2 Transitive closure and Warshall</h2><p class="sub">Syllabus 6.3</p></section>
+<section class="slide"><h2>1.1 Reachability and the path matrix (6.3.1)</h2><p><b>Definition (Lipschutz 8.4).</b> Let G be a digraph with vertices v1, ..., vn. The <b>path matrix</b> (reachability matrix) of G is the n x n matrix P = (pij) with</p><div class="key"><b>Key concept</b> The adjacency matrix answers one-step questions; the path matrix answers any-step questions. Once P is built, “can i reach j?” costs one array read, Theta(1), for every pair.</div></section>
+<section class="slide"><h2>1.2 Method 1: OR of Boolean powers</h2><p>With Boolean arithmetic (AND for multiplication, OR for addition), the product A^2 = A x A has</p></section>
+<section class="slide"><h2>1.3 Method 2: Warshall's algorithm (6.3.2)</h2><p>Stephen Warshall (1962) found an n^3 method that needs no matrix products. Define, for k = 0, 1, ..., n,</p><ul><li>P0: no intermediate vertex allowed, so P0 = A.</li><li>Pn: every vertex allowed, so Pn = P.</li><li>Going from P(k-1) to Pk allows one more vertex, vk. A path from i to j using intermediates from {v1, ..., vk} either does not use vk at all (then …</li></ul></section>
+<section class="slide"><h2>1.4 Method 3: Warshall modified for shortest paths</h2><p>Lipschutz (Sec. 8.5) and Horowitz (Sec. 6.4.2, “all-pairs shortest paths”, Floyd) use the same three loops on a weight matrix. Replace OR by MIN and AND by +:</p></section>
+<section class="slide"><h2>1.5 Comparison of the three methods</h2><p><b>Applications.</b> Reachability in a web or citation graph; checking whether a set of course prerequisites is circular (some pii = 1); deadlock detection in operating systems (a cycle in the wait-for graph); computing which functions can call which in a compiler (the call-graph closure);</p></section>
+<section class="slide s-fig"><h2>Figure 6.3-1</h2><figure><img src="../assets/notes/unit6-part2/figure-6.3-1.svg" alt="Figure 6.3-1" loading="lazy"><figcaption>Figure 6.3-1. Transitive closure of D1. A: the digraph. B: the closure graph, dashed arcs and loops are the 14 pairs that only longer paths connect. C: the adjacency matrix A and the path matrix P. D: how to read reachability, cycles, sinks and strongly connec</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.3-2</h2><figure><img src="../assets/notes/unit6-part2/figure-6.3-2.svg" alt="Figure 6.3-2" loading="lazy"><figcaption>Figure 6.3-2. Warshall's idea. A: a path from i to j through vk exists when i reaches vk and vk reaches j using only earlier vertices. B: one pass ORs row k into every row that has a 1 in column k; row k and column k themselves never change, so the update is d</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.3-3</h2><figure><img src="../assets/notes/unit6-part2/figure-6.3-3.svg" alt="Figure 6.3-3" loading="lazy"><figcaption>Figure 6.3-3. Warshall's algorithm on D1 with every intermediate matrix. Purple marks row k and column k of each pass, ochre the 1s that pass creates: 2, 3, 0, 9 and 0, for 14 in total. These are the matrices printed by p1_warshall.c.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.3-4</h2><figure><img src="../assets/notes/unit6-part2/figure-6.3-4.svg" alt="Figure 6.3-4" loading="lazy"><figcaption>Figure 6.3-4. A: the Boolean powers of D1 and their OR, which equals P. B: times measured by p2_closure_compare.c: the powers method grows about 16-fold per doubling of n, Warshall about 8-fold, and the bit-packed Warshall is fastest.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.3-5</h2><figure><img src="../assets/notes/unit6-part2/figure-6.3-5.svg" alt="Figure 6.3-5" loading="lazy"><figcaption>Figure 6.3-5. Warshall modified for shortest paths on weighted D1. The weight matrix Q0 becomes the distance matrix Q5 after five passes; 13 improvements are made, and 11 cells end up different from Q0.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>In a Warshall question, write P0 to Pn as separate matrices and circle (or star) the entries that change in each pass. Most marking schemes give one mark per correct intermediate matrix, so a correct final P alone earns little.</li><li>Always state “Warshall is Theta(n^3) regardless of the number of edges”. Examiners deduct for O(n + e) here, which is the cost of a single traversal, not of the closure.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Graph</th>
+<th>Warshall</th>
+<th>n traversals</th>
+<th>Better</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sparse, e about n</td>
+<td>Theta(n^3)</td>
+<td>Theta(n^2)</td>
+<td>traversals</td>
+</tr>
+<tr>
+<td>dense, e about n^2</td>
+<td>Theta(n^3)</td>
+<td>Theta(n^3)</td>
+<td>Warshall (simpler, matrix-friendly, in place)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is the difference between the adjacency matrix and the path matrix?</dt><dd>The adjacency matrix records arcs: A[i][j] = 1 if there is a direct arc i -&gt; j. The path matrix records reachability: P[i][j] = 1 if j can be reached from i by a path of one or more arcs.</dd><dt>State Warshall's algorithm and explain the meaning of Pk.</dt><dd>Start with P0 = A. For k = 1 to n, for every i and j, set P[i][j] := P[i][j] OR (P[i][k] AND P[k][j]). After pass k, P[i][j] = 1 exactly when a path from i to j exists whose intermediate vertices …</dd><dt>Why is the powers method slower, and why does it stop at A^n?</dt><dd>It needs n - 1 Boolean matrix multiplications of n^3 steps each, Theta(n^4) in all, while Warshall needs n^3. It stops at A^n because a path with no repeated vertex has at most n - 1 arcs, or exactly n when it returns …</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 6</p><h2>6.3 Graph traversals: DFS and BFS</h2><p class="sub">Syllabus 6.4</p></section>
+<section class="slide"><h2>1.1 What a traversal is</h2><p>A <b>graph traversal</b> visits every vertex reachable from a chosen start vertex exactly once, in a systematic order. Trees have one path between any two nodes, so a tree traversal never meets a node twice. A graph can have cycles and many paths, so a traversal must remember which vertices it has already reached.</p><div class="key"><b>Key concept</b> DFS and BFS are the same loop. Take a vertex out of a container, look at its neighbours, put the unvisited ones in. If the container is a stack (newest out first) you get DFS; if it is a queue (oldest out first) you get BFS.</div></section>
+<section class="slide"><h2>1.2 Running graphs (from Parts 1 and 2)</h2><p>- <b>G1</b> (undirected): V = {A, B, C, D, E, F}, E = {AB, AC, BD, CD, CE, DF, EF}. Two 4-cycles share edge CD. Adjacency lists in tail-insertion order: A: B C, B: A D, C: A D E, D: B C F, E: C F, F: D E. - <b>D1</b> (directed): V = {A, B, C, D, E}, arcs A&gt;B, A&gt;C, B&gt;D, C&gt;B, D&gt;A, D&gt;E. Lists: A: B C, B: D, C: B, D: A E, E: (empty).</p><ul><li><b>G1</b> (undirected): V = {A, B, C, D, E, F}, E = {AB, AC, BD, CD, CE, DF, EF}. Two 4-cycles share edge CD. Adjacency lists in tail-insertion order: …</li><li><b>D1</b> (directed): V = {A, B, C, D, E}, arcs A&gt;B, A&gt;C, B&gt;D, C&gt;B, D&gt;A, D&gt;E. Lists: A: B C, B: D, C: B, D: A E, E: (empty).</li></ul></section>
+<section class="slide"><h2>1.3 DFS in words</h2><p>1. Mark the start vertex visited and output it. 2. For each neighbour w in its list: if w is unvisited, run DFS from w (recursion), then continue with the next neighbour. 3. When every neighbour has been looked at, the call returns (the vertex is <i>finished</i>).</p><ul><li>Mark the start vertex visited and output it.</li><li>For each neighbour w in its list: if w is unvisited, run DFS from w (recursion), then continue with the next neighbour.</li><li>When every neighbour has been looked at, the call returns (the vertex is <i>finished</i>).</li></ul></section>
+<section class="slide"><h2>1.4 BFS in words</h2><p>1. Mark the start visited, output it and insert it into an empty queue. 2. While the queue is not empty: delete the front vertex u; for each neighbour w of u, if w is unvisited, mark it, output it, record <code>parent[w] = u</code>, <code>dist[w] = dist[u] + 1</code>, and insert it.</p><ul><li>Mark the start visited, output it and insert it into an empty queue.</li><li>While the queue is not empty: delete the front vertex u; for each neighbour w of u, if w is unvisited, mark it, output it, record <code>parent[w] = u</code>, …</li></ul></section>
+<section class="slide"><h2>1.5 Classification of edges by DFS</h2><p>When DFS examines an edge u to v, the state of v tells you the kind of edge:</p><div class="key"><b>Key concept</b> A graph (directed or undirected) has a cycle <b>if and only if</b> DFS finds a back edge. For G1: back edges C-A and F-D, so G1 has cycles; number of back edges = e - n + c = 7 - 6 + 1 = 2.</div></section>
+<section class="slide"><h2>1.6 Parenthesis property</h2><p>For any two vertices u and v, the intervals [d[u], f[u]] and [d[v], f[v]] are either completely disjoint or one contains the other. v is a descendant of u in the DFS tree exactly when [d[v], f[v]] lies inside [d[u], f[u]].</p></section>
+<section class="slide"><h2>1.7 Applications</h2></section>
+<section class="slide s-fig"><h2>Figure 6.4-1</h2><figure><img src="../assets/notes/unit6-part3/figure-6.4-1.png" alt="Figure 6.4-1" loading="lazy"><figcaption>Figure 6.4-1. A. DFS of G1 from A follows A-B-D-C-E-F (purple tree edges, numbered in discovery order) and meets the two non-tree edges C-A and F-D as back edges, one for each independent cycle. Each vertex is tagged with its discovery/finish time. B. The recu</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.4-2</h2><figure><img src="../assets/notes/unit6-part3/figure-6.4-2.png" alt="Figure 6.4-2" loading="lazy"><figcaption>Figure 6.4-2. A. BFS of G1 from A visits A, then B and C (distance 1), then D and E (distance 2), then F (distance 3); the tree edges (blue) form the BFS tree and the two remaining edges join vertices in the same or neighbouring layers. B. The queue after ever</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.4-3</h2><figure><img src="../assets/notes/unit6-part3/figure-6.4-3.png" alt="Figure 6.4-3" loading="lazy"><figcaption>Figure 6.4-3. A. The DFS tree of G1 from A is a single path of height 5. B. The BFS tree from A has height 3, the true distance to the farthest vertex. C. The two algorithms are the same loop with a different container: a stack takes the newest vertex, a queue</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.4-4</h2><figure><img src="../assets/notes/unit6-part3/figure-6.4-4.png" alt="Figure 6.4-4" loading="lazy"><figcaption>Figure 6.4-4. A. DFS of D1 from A: tree arcs (purple), the back arc D-&gt;A that proves the cycle A-&gt;B-&gt;D-&gt;A, and the cross arc C-&gt;B into an already finished branch. B. A six-vertex digraph showing all four classes, restarting at w after the tree of u is finished</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.4-5</h2><figure><img src="../assets/notes/unit6-part3/figure-6.4-5.png" alt="Figure 6.4-5" loading="lazy"><figcaption>Figure 6.4-5. A. A course-prerequisite DAG with two valid topological orders, one from DFS finish times and one from the indegree queue of Kahn. B. BFS two-colouring shows G1 is bipartite. C. Repeated DFS finds the three components of a disconnected graph. D. </figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When asked "traverse the graph using DFS and BFS" always: (1) write the adjacency lists first, (2) state the order of neighbours you use, (3) show the stack or queue after <b>every</b> step, (4) give the final order and draw the DFS/BFS spanning tree. Marks are given for the snapshots, not only for the final order.</li><li>Lipschutz writes BFS and DFS with a three-state STATUS field: 1 ready, 2 waiting (in the queue or stack), 3 processed. STATUS = 2 plays the role of "marked on enqueue". If the paper uses Lipschutz notation, show the STATUS column changing in every row of your trace.</li><li>Forward and cross arcs both lead to a black vertex. Decide by discovery times: d[u] &lt; d[v] means v is a descendant (forward); d[u] &gt; d[v] means another branch (cross). Write the inequality in your answer.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>When</th>
+<th>Adjacency list</th>
+<th>Adjacency matrix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best, Omega</td>
+<td>start vertex isolated (single-source run)</td>
+<td>Omega(1) work after the Theta(n) initialisation, so Omega(n) overall</td>
+<td>Omega(n) (one row)</td>
+</tr>
+<tr>
+<td>Average, Theta</td>
+<td>whole graph reached</td>
+<td>Theta(n + e)</td>
+<td>Theta(n^2)</td>
+</tr>
+<tr>
+<td>Worst, O</td>
+<td>complete graph, e = n(n-1)/2</td>
+<td>O(n + e) = O(n^2)</td>
+<td>O(n^2)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is the difference between DFS and BFS?</dt><dd>DFS goes as deep as possible along one path before backtracking and uses a stack (or recursion). BFS visits all vertices at distance 1, then distance 2, and so on, and uses a queue.</dd><dt>Why do we need a visited array in graph traversal but not in tree traversal?</dt><dd>A graph can have cycles and several paths to the same vertex. Without the visited array the traversal would revisit vertices and, on a cycle, loop forever.</dd><dt>Why does BFS find the shortest path in an unweighted graph?</dt><dd>The queue releases vertices in non-decreasing order of distance: all distance-k vertices are dequeued before any distance-(k+1) vertex.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 6</p><h2>6.4 Spanning trees: Kruskal and Prim</h2><p class="sub">Syllabus 6.5.1-6.5.2</p></section>
+<section class="slide"><h2>1.1 Spanning tree (6.5.1)</h2><p>Let G = (V, E) be a <b>connected undirected</b> graph with n vertices. A <b>spanning tree</b> of G is a subgraph T = (V, E') with E' a subset of E such that T is a tree: it contains <b>all n vertices</b>, is <b>connected</b>, and has <b>no cycle</b>. Equivalent facts (any one plus connectivity gives the rest):</p><div class="key"><b>Key concept</b> A spanning tree is the <b>cheapest way to keep a network connected</b>: any fewer edges would disconnect it, any more would contain a redundant cycle.</div></section>
+<section class="slide"><h2>1.2 Minimum spanning tree (6.5.2)</h2><p>In a <b>weighted</b> connected graph every edge (u, v) carries a cost w(u, v). The <b>cost of a spanning tree</b> is the sum of its edge weights. A <b>minimum spanning tree (MST)</b> (Horowitz: minimum-cost spanning tree) is a spanning tree of smallest total cost.</p></section>
+<section class="slide"><h2>1.3 Two greedy algorithms</h2><p>Both algorithms are <b>greedy</b>: at each step they make the locally cheapest safe choice and never undo it.</p></section>
+<section class="slide"><h2>1.4 Why greedy works: the cut and cycle properties</h2><p>- <b>Cut property:</b> split V into any two non-empty parts S and V - S. The cheapest edge crossing the cut belongs to some MST (to every MST if it is the unique cheapest). On W1, cut {A,B,C} | {D,E,F} is crossed by B-D 2, C-D 5, C-E 7, so B-D is in the MST. Prim's choice is exactly this rule with S = the current tree.</p><ul><li><b>Cut property:</b> split V into any two non-empty parts S and V - S. The cheapest edge crossing the cut belongs to some MST (to every MST if it is the …</li><li><b>Cycle property:</b> the heaviest edge on any cycle is not in any MST (if it is the unique heaviest). On W1, cycle A-B-D-C-A has heaviest edge C-D 5, …</li></ul></section>
+<section class="slide"><h2>1.5 Union-find in one paragraph</h2><p>Kruskal must answer "are u and v already in the same tree?" quickly. Keep each tree of the forest as a set stored in an array <code>parent[]</code>: a root has a negative entry (minus the set size), every other vertex points to its parent. <code>find(x)</code> follows parents to the root;</p></section>
+<section class="slide s-fig"><h2>Figure 6.5-1</h2><figure><img src="../assets/notes/unit6-part4/figure-6.5-1.png" alt="Figure 6.5-1" loading="lazy"><figcaption>Figure 6.5-1. A. The running graph G1 with 6 vertices and 7 edges. B to D. Three of its 15 spanning trees: the DFS tree, the BFS tree and a third one; each keeps 5 edges and drops 2 (dashed). E. Properties shared by every spanning tree. F. Counting spanning tr</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-2</h2><figure><img src="../assets/notes/unit6-part4/figure-6.5-2.png" alt="Figure 6.5-2" loading="lazy"><figcaption>Figure 6.5-2. Kruskal's algorithm on the weighted running graph W1. Edges are examined in increasing weight; an edge is accepted when its ends lie in different sets of the union-find forest and rejected when they are already in the same set (C-D, which would c</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-3</h2><figure><img src="../assets/notes/unit6-part4/figure-6.5-3.png" alt="Figure 6.5-3" loading="lazy"><figcaption>Figure 6.5-3. Prim's algorithm on W1 starting at A. Each iteration adds the cheapest edge with exactly one end in the tree (orange); the dashed orange edges are the current keys. Key values only go down: D drops from 5 to 2 when B joins, and E drops from 7 to </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-4</h2><figure><img src="../assets/notes/unit6-part4/figure-6.5-4.png" alt="Figure 6.5-4" loading="lazy"><figcaption>Figure 6.5-4. A. The 7-vertex weighted graph used by Horowitz and Sahni. B. Kruskal accepts 1-6, 3-4, 2-7, 2-3, 4-5, 5-6 and rejects 4-7 and 5-7 (cost 99). C. Prim from vertex 1 adds 1-6, 6-5, 5-4, 4-3, 3-2, 2-7, the same six edges in a different order. D. Cut</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-5</h2><figure><img src="../assets/notes/unit6-part4/figure-6.5-5.png" alt="Figure 6.5-5" loading="lazy"><figcaption>Figure 6.5-5. A. With equal weights a graph can have several minimum spanning trees of the same cost: the square PQRS has four. B. Adding the edge B-E 2 to W1 creates one cycle with the current MST; dropping its heaviest edge D-F gives the new MST of cost 12. </figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Kruskal can be started without choosing a vertex; Prim always needs a start vertex. If the question says "start from vertex 1", it wants Prim. Both algorithms always give the same <b>cost</b>; with equal weights they may give different <b>trees</b>.</li><li>Lipschutz and many university papers describe Prim informally: "start with any vertex; repeatedly add the minimum-weight edge joining a tree vertex to a non-tree vertex." When you write the trace, keep a table with one column per vertex holding key/near, exactly as in Section 2.4. That table is what earns the marks.</li><li>A frequent 2-mark question: "Why does Kruskal need union-find but Prim does not?" Kruskal's forest has many trees, so it must check whether an edge joins two different trees. Prim keeps a single tree, and the new vertex is by definition outside it, so a cycle is impossible.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>When</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best, Omega</td>
+<td>the n - 1 cheapest edges already form a tree (loop stops after n - 1 edges)</td>
+<td>Omega(e log e) for the sort (Omega(e) if edges arrive sorted or a heap is built in Theta(e) and only n - 1 deleted: Theta(e + n log e))</td>
+</tr>
+<tr>
+<td>Average, Theta</td>
+<td>random weights</td>
+<td>Theta(e log e)</td>
+</tr>
+<tr>
+<td>Worst, O</td>
+<td>the heaviest edge is needed (loop runs to the end)</td>
+<td>O(e log e)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is a spanning tree? How many edges does it have?</dt><dd>A subgraph that includes every vertex of a connected graph, is connected, and has no cycle. It always has n - 1 edges. A disconnected graph has only a spanning forest with n - c edges.</dd><dt>What is a minimum spanning tree and where is it used?</dt><dd>A spanning tree of a weighted graph whose total edge weight is the smallest possible. It gives the cheapest way to connect all sites: cable, pipeline, road and power networks, and it is also used in clustering and in …</dd><dt>Compare Kruskal's and Prim's algorithms.</dt><dd>Both are greedy and give an MST of the same cost. Kruskal sorts all edges and accepts the next cheapest one that does not form a cycle, keeping a forest checked by union-find: O(e log e), best for sparse graphs.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 6</p><h2>6.5 Dijkstra's shortest path</h2><p class="sub">Syllabus 6.5.3</p></section>
+<section class="slide"><h2>1.1 The single-source shortest-path problem (6.5.3)</h2><p>A <b>weighted graph</b> G = (V, E, w) gives each edge or arc (u, v) a number w(u, v), its <b>cost</b>, <b>length</b> or <b>weight</b>. The <b>length of a path</b> is the sum of the weights of its edges. The <b>shortest-path distance</b> δ(s, v) is the smallest length of any path from s to v, or ∞ when no path exists.</p><div class="key"><b>Key concept</b> Dijkstra keeps a tentative distance <code>dist[v]</code> for every vertex. In each step it picks the unfinished vertex u with the smallest <code>dist[u]</code>, declares that distance final, and then <b>relaxes</b> every arc (u, w): if <code>dist[u] + cost(u, w) &lt; dist[w]</code>, it lowers <code>dist[w]</code> and records <code>pred[w] = u</code>.</div></section>
+<section class="slide"><h2>1.2 Vocabulary</h2></section>
+<section class="slide"><h2>1.3 Analogy: water spreading from a spring</h2><p>Pour water at the source and let it flow along pipes whose lengths are the edge weights. The water reaches the vertices in increasing order of distance. Dijkstra simulates exactly this: the next vertex to get wet is the one with the smallest tentative distance, and once a vertex is wet, nothing can reach it sooner.</p></section>
+<section class="slide"><h2>1.4 The running example: weighted D1</h2><p>We reuse the digraph D1 from Parts 1 to 3 with the weights first used in Part 2 (Floyd):</p></section>
+<section class="slide"><h2>1.5 Why the greedy choice is safe</h2><p>Suppose u is the unfinished vertex with the smallest <code>dist[u]</code>. Any other path from s to u must leave S somewhere, at a first unfinished vertex x. The part s → x already costs at least <code>dist[x] ≥ dist[u]</code>, and the rest x → u adds only non-negative weights. So no other path is shorter, and <code>dist[u]</code> is final.</p></section>
+<section class="slide"><h2>1.6 Comparison with the other graph algorithms of Unit 6</h2></section>
+<section class="slide"><h2>1.7 Applications</h2></section>
+<section class="slide"><h2>1.8 Formal properties</h2><p>1. <b>Optimal substructure:</b> every sub-path of a shortest path is itself a shortest path. That is why storing only <code>pred[v]</code> is enough to rebuild a path. 2. <b>Monotone order:</b> vertices enter S in non-decreasing order of distance. 3. Each vertex enters S <b>once</b>.</p><ul><li><b>Optimal substructure:</b> every sub-path of a shortest path is itself a shortest path. That is why storing only <code>pred[v]</code> is enough to rebuild a path.</li><li><b>Monotone order:</b> vertices enter S in non-decreasing order of distance.</li><li>Each vertex enters S <b>once</b>. Each arc is relaxed <b>at most once</b> (when its tail is finished).</li><li>After the loop, the arcs (pred[v], v) form a <b>tree</b> rooted at s: the SPT. It is not unique when ties exist.</li></ul></section>
+<section class="slide s-fig"><h2>Figure 6.5-6</h2><figure><img src="../assets/notes/unit6-part5/figure-6.5-6.png" alt="Figure 6.5-6" loading="lazy"><figcaption>Figure 6.5-6. Dijkstra's algorithm on the weighted digraph D1 (A&gt;B 7, A&gt;C 2, B&gt;D 1, C&gt;B 3, D&gt;A 4, D&gt;E 5) from A. dist starts as row A of the cost matrix. Each iteration finishes the unfinished vertex with the smallest dist and relaxes its outgoing arcs: choosi</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-7</h2><figure><img src="../assets/notes/unit6-part5/figure-6.5-7.png" alt="Figure 6.5-7" loading="lazy"><figcaption>Figure 6.5-7. A. The relaxation step: when C is finished with dist 2, the arc C&gt;B of weight 3 offers B the distance 5, better than the 7 it had, so dist[B] and pred[B] change. B. Why Dijkstra may finalise the closest unfinished vertex u: any other route to u m</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-8</h2><figure><img src="../assets/notes/unit6-part5/figure-6.5-8.png" alt="Figure 6.5-8" loading="lazy"><figcaption>Figure 6.5-8. A. Numerical 1: the undirected 6-vertex graph with distances from vertex 1 (0, 7, 9, 20, 20, 11) and the shortest-path tree in green; vertex 5 is reached by 1-3-6-5. B. Dijkstra on W1 from A builds a tree of total weight 17 in which every path fr</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-9</h2><figure><img src="../assets/notes/unit6-part5/figure-6.5-9.png" alt="Figure 6.5-9" loading="lazy"><figcaption>Figure 6.5-9. A. Numerical 3: from P the direct arcs P&gt;Q 4 and R&gt;S 5 are beaten by detours through R and Q, and U stays at infinity because no arc leads to it; the algorithm stops when the smallest remaining distance is infinite. B. Numerical 4: with the negat</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 6.5-10</h2><figure><img src="../assets/notes/unit6-part5/figure-6.5-10.png" alt="Figure 6.5-10" loading="lazy"><figcaption>Figure 6.5-10. A. Measured time of one single-source run on random digraphs. The array version scans n entries n times and grows about four-fold per doubling of n; the heap version touches each arc once with a logarithmic heap update and is far faster on spars</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When asked to "justify Dijkstra's greedy choice", write the three facts: (1) u has the minimum tentative distance, (2) every other path to u passes a first vertex outside S whose distance is at least dist[u], and (3) the remaining edges have weight ≥ 0. State that the proof fails with negative weights.</li><li>Universities often ask for "Dijkstra's algorithm with an example". Write the 13-line algorithm, then the iteration table (Section 2.2 layout: S, dist row, chosen vertex). The table carries most of the marks.</li><li>Write "O(n²) with an adjacency matrix, O((n + e) log n) with adjacency lists and a min-heap". Examiners expect both. Add one line explaining why the matrix version is Θ(n²) in every case: both inner loops scan the full row.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Lines</th>
+<th>Work</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3 initialise</td>
+<td>constant per vertex</td>
+<td>n</td>
+</tr>
+<tr>
+<td>4</td>
+<td>constant</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5 outer loop</td>
+<td>runs n − 1 times</td>
+<td>n − 1</td>
+</tr>
+<tr>
+<td>6 find minimum</td>
+<td>scan all n entries of S/dist</td>
+<td>n per pass</td>
+</tr>
+<tr>
+<td>9–12 relax</td>
+<td>scan all n entries of row u</td>
+<td>n per pass</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why does Dijkstra's algorithm fail with negative edge weights?</dt><dd>It declares the closest unfinished vertex final, assuming any other path must be at least as long because extra arcs only add length. A negative arc can make a longer-looking path shorter later.</dd><dt>What is the difference between Prim's algorithm and Dijkstra's algorithm?</dt><dd>Both grow a tree one vertex at a time using a minimum choice. Prim minimises the single edge joining the vertex to the tree (<code>key[v] = w(u,v)</code>) and produces a minimum spanning tree.</dd><dt>What is the time complexity of Dijkstra's algorithm, and how can it be improved?</dt><dd>With a cost matrix and a linear scan for the minimum, it is Θ(n²). With adjacency lists and a binary min-heap it is O((n + e) log n), which is much faster for sparse graphs (measured 0.0007 s against 0.0564 s at n = …</dd></dl></section>
+<section class="slide s-title"><h2>Now practise</h2><p class="sub">Solved numericals, simulations and MCQs are on the unit pages of the study site.</p></section></div>
+<nav class="deck-nav" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&#8249;</button>
+<span id="count" aria-live="polite">1 / 1</span>
+<button type="button" id="next" aria-label="Next slide">&#8250;</button>
+<button type="button" id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+<div class="deck-bar"><i id="bar"></i></div>
+<script src="deck.js"></script>
+</body></html>

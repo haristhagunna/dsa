@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" role="img" aria-label="Real-world case studies of the four core structures"><rect x="1" y="1" width="938" height="518" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Real-world case studies of the four core structures</text>
+<rect x="25" y="50" width="440" height="220" rx="12" fill="#fcfcff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="245" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">STACK: function call stack</text>
+<text x="49" y="112" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• main() calls f()</text>
+<text x="49" y="142" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• f() calls g()</text>
+<text x="49" y="172" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• g() returns → f() resumes</text>
+<text x="49" y="202" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• stack frames: return address,</text>
+<text x="61" y="217" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">parameters, locals</text>
+<rect x="355" y="140" width="90" height="28" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="400.0" y="158.2" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">g()</text>
+<rect x="355" y="170" width="90" height="28" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="400.0" y="188.2" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">f()</text>
+<rect x="355" y="200" width="90" height="28" rx="2" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="400.0" y="218.2" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">main()</text>
+<rect x="485" y="50" width="440" height="220" rx="12" fill="#fcfcff" stroke="#ec4899" stroke-width="1.5"/>
+<text x="705" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">QUEUE: round-robin CPU scheduling</text>
+<text x="509" y="112" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• P1 P2 P3 wait in a ready queue</text>
+<text x="509" y="142" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• each gets a time slice (quantum)</text>
+<text x="509" y="172" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• unfinished process → back to rear</text>
+<text x="509" y="202" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• fair, FIFO + circular</text>
+<circle cx="830" cy="150" r="11" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="830" y="153.24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P1</text>
+<circle cx="856" cy="150" r="11" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="856" y="153.24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P2</text>
+<circle cx="882" cy="150" r="11" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="882" y="153.24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P3</text>
+<circle cx="908" cy="150" r="11" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="908" y="153.24" text-anchor="middle" font-size="9" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P4</text>
+<path d="M908,162 Q869.0,196.0 830,162" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="830,162 838.7,164.4 833.5,170.3" fill="#ec4899"/>
+<rect x="25" y="285" width="440" height="220" rx="12" fill="#fcfcff" stroke="#059669" stroke-width="1.5"/>
+<text x="245" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">LINKED LIST: free-block list</text>
+<text x="49" y="347" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• OS keeps free memory blocks in a list</text>
+<text x="49" y="377" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• malloc → first/best-fit search</text>
+<text x="49" y="407" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• free() → block re-linked, coalesced</text>
+<text x="49" y="437" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• no shifting, grows with demand</text>
+<rect x="347" y="375" width="34" height="30" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<line x1="381" y1="390" x2="387" y2="390" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="387,390 378.9,393.9 378.9,386.1" fill="#1e1b3a"/>
+<rect x="387" y="375" width="34" height="30" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<line x1="421" y1="390" x2="427" y2="390" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="427,390 418.9,393.9 418.9,386.1" fill="#1e1b3a"/>
+<rect x="427" y="375" width="34" height="30" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<rect x="485" y="285" width="440" height="220" rx="12" fill="#fcfcff" stroke="#d97706" stroke-width="1.5"/>
+<text x="705" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">TREE: file-system hierarchy</text>
+<text x="509" y="347" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• root &#x27;/&#x27; → directories (nodes)</text>
+<text x="509" y="377" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• files are leaves</text>
+<text x="509" y="407" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• path = root-to-node walk</text>
+<text x="509" y="437" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">• search/insert/delete like a tree</text>
+<circle cx="860" cy="370" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="860" y="373.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">/</text>
+<line x1="860" y1="370" x2="830" y2="405" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="830" cy="405" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="830" y="435" text-anchor="middle" font-size="10" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">usr</text>
+<line x1="860" y1="370" x2="890" y2="405" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="890" cy="405" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="890" y="435" text-anchor="middle" font-size="10" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">home</text></svg>

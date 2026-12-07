@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" role="img" aria-label="Merging two sorted lists: always take the smaller front node"><rect x="1" y="1" width="898" height="378" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Merging two sorted lists: always take the smaller front node</text>
+<text x="30" y="76" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A</text>
+<rect x="100" y="50" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="125.0" y="75.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="150" y="50" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="167.0" cy="70" r="4" fill="#4f46e5"/>
+<line x1="184" y1="70" x2="230" y2="70" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="230,70 221.9,73.9 221.9,66.1" fill="#1e1b3a"/>
+<rect x="230" y="50" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="255.0" y="75.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="280" y="50" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="297.0" cy="70" r="4" fill="#4f46e5"/>
+<line x1="314" y1="70" x2="360" y2="70" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="360,70 351.9,73.9 351.9,66.1" fill="#1e1b3a"/>
+<rect x="360" y="50" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="385.0" y="75.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="410" y="50" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="427.0" cy="70" r="4" fill="#4f46e5"/>
+<text x="30" y="146" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">B</text>
+<rect x="100" y="120" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="125.0" y="145.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="150" y="120" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="167.0" cy="140" r="4" fill="#ec4899"/>
+<line x1="184" y1="140" x2="230" y2="140" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="230,140 221.9,143.9 221.9,136.1" fill="#1e1b3a"/>
+<rect x="230" y="120" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="255.0" y="145.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="280" y="120" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="297.0" cy="140" r="4" fill="#ec4899"/>
+<line x1="314" y1="140" x2="360" y2="140" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="360,140 351.9,143.9 351.9,136.1" fill="#1e1b3a"/>
+<rect x="360" y="120" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="385.0" y="145.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<rect x="410" y="120" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="427.0" cy="140" r="4" fill="#ec4899"/>
+<text x="450" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">compare heads:  1&lt;2 take 1 · 4&gt;2 take 2 · 4&gt;3 take 3 · 4&lt;9 take 4 · 7&lt;9 take 7 · copy 9</text>
+<text x="30" y="266" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">C</text>
+<rect x="60" y="240" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="85.0" y="265.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="110" y="240" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="127.0" cy="260" r="4" fill="#059669"/>
+<line x1="144" y1="260" x2="190" y2="260" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="190,260 181.9,263.9 181.9,256.1" fill="#1e1b3a"/>
+<rect x="190" y="240" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="215.0" y="265.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="240" y="240" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="257.0" cy="260" r="4" fill="#059669"/>
+<line x1="274" y1="260" x2="320" y2="260" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="320,260 311.9,263.9 311.9,256.1" fill="#1e1b3a"/>
+<rect x="320" y="240" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="345.0" y="265.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="370" y="240" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="387.0" cy="260" r="4" fill="#059669"/>
+<line x1="404" y1="260" x2="450" y2="260" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="450,260 441.9,263.9 441.9,256.1" fill="#1e1b3a"/>
+<rect x="450" y="240" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="475.0" y="265.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="500" y="240" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="517.0" cy="260" r="4" fill="#059669"/>
+<line x1="534" y1="260" x2="580" y2="260" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="580,260 571.9,263.9 571.9,256.1" fill="#1e1b3a"/>
+<rect x="580" y="240" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="605.0" y="265.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="630" y="240" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="647.0" cy="260" r="4" fill="#059669"/>
+<line x1="664" y1="260" x2="710" y2="260" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="710,260 701.9,263.9 701.9,256.1" fill="#1e1b3a"/>
+<rect x="710" y="240" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="735.0" y="265.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<rect x="760" y="240" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="777.0" cy="260" r="4" fill="#059669"/>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">O(m + n) time, O(1) extra space (relink nodes, no copying).   This is the MERGE step of merge sort for lists.</text></svg>

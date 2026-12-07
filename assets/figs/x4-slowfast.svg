@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" role="img" aria-label="Slow and fast pointers: middle node and cycle detection"><rect x="1" y="1" width="898" height="328" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Slow and fast pointers: middle node and cycle detection</text>
+<text x="220" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MIDDLE: fast moves 2, slow moves 1</text>
+<rect x="30" y="90" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="55.0" y="115.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="80" y="90" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="97.0" cy="110" r="4" fill="#4f46e5"/>
+<rect x="115" y="90" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="140.0" y="115.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="165" y="90" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="182.0" cy="110" r="4" fill="#4f46e5"/>
+<rect x="200" y="90" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="225.0" y="115.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="250" y="90" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="267.0" cy="110" r="4" fill="#059669"/>
+<rect x="285" y="90" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="310.0" y="115.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="335" y="90" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="352.0" cy="110" r="4" fill="#4f46e5"/>
+<rect x="370" y="90" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="395.0" y="115.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="420" y="90" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="437.0" cy="110" r="4" fill="#4f46e5"/>
+<text x="240" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">slow ends here</text>
+<text x="220" y="175" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">When fast reaches the end,</text>
+<text x="220" y="190" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">slow is at the middle.  O(n), O(1).</text>
+<line x1="450" y1="45" x2="450" y2="310" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="680" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CYCLE: if they ever meet there is a loop</text>
+<rect x="450" y="100" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="475.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="500" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="517.0" cy="120" r="4" fill="#ec4899"/>
+<line x1="534" y1="120" x2="550" y2="120" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="550,120 541.9,123.9 541.9,116.1" fill="#1e1b3a"/>
+<rect x="550" y="100" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="575.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="600" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="617.0" cy="120" r="4" fill="#ec4899"/>
+<line x1="634" y1="120" x2="650" y2="120" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="650,120 641.9,123.9 641.9,116.1" fill="#1e1b3a"/>
+<rect x="650" y="100" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="675.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="700" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="717.0" cy="120" r="4" fill="#ec4899"/>
+<line x1="734" y1="120" x2="750" y2="120" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="750,120 741.9,123.9 741.9,116.1" fill="#1e1b3a"/>
+<rect x="750" y="100" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="775.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="800" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="817.0" cy="120" r="4" fill="#ec4899"/>
+<path d="M834,140 Q702.0,210.0 570,140" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="570,140 579.0,140.3 575.3,147.3" fill="#ec4899"/>
+<text x="680" y="225" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">fast gains 1 step per round on slow,</text>
+<text x="680" y="240" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">so inside a loop it must catch up.</text>
+<text x="680" y="255" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">If fast hits NULL → no cycle.</text>
+<text x="450" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Floyd&#x27;s tortoise and hare algorithm</text></svg>

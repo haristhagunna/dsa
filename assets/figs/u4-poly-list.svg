@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" role="img" aria-label="Adding polynomials with linked lists"><rect x="1" y="1" width="898" height="438" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Adding polynomials with linked lists</text>
+<text x="250" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A = 5x² + 3x + 2</text>
+<text x="650" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">B = 4x³ + 2x + 7</text>
+<text x="30" y="106" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">A</text>
+<rect x="80" y="80" width="56" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="108.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="136" y="80" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="159.0" y="105.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="182" y="80" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="197" cy="100" r="4" fill="#1e1b3a"/>
+<line x1="197" y1="100" x2="232" y2="100" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="232,100 223.9,103.9 223.9,96.1" fill="#1e1b3a"/>
+<rect x="232" y="80" width="56" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="260.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="288" y="80" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="311.0" y="105.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="334" y="80" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="349" cy="100" r="4" fill="#1e1b3a"/>
+<line x1="349" y1="100" x2="384" y2="100" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="384,100 375.9,103.9 375.9,96.1" fill="#1e1b3a"/>
+<rect x="384" y="80" width="56" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="412.0" y="105.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="440" y="80" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="463.0" y="105.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="486" y="80" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="501" cy="100" r="4" fill="#1e1b3a"/>
+<text x="552" y="106" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="110" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">coef</text>
+<text x="165" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">exp</text>
+<text x="30" y="196" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">B</text>
+<rect x="80" y="170" width="56" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="108.0" y="195.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="136" y="170" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="159.0" y="195.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="182" y="170" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="197" cy="190" r="4" fill="#1e1b3a"/>
+<line x1="197" y1="190" x2="232" y2="190" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="232,190 223.9,193.9 223.9,186.1" fill="#1e1b3a"/>
+<rect x="232" y="170" width="56" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="260.0" y="195.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="288" y="170" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="311.0" y="195.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="334" y="170" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="349" cy="190" r="4" fill="#1e1b3a"/>
+<line x1="349" y1="190" x2="384" y2="190" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="384,190 375.9,193.9 375.9,186.1" fill="#1e1b3a"/>
+<rect x="384" y="170" width="56" height="40" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+<text x="412.0" y="195.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="440" y="170" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="463.0" y="195.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="486" y="170" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="501" cy="190" r="4" fill="#1e1b3a"/>
+<text x="552" y="196" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="110" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">coef</text>
+<text x="165" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">exp</text>
+<text x="450" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Compare exponents from the head of both lists:</text>
+<text x="450" y="296" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">equal -&gt; add coefficients  |  bigger -&gt; copy that term (then advance)</text>
+<text x="30" y="351" text-anchor="start" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">C</text>
+<rect x="80" y="325" width="56" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="108.0" y="350.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="136" y="325" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="159.0" y="350.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="182" y="325" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="197" cy="345" r="4" fill="#1e1b3a"/>
+<line x1="197" y1="345" x2="232" y2="345" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="232,345 223.9,348.9 223.9,341.1" fill="#1e1b3a"/>
+<rect x="232" y="325" width="56" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="260.0" y="350.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="288" y="325" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="311.0" y="350.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="334" y="325" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="349" cy="345" r="4" fill="#1e1b3a"/>
+<line x1="349" y1="345" x2="384" y2="345" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="384,345 375.9,348.9 375.9,341.1" fill="#1e1b3a"/>
+<rect x="384" y="325" width="56" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="412.0" y="350.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="440" y="325" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="463.0" y="350.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="486" y="325" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="501" cy="345" r="4" fill="#1e1b3a"/>
+<line x1="501" y1="345" x2="536" y2="345" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="536,345 527.9,348.9 527.9,341.1" fill="#1e1b3a"/>
+<rect x="536" y="325" width="56" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="564.0" y="350.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<rect x="592" y="325" width="46" height="40" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="615.0" y="350.25" text-anchor="middle" font-size="15" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="638" y="325" width="30" height="40" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="653" cy="345" r="4" fill="#1e1b3a"/>
+<text x="704" y="351" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="110" y="383" text-anchor="middle" font-size="10" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">coef</text>
+<text x="165" y="383" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">exp</text>
+<text x="450" y="425" text-anchor="middle" font-size="14" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">C = 4x³ + 5x² + 5x + 9</text></svg>

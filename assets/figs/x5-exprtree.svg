@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" role="img" aria-label="Expression tree for (a + b) * (c − d):  three traversals = three notations"><rect x="1" y="1" width="898" height="378" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="450.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Expression tree for (a + b) * (c − d):  three traversals = three notations</text>
+<line x1="142" y1="158" x2="80" y2="226" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="142" y1="158" x2="204" y2="226" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="390" y1="158" x2="328" y2="226" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="390" y1="158" x2="452" y2="226" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="266" y1="90" x2="142" y2="158" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="266" y1="90" x2="390" y2="158" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="80" cy="226" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="80" y="231.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">a</text>
+<circle cx="142" cy="158" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="142" y="163.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">+</text>
+<circle cx="204" cy="226" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="204" y="231.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">b</text>
+<circle cx="266" cy="90" r="20" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="266" y="95.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">*</text>
+<circle cx="328" cy="226" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="328" y="231.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">c</text>
+<circle cx="390" cy="158" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="390" y="163.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">-</text>
+<circle cx="452" cy="226" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="452" y="231.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">d</text>
+<rect x="430" y="70" width="440" height="240" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="650" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Operands = leaves,   operators = internal nodes</text>
+<text x="450" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Pre-order  (prefix)</text>
+<text x="450" y="162" text-anchor="start" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">* + a b - c d</text>
+<text x="450" y="196" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">In-order   (infix)</text>
+<text x="450" y="218" text-anchor="start" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">a + b * c - d  (needs brackets)</text>
+<text x="450" y="252" text-anchor="start" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Post-order (postfix)</text>
+<text x="450" y="274" text-anchor="start" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">a b + c d - *</text>
+<text x="450" y="350" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Evaluate by post-order: compute left, compute right, then apply the operator.</text></svg>

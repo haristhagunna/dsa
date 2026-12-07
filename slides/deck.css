@@ -1,0 +1,43 @@
+/* Class slide decks (generated from the lecture notes). Copyright (c) 2026 Er. Harish Thagunna. */
+:root { --bg: #0f1226; --fg: #eef0ff; --mute: #b7bbe0; --a1: #818cf8; --a2: #c084fc; --a3: #f472b6; --card: #171b38; --line: #2a2f5a; }
+@media (prefers-color-scheme: light) { :root { --bg: #f7f7fd; --fg: #1c1b2e; --mute: #4b4a63; --a1: #4f46e5; --a2: #7c3aed; --a3: #db2777; --card: #ffffff; --line: #e3e3f3; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+.deck { position: relative; height: 100%; overflow: hidden; outline: none; }
+.slide { position: absolute; inset: 0; padding: clamp(1rem, 4vw, 3.5rem) clamp(1rem, 6vw, 5rem) 4.5rem; display: none; flex-direction: column; justify-content: center; gap: .6rem; overflow-y: auto; }
+.slide.on { display: flex; animation: in .35s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.slide h1 { font-size: clamp(2.2rem, 7vw, 4.5rem); margin: 0; background: linear-gradient(120deg, var(--a1), var(--a2), var(--a3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.slide h2 { font-size: clamp(1.25rem, 3.4vw, 2.2rem); margin: 0 0 .4rem; line-height: 1.2; }
+.slide p, .slide li, .slide dd { font-size: clamp(.95rem, 2.1vw, 1.35rem); max-width: 60rem; }
+.slide ul, .slide ol { margin: .2rem 0; padding-left: 1.3em; }
+.slide li { margin: .3rem 0; }
+.kicker { text-transform: uppercase; letter-spacing: .12em; color: var(--a1); font-weight: 700; font-size: .85rem !important; margin: 0; }
+.sub { color: var(--mute); }
+.hint { color: var(--mute); font-size: .9rem !important; margin-top: 2rem; }
+.s-section { background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--a1) 22%, transparent), transparent 60%); }
+.s-section h2 { font-size: clamp(1.8rem, 5vw, 3.2rem); }
+.key { border-left: 5px solid var(--a2); background: var(--card); padding: .8rem 1rem; border-radius: 10px; font-size: clamp(.9rem, 2vw, 1.2rem); max-width: 60rem; }
+.key b { color: var(--a2); margin-right: .4rem; }
+code { font-family: ui-monospace, "JetBrains Mono", Consolas, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 0 .25em; font-size: .9em; }
+figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: .5rem; min-height: 0; flex: 1; }
+figure img { max-width: 100%; max-height: 62vh; object-fit: contain; background: #fff; border-radius: 12px; padding: .5rem; }
+figcaption { color: var(--mute); font-size: clamp(.8rem, 1.6vw, 1rem); max-width: 60rem; text-align: center; }
+.tw { overflow: auto; max-width: 100%; }
+table { border-collapse: collapse; font-size: clamp(.75rem, 1.6vw, 1.05rem); }
+th, td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; }
+th { background: var(--card); }
+dl { margin: 0; } dt { font-weight: 700; margin-top: .7rem; font-size: clamp(.95rem, 2vw, 1.25rem); } dd { margin: .2rem 0 0; color: var(--mute); }
+.deck-nav { position: fixed; bottom: .8rem; right: .8rem; display: flex; gap: .4rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .4rem; }
+.deck-nav button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: none; background: transparent; color: var(--fg); font-size: 1.4rem; cursor: pointer; }
+.deck-nav button:hover, .deck-nav button:focus-visible { background: color-mix(in srgb, var(--a1) 25%, transparent); outline: none; }
+#count { font-variant-numeric: tabular-nums; color: var(--mute); min-width: 4.5rem; text-align: center; font-size: .9rem; }
+.deck-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line); }
+.deck-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3)); transition: width .3s; }
+@media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } .deck-bar i { transition: none; } }
+@media print {
+  html, body { height: auto; background: #fff; color: #000; }
+  .deck { height: auto; overflow: visible; }
+  .slide { display: flex !important; position: relative; inset: auto; min-height: 100vh; page-break-after: always; animation: none; }
+  .deck-nav, .deck-bar { display: none; }
+}

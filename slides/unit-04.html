@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Unit 4 slides · BCACS202</title>
+<link rel="stylesheet" href="deck.css">
+</head><body>
+<div class="deck" id="deck" tabindex="0" aria-roledescription="slide deck">
+<section class="slide s-title"><p class="kicker">BCACS202 Data Structures and Algorithms</p><h1>Unit 4</h1><h2>Linear Data Structures: Lists and Dynamic Memory</h2><p class="sub">6 lecture hours · Er. Harish Thagunna</p><p class="hint">Use ← → or swipe. Press F for full screen.</p></section>
+<section class="slide"><h2>In this unit</h2><ol><li><b>4.1</b> The list ADT and array implementation</li><li><b>4.2</b> Singly linked list</li><li><b>4.3</b> Doubly, circular and header lists</li><li><b>4.4</b> Linked stack, linked queue, polynomials</li></ol></section>
+<section class="slide s-section"><p class="kicker">Unit 4</p><h2>4.1 The list ADT and array implementation</h2><p class="sub">Syllabus 4.1</p></section>
+<section class="slide"><h2>4.1.1 The List as an Abstract Data Type</h2><p>A <b>list</b> is a finite, ordered sequence of zero or more items of the same type, written L = (a1, a2, ..., an). The number n is the <b>length</b> of the list; when n = 0 the list is <b>empty</b>. Item a1 is the <b>first</b> item and an is the <b>last</b>.</p><ul><li>Every item except a1 has exactly one <b>predecessor</b>; a(i-1) is the predecessor of ai.</li><li>Every item except an has exactly one <b>successor</b>; a(i+1) is the successor of ai.</li><li>Items can be inserted or deleted at <b>any</b> position k, not only at the ends.</li><li>The length changes at run time: insertion adds 1, deletion subtracts 1.</li></ul><div class="key"><b>Key concept</b> A list is defined by <b>positions</b>. The ADT promises that you can reach, insert and delete at any position k; how fast each operation runs depends on the implementation, not on the ADT.</div></section>
+<section class="slide"><h2>4.1.2 Static vs Dynamic List Structures</h2><p>A list implementation must decide <b>where its memory comes from</b> and <b>when the size is fixed</b>. That choice gives two structures.</p><ul><li><b>Dynamic array list</b> (this section): the items are still in consecutive slots, but the slot block is allocated and resized at run time.</li><li><b>Linked list</b> (Section 4.2): every item is a separate heap node that points to the next one, so the list grows one node at a time and the items …</li></ul></section>
+<section class="slide"><h2>4.1.3 Sequential (Array) Implementation of Lists</h2><p>In a <b>sequential</b> implementation, logically adjacent items are physically adjacent: position k is stored in the slot right after position k - 1. Because all slots have the same width w, the address of any position is one line of arithmetic (Lipschutz):</p><div class="key"><b>Key concept</b> Sequential storage makes <b>access</b> cheap and <b>update</b> expensive. Linked storage (4.2) reverses the trade: update at a known node is cheap and access by position is expensive. This trade-off is the reason the syllabus moves to linked lists next.</div></section>
+<section class="slide s-fig"><h2>Figure 4.1-1 The List ADT: abstract view, operations and implementations</h2><figure><img src="../assets/notes/unit4-part1/figure-4.1-1.svg" alt="Figure 4.1-1 The List ADT: abstract view, operations and implementations" loading="lazy"><figcaption>Figure 4.1-1. The List ADT. A: a list is an ordered sequence of positions; each item except the ends has one predecessor and one successor. B: stack and queue restrict access to the ends, a list allows any position. C: the operations and the condition under wh</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.1-2 Static vs dynamic list structures</h2><figure><img src="../assets/notes/unit4-part1/figure-4.1-2.svg" alt="Figure 4.1-2 Static vs dynamic list structures" loading="lazy"><figcaption>Figure 4.1-2. Static vs dynamic list structures. A: the static list reserves MAX slots plus a count in one block fixed at compile time, 36 bytes for MAX = 8 even when half of it is unused. B: the dynamic list keeps a 16-byte header and its slots on the heap; w</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.1-3 Insertion by shifting right</h2><figure><img src="../assets/notes/unit4-part1/figure-4.1-3.svg" alt="Figure 4.1-3 Insertion by shifting right" loading="lazy"><figcaption>Figure 4.1-3. Insertion by shifting right. A: positions 6, 5, 4 and 3 each move one slot right, starting with the last, so nothing is overwritten before it is copied; then 30 is stored and n becomes 7 (4 moves = n - k + 1). B: the same loop run from the front </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.1-4 Deletion by shifting left and the boundary conditions</h2><figure><img src="../assets/notes/unit4-part1/figure-4.1-4.svg" alt="Figure 4.1-4 Deletion by shifting left and the boundary conditions" loading="lazy"><figcaption>Figure 4.1-4. Deletion by shifting left and the boundary conditions. A: deleting position 2 saves 30, moves 40, 55 and 70 one slot left starting just after the hole, and decrements n. B: insertion has n + 1 legal positions, deletion has n. C: the five cases ev</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.1-5 Cost of operations on a sequential list</h2><figure><img src="../assets/notes/unit4-part1/figure-4.1-5.svg" alt="Figure 4.1-5 Cost of operations on a sequential list" loading="lazy"><figcaption>Figure 4.1-5. Cost of operations on a sequential list. A: insertion at k moves n - k + 1 items and deletion moves n - k, so the front is the worst case and the end the best; averages n/2 and (n - 1)/2. B: building a list by front insertion costs n(n - 1)/2 mov</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Lipschutz numbers list positions from 1 (LA[1], ..., LA[N]); C arrays start at 0. In these notes the user always sees positions 1..n and the C code stores position k in data[k - 1]. State your convention in the first line of every answer.</li><li>When asked to "insert ITEM at the Kth position of a linear array", always state the three conditions you check: overflow (N = MAX), valid position (1 &lt;= K &lt;= N + 1), and the shift direction (from N down to K).</li><li>The condition <code>LA[K] &lt;= ITEM</code> in ORDINSERT places a new duplicate <b>after</b> the existing equal items, so equal keys keep their arrival order. Using <code>&lt;</code> would place it before them.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Best case Ω</th>
+<th>Average case Θ</th>
+<th>Worst case O</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>createList, isEmpty, isFull, length</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>retrieve(k), replace(k)</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>insert(k, x)</td>
+<td>1 (k = n + 1)</td>
+<td>n/2 moves: Θ(n)</td>
+<td>n moves (k = 1): O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>delete(k)</td>
+<td>1 (k = n)</td>
+<td>(n - 1)/2 moves: Θ(n)</td>
+<td>n - 1 moves (k = 1): O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>search(x), unsorted</td>
+<td>1 (x at position 1)</td>
+<td>(n + 1)/2 comparisons: Θ(n)</td>
+<td>n (last or absent): O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>binary search, sorted list</td>
+<td>1</td>
+<td>Θ(log n)</td>
+<td>floor(log2 n) + 1 probes: O(log n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>ordered insert</td>
+<td>n comparisons + moves</td>
+<td>Θ(n)</td>
+<td>n + 1 comparisons + moves: O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>traverse</td>
+<td>n</td>
+<td>n</td>
+<td>n</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>append, dynamic list with doubling</td>
+<td>1</td>
+<td>O(1) amortised</td>
+<td>n copies on a regrowth: O(n)</td>
+<td>O(n) during realloc</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why is a list called an ADT and not a data structure?</dt><dd>Because its definition lists only the values (an ordered sequence) and the operations with their conditions. It says nothing about storage.</dd><dt>What is the difference between a static list and a dynamic list?</dt><dd>A static list's capacity is fixed when the program is compiled (int data[MAX]), so it can overflow or waste slots. A dynamic list gets its storage from the heap at run time and can grow with realloc (or node by node …</dd><dt>Why must insertion shift from the last item and deletion from the first item after the hole?</dt><dd>Each shift writes into a slot whose old value has already been copied. Shifting the other way overwrites an item before it moves, so later items are lost (Figures 4.1-3 B and 4.1-4).</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 4</p><h2>4.2 Singly linked list</h2><p class="sub">Syllabus 4.2</p></section>
+<section class="slide"><h2>4.2.1 Linked List as an ADT</h2><p>A <b>linked list</b> is a linear collection of data elements called <b>nodes</b>, where the linear order is given by pointers (Lipschutz). Each node has two parts: an <b>information field</b> that holds the item, and a <b>link field</b> (next pointer) that holds the address of the next node.</p><ul><li>Every node except the last has exactly one successor, found through its next field.</li><li>Every node except the first has exactly one predecessor, but a node does not store its predecessor's address, so a singly linked list can be walked …</li><li>Memory for a node is obtained when the item arrives (malloc) and returned when the item leaves (free). The list has no fixed capacity: it overflows …</li><li>Insertion and deletion change <b>links</b>, never move items. The price is that there is no address formula: retrieve(k) costs k - 1 hops instead of one …</li></ul></section>
+<section class="slide"><h2>Node Anatomy</h2><p>A node is a <b>self-referential structure</b>: a struct that contains a pointer to a struct of its own type.</p></section>
+<section class="slide"><h2>List Traversal</h2><p><b>Traversal</b> means visiting every node exactly once, in order, starting at head. A working pointer p (Lipschutz: PTR) starts at head and moves with p = p-&gt;next, one <b>hop</b> per move; head itself is never moved, or the list is lost. Every list routine is one of three loops, which differ only in where they stop.</p></section>
+<section class="slide"><h2>4.2.2 Basic Operations</h2><p><b>4.2.2.1 Creation.</b> A list of n items is created by repeated insertion. Inserting each item at the <b>end</b> keeps input order; a <b>tail</b> pointer to the last node makes each step O(1), so the whole list costs O(n). Inserting each item at the <b>beginning</b> is also O(1) per item but stores the items in reverse order.</p><div class="key"><b>Key concept</b> A link is just a stored address. Changing one or two addresses inserts or deletes a node without moving any other item, which is why linked lists win wherever the front or middle changes often.</div></section>
+<section class="slide s-fig"><h2>Figure 4.2-1 Linked list as an ADT and node anatomy</h2><figure><img src="../assets/notes/unit4-part2/figure-4.2-1.svg" alt="Figure 4.2-1 Linked list as an ADT and node anatomy" loading="lazy"><figcaption>Figure 4.2-1 Linked list as an ADT and node anatomy. A. A node holds an item and the address of the next node; struct Node is 16 bytes (4 data, 4 padding, 8 next) and malloc spaces nodes 32 bytes apart. B. The program knows only head; the last node's next is N</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.2-2 Traversal of a singly linked list</h2><figure><img src="../assets/notes/unit4-part2/figure-4.2-2.svg" alt="Figure 4.2-2 Traversal of a singly linked list" loading="lazy"><figcaption>Figure 4.2-2 Traversal of a singly linked list. A. A working pointer p starts at head and hops along next; for n nodes the loop condition is tested n + 1 times, and the loop ends when p becomes NULL. head never moves. B. The three standard loops differ only in</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.2-3 Creation and insertion</h2><figure><img src="../assets/notes/unit4-part2/figure-4.2-3.svg" alt="Figure 4.2-3 Creation and insertion" loading="lazy"><figcaption>Figure 4.2-3 Creation and insertion. A. CREATE links each new node behind the tail pointer, so building n nodes costs O(n). B. Insert at the beginning sets the new node's next to the old first node, then moves head: 0 hops. C. Without a tail pointer, insert at</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.2-4 Deletion</h2><figure><img src="../assets/notes/unit4-part2/figure-4.2-4.svg" alt="Figure 4.2-4 Deletion" loading="lazy"><figcaption>Figure 4.2-4 Deletion. A. Deleting position k stops p at node k - 1, makes p-&gt;next skip t, and only then frees t. B. Deleting the first node moves head to the second node: 0 hops. C. Deleting the last node needs the second-last node, n - 2 hops away, and stays</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.2-5 Cost of linked-list operations</h2><figure><img src="../assets/notes/unit4-part2/figure-4.2-5.svg" alt="Figure 4.2-5 Cost of linked-list operations" loading="lazy"><figcaption>Figure 4.2-5 Cost of linked-list operations. A. Inserting at position k costs k - 2 hops in a linked list and n - k + 1 moves in an array: the linked list wins near the front, the array near the end. B. Each structure is cheap at a different end. C. Building b</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>In every insert or delete answer, write the pointer assignments as numbered steps, show the empty-list and one-node cases, and say which node p must stop at (last, second-last, or position k - 1). Examiners award marks for those boundary lines.</li><li>Lipschutz writes the same algorithms with parallel arrays INFO and LINK and a free-storage list AVAIL: getNode is "NEW := AVAIL, AVAIL := LINK[AVAIL]" and freeNode(T) is "LINK[T] := AVAIL, AVAIL := T". Numerical 2 works a full question in that notation.</li><li>Insert at position 3 made 1 hop and delete at position 2 made 0 hops: reaching the predecessor of position k always takes k - 2 hops from head. Quote this formula when asked for the number of nodes visited.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Hops (n nodes)</th>
+<th>Best Ω</th>
+<th>Average Θ</th>
+<th>Worst O</th>
+<th>Aux. space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traverse, count, display</td>
+<td>n visits</td>
+<td>Ω(n)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Search (successful)</td>
+<td>i - 1 hops for item i</td>
+<td>Ω(1)</td>
+<td>Θ(n), (n+1)/2 comparisons</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Create n nodes with tail pointer</td>
+<td>0 per node</td>
+<td>Ω(n)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Create n nodes by insert at end, no tail</td>
+<td>(n-1)(n-2)/2</td>
+<td>Ω(n²)</td>
+<td>Θ(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Insert at beginning</td>
+<td>0</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Insert at end (no tail)</td>
+<td>n - 1</td>
+<td>Ω(n)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Insert at position k</td>
+<td>k - 2 (0 if k = 1)</td>
+<td>Ω(1) at k = 1, 2</td>
+<td>Θ(n), about n/2</td>
+<td>O(n) at k = n + 1</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Delete at beginning</td>
+<td>0</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Delete at end</td>
+<td>n - 2</td>
+<td>Ω(n)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Delete at position k</td>
+<td>k - 2 (0 if k = 1)</td>
+<td>Ω(1) at k = 1, 2</td>
+<td>Θ(n), about n/2</td>
+<td>O(n) at k = n</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is a self-referential structure? Why is it needed for a linked list?</dt><dd>A structure that contains a pointer to a structure of its own type, such as <code>struct Node *next</code> inside <code>struct Node</code>. Each node must store the address of the next node, which is of the same type, so the node type has to …</dd><dt>Why is the order of the two pointer assignments in insertion important?</dt><dd>nw-&gt;next = p-&gt;next must come first, because p-&gt;next is the only copy of the successor's address. If p-&gt;next = nw runs first, nw-&gt;next = p-&gt;next copies nw itself: the new node points to itself and the rest of the list is …</dd><dt>Why does deletion at the end take O(n) even when a tail pointer is kept?</dt><dd>After deleting the last node, the second-last node must get next = NULL and become the new tail. A singly linked node does not store its predecessor, so the second-last node can only be found by walking n - 2 hops from …</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 4</p><h2>4.3 Doubly, circular and header lists</h2><p class="sub">Syllabus 4.3</p></section>
+<section class="slide"><h2>4.3.1 Singly Linked Lists and Doubly Linked Lists</h2><p>A <b>singly linked list (SLL)</b>, or one-way list, is the list of Section 4.2: every node holds an item and <b>one</b> link, <code>next</code>, to its successor. The list can be walked in one direction only, from head to the node whose <code>next</code> is NULL.</p><ul><li>For every node p other than the last: <code>p-&gt;next-&gt;prev == p</code>. For every node other than the first: <code>p-&gt;prev-&gt;next == p</code>. This <b>symmetry invariant</b> is …</li><li><code>head-&gt;prev == NULL</code> and <code>tail-&gt;next == NULL</code>; an empty list has <code>head == tail == NULL</code>.</li><li>Insertion in the middle changes <b>4</b> links; deletion changes <b>2</b> links and needs <b>no trailing pointer</b>, because a node knows its own predecessor.</li><li>Each node costs one extra pointer (8 bytes on 64-bit Linux).</li></ul></section>
+<section class="slide"><h2>4.3.2 Circular Linked Lists</h2><p>In a <b>circular linked list</b> no link is NULL: the last node points back to the first, so the nodes form a ring. There is no natural first node; the program keeps an <b>external pointer</b>, and the choice of which node it points to matters.</p><ul><li>Traversal must stop when the walking pointer <b>returns to its start</b>, not when it becomes NULL; use a <code>do { ... } while (p != start);</code> loop, or the …</li><li>Any node can serve as the starting point, which suits processes that cycle: round-robin CPU scheduling (Section 7.4.2), turns in a multiplayer game, …</li><li>Concatenating two circular lists takes O(1) with <code>last</code> pointers: swap the two <code>last-&gt;next</code> fields.</li></ul></section>
+<section class="slide"><h2>4.3.3 Structural Advantages of a Doubly Linked List over a Singly Linked List</h2><p>1. <b>Two-way traversal.</b> Print in reverse takes n − 1 hops along <code>prev</code>; an SLL needs n(n − 1)/2 hops (or a stack / recursion). Measured for n = 10: <b>9 hops vs 45 hops</b>. 2. <b>O(1) deletion of a node from its address.</b> `q-&gt;prev-&gt;next = q-&gt;next; q-&gt;next-&gt;prev = q-&gt;prev;</p><ul><li><b>Two-way traversal.</b> Print in reverse takes n − 1 hops along <code>prev</code>; an SLL needs n(n − 1)/2 hops (or a stack / recursion).</li><li><b>O(1) deletion of a node from its address.</b> <code>q-&gt;prev-&gt;next = q-&gt;next; q-&gt;next-&gt;prev = q-&gt;prev; free(q);</code> An SLL must walk from head to find q's …</li><li><b>O(1) deletion at the end.</b> With a tail pointer a DLL reaches the new last node through <code>tail-&gt;prev</code>; an SLL with a tail still walks n − 2 hops.</li><li><b>Insert before a given node</b> in O(1), because the predecessor is known.</li></ul></section>
+<section class="slide"><h2>4.3.4 Header Nodes and Temporary Nodes</h2><p>A <b>header node</b> is an extra node kept permanently at the front of the list. It holds no list item; its link points to the first real node (Lipschutz: a <b>header linked list</b>).</p><ul><li><b>Grounded header list</b>: the last node's link is NULL; empty when <code>H-&gt;next == NULL</code>.</li><li><b>Circular header list</b>: the last node points back to the header; empty when <code>H-&gt;next == H</code>. In a <b>circular doubly linked list with header</b>, …</li></ul><div class="key"><b>Key concept</b> Each variation fixes one weakness of the plain SLL. <code>prev</code> fixes "cannot go back"; the circular link fixes "the end is far away"; the header fixes "the first node is special".</div></section>
+<section class="slide s-fig"><h2>Figure 4.3-1 Singly versus doubly linked list</h2><figure><img src="../assets/notes/unit4-part3/figure-4.3-1.svg" alt="Figure 4.3-1 Singly versus doubly linked list" loading="lazy"><figcaption>Figure 4.3-1. Singly versus doubly linked list. A. A singly linked node holds one link (16 bytes); a doubly linked node adds a prev link (24 bytes); glibc serves both from a 32-byte heap chunk. B. The four-node list of Numerical 1 with its real addresses: ever</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.3-2 Insertion and deletion in a doubly linked list</h2><figure><img src="../assets/notes/unit4-part3/figure-4.3-2.svg" alt="Figure 4.3-2 Insertion and deletion in a doubly linked list" loading="lazy"><figcaption>Figure 4.3-2. Insertion and deletion in a doubly linked list (steps of Numerical 1). A. Insert at the beginning: three assignments. B. Insert in the middle: walk from the nearer end to q, then four assignments in order. C. Delete: two assignments and free, no </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.3-3 Circular linked lists</h2><figure><img src="../assets/notes/unit4-part3/figure-4.3-3.svg" alt="Figure 4.3-3 Circular linked lists" loading="lazy"><figcaption>Figure 4.3-3. Circular linked lists. A. A circular singly linked list with one external pointer to the last node. B. One node points to itself; empty is last == NULL. C. A circular doubly linked list. D. The Josephus elimination for n = 8, m = 3 leaves person </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.3-5 Cost of the list variations</h2><figure><img src="../assets/notes/unit4-part3/figure-4.3-5.svg" alt="Figure 4.3-5 Cost of the list variations" loading="lazy"><figcaption>Figure 4.3-5. Cost of the variations. A. Hops per operation in five variations. B. Emptying a list from the end: 13.0 s for an 80,000-node singly linked list against 1.0 ms for a doubly linked list. C. Memory per node: different sizeof, the same 32-byte heap c</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.3-4 Header nodes and temporary nodes</h2><figure><img src="../assets/notes/unit4-part3/figure-4.3-4.svg" alt="Figure 4.3-4 Header nodes and temporary nodes" loading="lazy"><figcaption>Figure 4.3-4. Header and temporary nodes. A. A grounded header list with the count in the header. B. A circular header list. C. A circular doubly linked list with header: no NULL pointer, one insertAfter and one unlink (addresses from Numerical 4). D. Merging </figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>When a question asks for the advantage of a DLL, give the operation <b>and</b> its cost: "delete a node whose address is known: O(1) in a DLL, O(n) in an SLL, because the SLL must search for the predecessor." A bare "can traverse both ways" earns only part of the marks.</li><li>In DINSPOS write the four assignments in the order 1-2-3-4 and say why: steps 7 and 8 read the old links, steps 9 and 10 overwrite them. Examiners deduct for "BACK[LOC] := NEW" written before "BACK[NEW] := BACK[LOC]".</li><li>For the lab exam, Program 1 alone answers "implement a doubly linked list"; Program 2 answers "implement a circular linked list". Show the sample output with at least one UNDERFLOW and one INVALID POSITION line: examiners look for boundary handling.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>SLL (head, tail)</th>
+<th>DLL (head, tail)</th>
+<th>Circular SLL (last)</th>
+<th>Circular DLL (header)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert at beginning</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td>Insert at end</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td>Delete at beginning</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td>Delete at end</td>
+<td>Θ(n)</td>
+<td>Θ(1)</td>
+<td>Θ(n)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td>Insert/delete at k: Ω / Θ / O</td>
+<td>Ω(1) / Θ(n) / O(n)</td>
+<td>Ω(1) / Θ(n) / O(n)</td>
+<td>Ω(1) / Θ(n) / O(n)</td>
+<td>Ω(1) / Θ(n) / O(n)</td>
+</tr>
+<tr>
+<td>Delete a node whose address is known</td>
+<td>Θ(n)</td>
+<td>Θ(1)</td>
+<td>Θ(n)</td>
+<td>Θ(1)</td>
+</tr>
+<tr>
+<td>Print in reverse (no extra memory)</td>
+<td>Θ(n²)</td>
+<td>Θ(n)</td>
+<td>Θ(n²)</td>
+<td>Θ(n)</td>
+</tr>
+<tr>
+<td>Search (unsorted)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n), n + 1 tests with sentinel</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(1) if the header keeps n</td>
+</tr>
+<tr>
+<td>Auxiliary space of any one operation</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>What is the main structural advantage of a doubly linked list over a singly linked list?</dt><dd>Each node knows its predecessor, so a node whose address is known can be deleted, or have a node inserted before it, in O(1) with no search.</dd><dt>Why does a circular singly linked list keep a pointer to the last node rather than the first?</dt><dd>Because the first node is then <code>last-&gt;next</code>, so both ends are one step away. Insertion at the front and at the end both take O(1); with a pointer to the first node, inserting at the end would need a walk of n - 1 hops.</dd><dt>How do you know you have finished traversing a circular list?</dt><dd>When the walking pointer comes back to the node it started from (or to the header). A <code>p != NULL</code> test never fails, because no link is NULL; a do-while loop is used so the starting node is visited once.</dd></dl></section>
+<section class="slide s-section"><p class="kicker">Unit 4</p><h2>4.4 Linked stack, linked queue, polynomials</h2><p class="sub">Syllabus 4.4</p></section>
+<section class="slide"><h2>4.4.1 Linked Representation of a Stack</h2><p>A <b>linked stack</b> is a singly linked list in which the <b>first node is the top of the stack</b>. The external pointer is called <b>top</b> (it plays the role of head). Each node's link points to the node <b>below</b> it, and the bottom node's link is NULL. The empty stack is top = NULL, the linked form of top = -1.</p><div class="key"><b>Key concept</b> Put the top at the head of the list, never at the tail. Deleting the last node of a singly linked list needs its predecessor, which costs n - 2 hops; deleting the first node costs nothing.</div></section>
+<section class="slide"><h2>4.4.1 Linked Representation of a Queue</h2><p>A <b>linked queue</b> is a singly linked list with <b>two external pointers</b>: <b>front</b> points to the first node, where items leave (DEQUEUE), and <b>rear</b> points to the last node, where items join (ENQUEUE). Links run <b>from front to rear</b>. The empty queue is front = rear = NULL.</p><ul><li>ENQUEUE into an empty queue must set <b>both</b> front and rear to the new node.</li><li>The DEQUEUE that removes the <b>only</b> node must set <b>both</b> front and rear to NULL. If rear is left pointing at the freed node it becomes a dangling …</li></ul><div class="key"><b>Key concept</b> Links must run from front to rear. Deleting at the front only needs front-&gt;next, while deleting at the rear would need the node before rear. With links running the other way, DEQUEUE would cost O(n).</div></section>
+<section class="slide"><h2>4.4.2 Dynamic Representation of Multi-variable Polynomials</h2><p>A polynomial in x, y and z is a sum of <b>terms</b> of the form coef · x^ex · y^ey · z^ez. Most polynomials met in practice are <b>sparse</b>: they have few non-zero terms compared with the number of possible exponent combinations. A dense 3-D coefficient array wastes memory on zeros and fixes the maximum degree in advance.</p><ul><li>No node has coefficient 0, so the zero polynomial is the empty list (head = NULL).</li><li>No two nodes have the same exponent triple.</li><li>Nodes appear in strictly decreasing order of (ex, ey, ez).</li><li>A single-variable polynomial is the special case ey = ez = 0, so the same structure and the same code handle it.</li></ul></section>
+<section class="slide s-fig"><h2>Figure 4.4-1 Linked stack</h2><figure><img src="../assets/notes/unit4-part4/figure-4.4-1.svg" alt="Figure 4.4-1 Linked stack" loading="lazy"><figcaption>Figure 4.4-1. The linked stack. A: the first node is the top and every link points down to the node below. B: PUSH 56 sets the new node's next to the old top, then moves top. C: POP saves 70, moves top to 56 and frees 0x407320. D: array stack against linked st</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.4-2 Linked queue</h2><figure><img src="../assets/notes/unit4-part4/figure-4.4-2.svg" alt="Figure 4.4-2 Linked queue" loading="lazy"><figcaption>Figure 4.4-2. The linked queue. A: front and rear on the list 30, 45, 60. B: ENQUEUE links behind rear, then moves rear. C: DEQUEUE moves front and frees the old first node. D: forgetting rear = NULL on the last DEQUEUE leaves rear dangling; the next ENQUEUE w</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.4-3 Multi-variable polynomial as a linked list</h2><figure><img src="../assets/notes/unit4-part4/figure-4.4-3.svg" alt="Figure 4.4-3 Multi-variable polynomial as a linked list" loading="lazy"><figcaption>Figure 4.4-3. A multi-variable polynomial as a linked list. A: the 24-byte term node. B: the decreasing lexicographic order of exponent triples. C: P stored in order whatever the input order. D: 4,000 bytes for a dense 10 × 10 × 10 array against 144 bytes for </figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.4-4 Polynomial addition by merging</h2><figure><img src="../assets/notes/unit4-part4/figure-4.4-4.svg" alt="Figure 4.4-4 Polynomial addition by merging" loading="lazy"><figcaption>Figure 4.4-4. Polynomial addition by merging. A: the badge on each node is the step that consumed it; blue nodes were copied from P, ochre from Q, green were added, red cancelled. B: the seven comparisons step by step.</figcaption></figure></section>
+<section class="slide s-fig"><h2>Figure 4.4-5 Cost of the dynamic implementations</h2><figure><img src="../assets/notes/unit4-part4/figure-4.4-5.svg" alt="Figure 4.4-5 Cost of the dynamic implementations" loading="lazy"><figcaption>Figure 4.4-5. Cost. A: every linked stack and queue operation is O(1). B: measured times; the linked forms pay one malloc and one free per item. C: 5, 8 and 4 comparisons for three pairs with m = 5, n = 4. D: memory per item.</figcaption></figure></section>
+<section class="slide s-tips"><h2>Exam tips</h2><ul><li>Horowitz &amp; Sahni store a polynomial as a <b>circular list with a header node</b> whose exponent is -1 (Section 4.3.4). The header acts as a sentinel: the merge loop stops when both pointers come back to their headers, and an empty polynomial is a header pointing to itself. Writing either version earns full marks if the order of terms is stated.</li><li>Some textbooks represent a multi-variable polynomial as a <b>generalised list</b>: P(x, y, z) is written as a polynomial in z whose coefficients are polynomials in y, whose coefficients are polynomials in x. The one-node-per-term list used here is the form asked for in BCA lab exams.</li><li>At most one of steps 3 and 4 does any work, because the loop in step 2 stops as soon as one list is exhausted. Write both anyway: you do not know in advance which list ends first.</li></ul></section>
+<section class="slide s-table"><h2>Complexity at a glance</h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Best Ω</th>
+<th>Average Θ</th>
+<th>Worst O</th>
+<th>Auxiliary space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PUSH (linked stack)</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1): one node, one pointer</td>
+</tr>
+<tr>
+<td>POP / PEEK (linked stack)</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>ENQUEUE with rear pointer</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>ENQUEUE without rear pointer</td>
+<td>Ω(1) (empty queue)</td>
+<td>Θ(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>DEQUEUE</td>
+<td>Ω(1)</td>
+<td>Θ(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>size, display</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>Θ(n)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>INSTERM (one term into k terms)</td>
+<td>Ω(1)</td>
+<td>Θ(k)</td>
+<td>O(k)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Build a polynomial of m terms by INSTERM</td>
+<td>Ω(m) (terms typed in increasing order)</td>
+<td>Θ(m²)</td>
+<td>O(m²)</td>
+<td>O(m) nodes</td>
+</tr>
+<tr>
+<td>POLYADD (m and n terms)</td>
+<td>Ω(m + n)</td>
+<td>Θ(m + n)</td>
+<td>O(m + n)</td>
+<td>O(m + n) for R; O(1) extra</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="slide s-viva"><h2>Viva check</h2><dl><dt>Why is the top of a linked stack kept at the head of the list and not at the tail?</dt><dd>Both PUSH and POP happen at the top. At the head, inserting and deleting change only top and one link, O(1). At the tail, deleting needs the second-last node, which a singly linked list can only reach by walking n − 2 …</dd><dt>In a linked queue, why do the links run from front to rear and not from rear to front?</dt><dd>DEQUEUE removes the front node, and the new front must be reachable from it: front = front-&gt;next works only if front's link points towards the rear.</dd><dt>What is the overflow condition of a linked stack or queue, and can underflow still occur?</dt><dd>There is no MAX, so overflow happens only when malloc returns NULL because the heap is exhausted. Underflow still occurs: POP on top == NULL or DEQUEUE on front == NULL must be reported, exactly as with arrays.</dd></dl></section>
+<section class="slide s-title"><h2>Now practise</h2><p class="sub">Solved numericals, simulations and MCQs are on the unit pages of the study site.</p></section></div>
+<nav class="deck-nav" aria-label="Slide controls">
+<button type="button" id="prev" aria-label="Previous slide">&#8249;</button>
+<span id="count" aria-live="polite">1 / 1</span>
+<button type="button" id="next" aria-label="Next slide">&#8250;</button>
+<button type="button" id="full" aria-label="Full screen">&#x26F6;</button>
+</nav>
+<div class="deck-bar"><i id="bar"></i></div>
+<script src="deck.js"></script>
+</body></html>

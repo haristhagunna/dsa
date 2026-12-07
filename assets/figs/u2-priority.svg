@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" role="img" aria-label="Priority queue: the most important item leaves first"><rect x="1" y="1" width="818" height="298" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="410.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Priority queue: the most important item leaves first</text>
+<text x="120" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ARRIVAL ORDER</text>
+<rect x="30" y="75" width="90" height="56" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="75" y="100" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">print report</text>
+<text x="75" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">priority 3</text>
+<rect x="130" y="75" width="90" height="56" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="175" y="100" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">virus scan</text>
+<text x="175" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">priority 1</text>
+<rect x="230" y="75" width="90" height="56" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="275" y="100" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">email</text>
+<text x="275" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">priority 2</text>
+<rect x="330" y="75" width="90" height="56" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="375" y="100" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">backup</text>
+<text x="375" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">priority 4</text>
+<line x1="440" y1="103" x2="500" y2="103" stroke="#1e1b3a" stroke-width="3" stroke-linecap="round"/>
+<polygon points="500,103 491.9,106.9 491.9,99.1" fill="#1e1b3a"/>
+<text x="700" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">SERVED ORDER  (ascending: 1 = highest)</text>
+<rect x="520" y="75" width="66" height="56" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="553" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">virus</text>
+<text x="553" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">p=1</text>
+<rect x="590" y="75" width="66" height="56" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="623" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">email</text>
+<text x="623" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">p=2</text>
+<rect x="660" y="75" width="66" height="56" rx="7" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+<text x="693" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">print</text>
+<text x="693" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">p=3</text>
+<rect x="730" y="75" width="66" height="56" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="763" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">backup</text>
+<text x="763" y="118" text-anchor="middle" font-size="11" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">p=4</text>
+<text x="410" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Ascending priority queue: smallest number is served first (like a hospital triage).</text>
+<text x="410" y="230" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Descending priority queue: largest number is served first.</text>
+<text x="410" y="268" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Implementation options: sorted array/list (fast remove, slow insert) or a heap (Unit 5).</text></svg>

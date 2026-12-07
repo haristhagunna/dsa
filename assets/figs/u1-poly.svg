@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" role="img" aria-label="Polynomial stored in a dynamic array (index = exponent)"><rect x="1" y="1" width="778" height="268" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="390.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Polynomial stored in a dynamic array (index = exponent)</text>
+<text x="390" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">P(x) = 4x^4 + 3x^3 + 0x^2 + 5x + 7</text>
+<rect x="140" y="100" width="100" height="56" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="190.0" y="135.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<text x="190.0" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x^0</text>
+<rect x="240" y="100" width="100" height="56" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="290.0" y="135.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<text x="290.0" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x^1</text>
+<rect x="340" y="100" width="100" height="56" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="390.0" y="135.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="390.0" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x^2</text>
+<rect x="440" y="100" width="100" height="56" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="490.0" y="135.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="490.0" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x^3</text>
+<rect x="540" y="100" width="100" height="56" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="590.0" y="135.7" text-anchor="middle" font-size="22" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="590.0" y="91" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x^4</text>
+<text x="190" y="185" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">coef[0]</text>
+<text x="290" y="185" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">coef[1]</text>
+<text x="390" y="185" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">coef[2]</text>
+<text x="490" y="185" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">coef[3]</text>
+<text x="590" y="185" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">coef[4]</text>
+<text x="390" y="238" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Good for dense polynomials. Wastes space for x^1000 + 1 - use a linked list (Unit 4).</text></svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" role="img" aria-label="Linked stack and linked queue"><rect x="1" y="1" width="858" height="298" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="430.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Linked stack and linked queue</text>
+<text x="210" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Linked STACK  (push/pop at head)</text>
+<text x="46" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">top</text>
+<rect x="80" y="100" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="105.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="130" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="147.0" cy="120" r="4" fill="#ec4899"/>
+<line x1="147.0" y1="120" x2="180" y2="120" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="180,120 171.9,123.9 171.9,116.1" fill="#1e1b3a"/>
+<rect x="180" y="100" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="205.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="230" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="247.0" cy="120" r="4" fill="#4f46e5"/>
+<line x1="247.0" y1="120" x2="280" y2="120" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="280,120 271.9,123.9 271.9,116.1" fill="#1e1b3a"/>
+<rect x="280" y="100" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="305.0" y="125.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="330" y="100" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="347.0" cy="120" r="4" fill="#4f46e5"/>
+<text x="210" y="190" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push = insert at head</text>
+<text x="210" y="205" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pop = delete from head</text>
+<line x1="430" y1="45" x2="430" y2="270" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="650" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Linked QUEUE  (add at rear, remove at front)</text>
+<text x="480" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">front</text>
+<text x="745" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">rear</text>
+<rect x="470" y="105" width="50" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="495.0" y="130.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="520" y="105" width="34" height="40" rx="3" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="537.0" cy="125" r="4" fill="#059669"/>
+<line x1="537.0" y1="125" x2="565" y2="125" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="565,125 556.9,128.9 556.9,121.1" fill="#1e1b3a"/>
+<rect x="565" y="105" width="50" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="590.0" y="130.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="615" y="105" width="34" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="632.0" cy="125" r="4" fill="#4f46e5"/>
+<line x1="632.0" y1="125" x2="660" y2="125" stroke="#1e1b3a" stroke-width="2" stroke-linecap="round"/>
+<polygon points="660,125 651.9,128.9 651.9,121.1" fill="#1e1b3a"/>
+<rect x="660" y="105" width="50" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="685.0" y="130.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="710" y="105" width="34" height="40" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="727.0" cy="125" r="4" fill="#ec4899"/>
+<text x="650" y="190" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">enqueue = add after rear   dequeue = remove head</text>
+<text x="650" y="205" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">keep BOTH front and rear pointers -&gt; O(1)</text></svg>

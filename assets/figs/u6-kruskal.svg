@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470" width="940" role="img" aria-label="Kruskal&#x27;s algorithm: sort edges, add cheapest that does NOT make a cycle"><rect x="1" y="1" width="938" height="468" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="470.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Kruskal&#x27;s algorithm: sort edges, add cheapest that does NOT make a cycle</text>
+<text x="470" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">Sorted edges: BC:1  AC:2  EF:2  DE:3  AB:4  BD:5  DF:6  CE:8</text>
+<line x1="110" y1="190" x2="270" y2="140" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<rect x="179.0" y="155.0" width="22" height="20" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="190.0" y="168.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<line x1="110" y1="190" x2="270" y2="260" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<rect x="179.0" y="215.0" width="22" height="20" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="190.0" y="228.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<line x1="270" y1="140" x2="270" y2="260" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<rect x="259.0" y="190.0" width="22" height="20" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="270.0" y="203.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<line x1="270" y1="140" x2="440" y2="140" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<rect x="344.0" y="130.0" width="22" height="20" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="355.0" y="143.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<line x1="270" y1="260" x2="440" y2="260" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<rect x="344.0" y="250.0" width="22" height="20" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="355.0" y="263.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">8</text>
+<line x1="440" y1="140" x2="440" y2="260" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<rect x="429.0" y="190.0" width="22" height="20" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="440.0" y="203.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<line x1="440" y1="140" x2="600" y2="200" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<rect x="509.0" y="160.0" width="22" height="20" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="520.0" y="173.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">6</text>
+<line x1="440" y1="260" x2="600" y2="200" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<rect x="509.0" y="220.0" width="22" height="20" rx="10" fill="#fff" stroke="#059669" stroke-width="1.5"/>
+<text x="520.0" y="233.85" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<circle cx="110" cy="190" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="110" y="195.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="270" cy="140" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="270" y="145.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="270" cy="260" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="270" y="265.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="440" cy="140" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="440" y="145.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<circle cx="440" cy="260" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="440" y="265.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">E</text>
+<circle cx="600" cy="200" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="600" y="205.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">F</text>
+<rect x="690" y="80" width="230" height="300" rx="10" fill="#fcfcff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="705" y="106" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">1. B-C (1)</text>
+<text x="905" y="106" text-anchor="end" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✓ add</text>
+<text x="705" y="140" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2. A-C (2)</text>
+<text x="905" y="140" text-anchor="end" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✓ add</text>
+<text x="705" y="174" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3. E-F (2)</text>
+<text x="905" y="174" text-anchor="end" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✓ add</text>
+<text x="705" y="208" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4. D-E (3)</text>
+<text x="905" y="208" text-anchor="end" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✓ add</text>
+<text x="705" y="242" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5. A-B (4)</text>
+<text x="905" y="242" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✗ cycle</text>
+<text x="705" y="276" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">6. B-D (5)</text>
+<text x="905" y="276" text-anchor="end" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✓ add</text>
+<text x="705" y="310" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7. D-F (6)</text>
+<text x="905" y="310" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✗ cycle</text>
+<text x="705" y="344" text-anchor="start" font-size="12" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8. C-E (8)</text>
+<text x="905" y="344" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">✗ cycle</text>
+<text x="470" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">MST edges in green.  Total weight = 13.   Uses Union-Find to detect cycles.  Time O(E log E).</text>
+<text x="470" y="446" text-anchor="middle" font-size="12" font-weight="500" fill="#94a3b8" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-style="italic">Idea: grow a FOREST of small trees and merge them (edge-centric, &#x27;greedy&#x27;).</text></svg>
