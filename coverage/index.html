@@ -1,0 +1,2707 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Visual, exam-ready notes, diagrams, tested C code and practice questions for BCACS202 Data Structures and Algorithms (BCA Year II, Semester III), by Er. Harish Thagunna.">
+      
+      
+        <meta name="author" content="Er. Harish Thagunna">
+      
+      
+        <link rel="canonical" href="https://haristhagunna.github.io/dsa/coverage/">
+      
+      
+        <link rel="prev" href="../syllabus/">
+      
+      
+        <link rel="next" href="../references/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Syllabus coverage - Data Structures and Algorithms</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/fonts.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/sims.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0d16">
+  <meta name="color-scheme" content="light dark">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Syllabus coverage · Data Structures and Algorithms">
+  <meta property="og:description" content="Visual, exam-ready notes, diagrams, tested C code and practice questions for BCACS202 Data Structures and Algorithms (BCA Year II, Semester III), by Er. Harish Thagunna.">
+  <meta property="og:type" content="website">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#syllabus-coverage" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Data Structures and Algorithms" class="md-header__button md-logo" aria-label="Data Structures and Algorithms" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Data Structures and Algorithms
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Syllabus coverage
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../syllabus/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Syllabus
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">1</span><span class="sr-only">Unit 1: </span>Foundations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-02/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">2</span><span class="sr-only">Unit 2: </span>Stacks and Queues
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-03/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">3</span><span class="sr-only">Unit 3: </span>Recursion
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">4</span><span class="sr-only">Unit 4: </span>Lists
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-05/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">5</span><span class="sr-only">Unit 5: </span>Trees
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-06/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">6</span><span class="sr-only">Unit 6: </span>Graphs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../unit-07/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  <span class="md-tabs__num" aria-hidden="true">7</span><span class="sr-only">Unit 7: </span>Search, Hash, Sort
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../labs/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Laboratory
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../revision/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Exam Preparation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../resources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Data Structures and Algorithms" class="md-nav__button md-logo" aria-label="Data Structures and Algorithms" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    Data Structures and Algorithms
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Syllabus
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syllabus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Official syllabus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus coverage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syllabus coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#laboratory-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratory requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-beyond-the-syllabus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content beyond the syllabus
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../course-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-study/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to use this site
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-01/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 1 · Foundations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-02/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 2 · Stacks and Queues
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-03/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 3 · Recursion
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-04/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 4 · Lists
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-05/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 5 · Trees
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-06/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 6 · Graphs
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../unit-07/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unit 7 · Search, Hash, Sort
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../labs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laboratory
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../revision/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exam Preparation
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../resources/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#laboratory-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Laboratory requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-beyond-the-syllabus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content beyond the syllabus
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../syllabus/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Syllabus
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="syllabus-coverage">Syllabus coverage<a class="headerlink" href="#syllabus-coverage" title="Permanent link">&para;</a></h1>
+<p>Where every official syllabus item and laboratory requirement is taught on this site. Status was set by reviewing each lecture-note part for a definition, an explanation, a figure, and (where the topic has them) an algorithm, a compiled C program, a worked example and complexity.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Official topic</th>
+<th>Lecture notes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><strong>Introduction to Data and Systems</strong></td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.1.1</td>
+<td>Data types</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.1.2</td>
+<td>Data Structures</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.1.3</td>
+<td>Abstract Data Types (ADT)</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.1.4</td>
+<td>Fundamental conceptual differences between ADTs and Concrete data structures</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><strong>System Memory Model and Pointers</strong></td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.2.1</td>
+<td>Pointers</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.2.2</td>
+<td>Static Allocation</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.2.3</td>
+<td>Dynamic Memory allocation</td>
+<td><a href="../unit-01/part-1/">Unit 1 · 1.1–1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><strong>Structured Data Representation</strong></td>
+<td><a href="../unit-01/part-2/">Unit 1 · 1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.3.1</td>
+<td>Dynamic multidimensional arrays and structures</td>
+<td><a href="../unit-01/part-2/">Unit 1 · 1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.3.2</td>
+<td>Representations of sparse matrices and optimized multi-dimensional arrays</td>
+<td><a href="../unit-01/part-2/">Unit 1 · 1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.3.3</td>
+<td>Polynomial representation and operations using dynamic arrays</td>
+<td><a href="../unit-01/part-2/">Unit 1 · 1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td><strong>Algorithm Analysis Framework</strong></td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.1</td>
+<td>Formulating algorithmic characteristics</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.1.1</td>
+<td>Finiteness</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.1.2</td>
+<td>Definiteness</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.1.3</td>
+<td>Input</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.1.4</td>
+<td>Output</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.1.5</td>
+<td>Effectiveness</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.2</td>
+<td>Algorithmic efficiency and complexity</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.2.1</td>
+<td>Time complexity analysis</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.2.2</td>
+<td>Space complexity analysis</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.3</td>
+<td>Asymptotic notations</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.3.1</td>
+<td>Big-O notation</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.3.2</td>
+<td>Theta (θ) notations</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>1.4.3.3</td>
+<td>Omega (Ω) notations</td>
+<td><a href="../unit-01/part-3/">Unit 1 · 1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td><strong>The Stack as ADT</strong></td>
+<td><a href="../unit-02/part-1/">Unit 2 · 2.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.1.1</td>
+<td>Definition, Properties and structural examples</td>
+<td><a href="../unit-02/part-1/">Unit 2 · 2.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.1.2</td>
+<td>Basic Stack Operations: push(stack, value), pop(stack), isEmpty(stack) and stackTop(stack)</td>
+<td><a href="../unit-02/part-1/">Unit 2 · 2.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.1.3</td>
+<td>Stack representations: Static Array implementation vs. Dynamically Allocated Array Implementation</td>
+<td><a href="../unit-02/part-1/">Unit 2 · 2.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.1.4</td>
+<td>Handling boundaries: Stack Overflow, and Stack Underflow conditions</td>
+<td><a href="../unit-02/part-1/">Unit 2 · 2.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td><strong>Stack Applications</strong></td>
+<td><a href="../unit-02/part-2/">Unit 2 · 2.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.2.1</td>
+<td>Definition of infix, prefix and postfix (suffix) expressions</td>
+<td><a href="../unit-02/part-2/">Unit 2 · 2.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.2.2</td>
+<td>Evaluation of arithmetic expression using stack</td>
+<td><a href="../unit-02/part-2/">Unit 2 · 2.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.2.3</td>
+<td>Conversion algorithm: infix to postfix, infix to prefix</td>
+<td><a href="../unit-02/part-2/">Unit 2 · 2.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td><strong>The Queue as ADT</strong></td>
+<td><a href="../unit-02/part-3/">Unit 2 · 2.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.3.1</td>
+<td>Definition, properties and standard operations: insert/enqueue and remove/dequeue</td>
+<td><a href="../unit-02/part-3/">Unit 2 · 2.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.3.2</td>
+<td>Queue boundaries: Overflow and Underflow conditions</td>
+<td><a href="../unit-02/part-3/">Unit 2 · 2.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td><strong>Queue Architecture</strong></td>
+<td><a href="../unit-02/part-4/">Unit 2 · 2.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.4.1</td>
+<td>Array representation and implementations of Linear Queues</td>
+<td><a href="../unit-02/part-4/">Unit 2 · 2.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.4.2</td>
+<td>Circular Queues using dynamic arrays to solve data drifting limitations</td>
+<td><a href="../unit-02/part-4/">Unit 2 · 2.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>2.4.3</td>
+<td>Priority Queues: Ascending and Descending priority implementations</td>
+<td><a href="../unit-02/part-4/">Unit 2 · 2.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td><strong>Principle of Recursion</strong></td>
+<td><a href="../unit-03/part-1/">Unit 3 · 3.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><strong>Recursion Vs. Iteration with Advantages and Disadvantages</strong></td>
+<td><a href="../unit-03/part-2/">Unit 3 · 3.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><strong>Applications of Recursion: Fibonacci Sequence, TOH and Multiplication of Natural Numbers; with Algorithm Efficiency</strong></td>
+<td><a href="../unit-03/part-3/">Unit 3 · 3.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td><strong>The List as an ADT: Static vs. Dynamic list structures and sequential array implementation of lists</strong></td>
+<td><a href="../unit-04/part-1/">Unit 4 · 4.1</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td><strong>Linked List</strong></td>
+<td><a href="../unit-04/part-2/">Unit 4 · 4.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.2.1</td>
+<td>Linked list as ADT, node anatomy and list traversal</td>
+<td><a href="../unit-04/part-2/">Unit 4 · 4.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.2.2</td>
+<td>Basic operations</td>
+<td><a href="../unit-04/part-2/">Unit 4 · 4.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.2.2.1</td>
+<td>Linked list Creation</td>
+<td><a href="../unit-04/part-2/">Unit 4 · 4.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.2.2.2</td>
+<td>Node insertion: beginning, last, random</td>
+<td><a href="../unit-04/part-2/">Unit 4 · 4.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.2.2.3</td>
+<td>Node deletions: beginning, last, random</td>
+<td><a href="../unit-04/part-2/">Unit 4 · 4.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td><strong>Linked List Variations</strong></td>
+<td><a href="../unit-04/part-3/">Unit 4 · 4.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.3.1</td>
+<td>Singly Linked Lists and Doubly Linked Lists</td>
+<td><a href="../unit-04/part-3/">Unit 4 · 4.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.3.2</td>
+<td>Circular linked list (singly and doubly circular structure)</td>
+<td><a href="../unit-04/part-3/">Unit 4 · 4.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.3.3</td>
+<td>Structural advantages of doubly linked list over singly linked list</td>
+<td><a href="../unit-04/part-3/">Unit 4 · 4.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.3.4</td>
+<td>Header nodes and temporary nodes</td>
+<td><a href="../unit-04/part-3/">Unit 4 · 4.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td><strong>Dynamic Implementations</strong></td>
+<td><a href="../unit-04/part-4/">Unit 4 · 4.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.4.1</td>
+<td>Linked list representations of stack and queue</td>
+<td><a href="../unit-04/part-4/">Unit 4 · 4.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>4.4.2</td>
+<td>Dynamic representation and addition of multi-variable polynomials</td>
+<td><a href="../unit-04/part-4/">Unit 4 · 4.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td><strong>Tree Concepts and Definition</strong></td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1</td>
+<td>Tree properties, basic terminologies</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.1</td>
+<td>Root</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.2</td>
+<td>Leaf</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.3</td>
+<td>Parent/father</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.4</td>
+<td>Child/son</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.5</td>
+<td>Sibling/brother</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.6</td>
+<td>Height</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.7</td>
+<td>Depth</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.8</td>
+<td>Level</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.1.9</td>
+<td>Degree</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.2</td>
+<td>Binary Tree Representation</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.2.1</td>
+<td>Array Representation vs. Linked List Representation</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.3</td>
+<td>Types of Binary Tree</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.3.1</td>
+<td>Full Binary Tree</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.3.2</td>
+<td>Complete Binary Tree</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.3.3</td>
+<td>Perfect Binary Tree</td>
+<td><a href="../unit-05/part-1/">Unit 5 · 5.1.1–5.1.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.4</td>
+<td>Binary Tree Traversal</td>
+<td><a href="../unit-05/part-2/">Unit 5 · 5.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.4.1</td>
+<td>Pre-order Traversal</td>
+<td><a href="../unit-05/part-2/">Unit 5 · 5.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.4.2</td>
+<td>In-order Traversal</td>
+<td><a href="../unit-05/part-2/">Unit 5 · 5.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.4.3</td>
+<td>Post-order Traversal</td>
+<td><a href="../unit-05/part-2/">Unit 5 · 5.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.5</td>
+<td>Binary Search Tree (BST) ADT</td>
+<td><a href="../unit-05/part-3/">Unit 5 · 5.1.5</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.5.1</td>
+<td>Searching</td>
+<td><a href="../unit-05/part-3/">Unit 5 · 5.1.5</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.5.2</td>
+<td>Inserting node</td>
+<td><a href="../unit-05/part-3/">Unit 5 · 5.1.5</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.5.3</td>
+<td>Deleting node</td>
+<td><a href="../unit-05/part-3/">Unit 5 · 5.1.5</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6</td>
+<td>Advanced and Balanced Trees</td>
+<td><a href="../unit-05/part-4/">Unit 5 · 5.1.6.1–5.1.6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.1</td>
+<td>Left-left rotation</td>
+<td><a href="../unit-05/part-4/">Unit 5 · 5.1.6.1–5.1.6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.2</td>
+<td>Right-right rotation</td>
+<td><a href="../unit-05/part-4/">Unit 5 · 5.1.6.1–5.1.6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.3</td>
+<td>Left-right rotation</td>
+<td><a href="../unit-05/part-4/">Unit 5 · 5.1.6.1–5.1.6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.4</td>
+<td>Right-left rotation</td>
+<td><a href="../unit-05/part-4/">Unit 5 · 5.1.6.1–5.1.6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.5</td>
+<td>Threaded binary tree</td>
+<td><a href="../unit-05/part-5/">Unit 5 · 5.1.6.5–5.1.6.7</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.6</td>
+<td>Max heap and min heap</td>
+<td><a href="../unit-05/part-5/">Unit 5 · 5.1.6.5–5.1.6.7</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>5.1.6.7</td>
+<td>Huffman algorithm</td>
+<td><a href="../unit-05/part-5/">Unit 5 · 5.1.6.5–5.1.6.7</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.1</td>
+<td><strong>Graph Foundations</strong></td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.1.1</td>
+<td>Definitions</td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.1.2</td>
+<td>Properties</td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.1.3</td>
+<td>Applications</td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.1.4</td>
+<td>Graph as an ADT</td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td><strong>Representations of Graphs</strong></td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.2.1</td>
+<td>Adjacency Matrix Representation and Adjacency List Representation</td>
+<td><a href="../unit-06/part-1/">Unit 6 · 6.1–6.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td><strong>Connectivity Algorithm</strong></td>
+<td><a href="../unit-06/part-2/">Unit 6 · 6.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.3.1</td>
+<td>Transitive closure</td>
+<td><a href="../unit-06/part-2/">Unit 6 · 6.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.3.2</td>
+<td>Warshall's Algorithm for finding paths</td>
+<td><a href="../unit-06/part-2/">Unit 6 · 6.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td><strong>Graph Traversals</strong></td>
+<td><a href="../unit-06/part-3/">Unit 6 · 6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.4.1</td>
+<td>Depth First Search (DFS)</td>
+<td><a href="../unit-06/part-3/">Unit 6 · 6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.4.2</td>
+<td>Breadth First Search (BFS)</td>
+<td><a href="../unit-06/part-3/">Unit 6 · 6.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.5</td>
+<td><strong>Network Optimization and Greedy Approaches</strong></td>
+<td><a href="../unit-06/part-4/">Unit 6 · 6.5.1–6.5.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.5.1</td>
+<td>Spanning tree</td>
+<td><a href="../unit-06/part-4/">Unit 6 · 6.5.1–6.5.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.5.2</td>
+<td>Minimum Spanning Tree: Kruskal's Algorithm and Prim's Algorithm</td>
+<td><a href="../unit-06/part-4/">Unit 6 · 6.5.1–6.5.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>6.5.3</td>
+<td>Shortest path: Dijkstra's Single source shortest path algorithm</td>
+<td><a href="../unit-06/part-5/">Unit 6 · 6.5.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1</td>
+<td><strong>Sorting</strong></td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.1</td>
+<td>Internal and External Sorting classification</td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.2</td>
+<td>Comparison Sorting</td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.2.1</td>
+<td>Bubble sort</td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.2.2</td>
+<td>Selection sort</td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.2.3</td>
+<td>Insertion Sort</td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.2.4</td>
+<td>Shell sort</td>
+<td><a href="../unit-07/part-1/">Unit 7 · 7.1.1–7.1.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.3</td>
+<td>Divide and Conquer Algorithm</td>
+<td><a href="../unit-07/part-2/">Unit 7 · 7.1.3–7.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.3.1</td>
+<td>Quick sort</td>
+<td><a href="../unit-07/part-2/">Unit 7 · 7.1.3–7.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.3.2</td>
+<td>Merge Sort</td>
+<td><a href="../unit-07/part-2/">Unit 7 · 7.1.3–7.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.3.3</td>
+<td>Heap sort</td>
+<td><a href="../unit-07/part-2/">Unit 7 · 7.1.3–7.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.1.4</td>
+<td>Rigorous Complexity Comparison and Efficiency of sorting Algorithm</td>
+<td><a href="../unit-07/part-2/">Unit 7 · 7.1.3–7.1.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td><strong>Searching Technique</strong></td>
+<td><a href="../unit-07/part-3/">Unit 7 · 7.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.2.1</td>
+<td>Sequential search</td>
+<td><a href="../unit-07/part-3/">Unit 7 · 7.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.2.2</td>
+<td>Binary search</td>
+<td><a href="../unit-07/part-3/">Unit 7 · 7.2</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3</td>
+<td><strong>Hashing Technique</strong></td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.1</td>
+<td>Hashing concepts</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.2</td>
+<td>Hash tables</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.3</td>
+<td>Hash functions (Remainder/Modulo division methods)</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.4</td>
+<td>Collision Resolution Technique</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.4.1</td>
+<td>Open Addressing (Linear Probing)</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.4.2</td>
+<td>Separate chaining</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.3.4.3</td>
+<td>Bucket Schemes</td>
+<td><a href="../unit-07/part-4/">Unit 7 · 7.3</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td><strong>HCI and Industry-Level Case Studies</strong></td>
+<td><a href="../unit-07/part-5/">Unit 7 · 7.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.4.1</td>
+<td>Stack: Expression Evaluation and Compiler level Function call stack Simulation</td>
+<td><a href="../unit-07/part-5/">Unit 7 · 7.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.4.2</td>
+<td>Queue: Job Scheduling and Round Robin processing queues</td>
+<td><a href="../unit-07/part-5/">Unit 7 · 7.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.4.3</td>
+<td>Linked list: Dynamic Memory Allocation and free block list management</td>
+<td><a href="../unit-07/part-5/">Unit 7 · 7.4</a></td>
+<td>Fully covered</td>
+</tr>
+<tr>
+<td>7.4.4</td>
+<td>Trees: Hierarchical File System Organization (Directories Represented as Nodes, Files as Leaves)</td>
+<td><a href="../unit-07/part-5/">Unit 7 · 7.4</a></td>
+<td>Fully covered</td>
+</tr>
+</tbody>
+</table>
+<h2 id="laboratory-requirements">Laboratory requirements<a class="headerlink" href="#laboratory-requirements" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Exp.</th>
+<th>Unit</th>
+<th>Official requirement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../labs/lab-01/#exp-1">1</a></td>
+<td>1</td>
+<td>Creation of one-dimensional array and perform basic operations like traversal, insertion, deletion and searching.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-02/#exp-2">2</a></td>
+<td>2</td>
+<td>Implement complete Stack Operations (PUSH, POP, DISPLAY).</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-02/#exp-3">3</a></td>
+<td>2</td>
+<td>Write an expression evaluator for Postfix/Suffix arithmetic expressions.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-02/#exp-4">4</a></td>
+<td>2</td>
+<td>Design a program to convert an infix expression to its Postfix equivalent using stack.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-02/#exp-5">5</a></td>
+<td>2</td>
+<td>Design a program to implement linear queue operations (ENQUEUE, DEQUEUE, TRAVERSAL).</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-02/#exp-6">6</a></td>
+<td>2</td>
+<td>Design a program to implement a dynamic circular queue using dynamic memory allocation.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-03/#exp-7">7</a></td>
+<td>3</td>
+<td>Implement recursive and iterative functions.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-03/#exp-8">8</a></td>
+<td>3</td>
+<td>Implement Tower of Hanoi (TOH) and recursive Fibonacci generation.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-04/#exp-9">9</a></td>
+<td>4</td>
+<td>Implement Singly, Doubly, and Circular linked list with dynamic node allocation, insertion and deletion.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-04/#exp-10">10</a></td>
+<td>4</td>
+<td>Implement linked stack and linked queue architecture.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-04/#exp-11">11</a></td>
+<td>4</td>
+<td>Develop a program to perform polynomial addition using singly linked list.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-05/#exp-12">12</a></td>
+<td>5</td>
+<td>Build a binary search tree and perform in-order, pre-order and post-order traversal.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-05/#exp-13">13</a></td>
+<td>5</td>
+<td>Write a program to implement AVL Tree balancing rotations or dynamic heap structures.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-06/#exp-14">14</a></td>
+<td>6</td>
+<td>Implement DFS and BFS using adjacency list representation.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-07/#exp-15">15</a></td>
+<td>7</td>
+<td>Implement Insertion Sort, Selection Sort, Merge Sort and Quick Sort.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+<tr>
+<td><a href="../labs/lab-07/#exp-16">16</a></td>
+<td>7</td>
+<td>Write a program implementing a Hash Function H(K) = K (mod m) and resolve collision using Linear Probing.</td>
+<td>Required, complete program with test cases</td>
+</tr>
+</tbody>
+</table>
+<h2 id="content-beyond-the-syllabus">Content beyond the syllabus<a class="headerlink" href="#content-beyond-the-syllabus" title="Permanent link">&para;</a></h2>
+<p>Kept for interested students and clearly labelled <strong>Enrichment</strong> wherever it appears: Warshall's algorithm modified for shortest paths; DFS edge classification, parenthesis property and topological order; the cut and cycle properties of MSTs; Bellman-Ford and all-pairs comparisons; quadratic probing and double hashing; non-comparison sorts; extra recursion, linked-list, tree and graph problems; the B-tree simulation. Supplementary pages (plain-English pages, quick guides, Start here, slides, simulations) re-explain syllabus topics and are labelled <strong>Supplementary</strong>.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../syllabus/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Official syllabus">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Official syllabus
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../references/" class="md-footer__link md-footer__link--next" aria-label="Next: References">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                References
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Er. Harish Thagunna. All rights reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.path", "navigation.prune", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/katex-init.js"></script>
+      
+        <script src="../javascripts/site.js"></script>
+      
+        <script src="../javascripts/sims.js"></script>
+      
+        <script src="../javascripts/mcq-bank.js"></script>
+      
+        <script src="../javascripts/mock-exam.js"></script>
+      
+    
+  </body>
+</html>

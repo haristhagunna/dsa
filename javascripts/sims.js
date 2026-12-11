@@ -820,8 +820,8 @@ defSim("treeterm", {
       } else if (t === "depth" || t === "level") {
         var path = [], c = X; while (c) { path.unshift(c); c = N[c].p; }
         if (t === "depth") {
-          path.forEach(function (id, k) { T.snap(5, k === 0 ? "Start at the root " + nm(id) + ": depth 0." : "Go down to " + nm(id) + ": " + k + " edge(s) so far.", S(mark(path.slice(0, k), "is-path", mark([id], "is-cur")), { edgeHi: mark(path.slice(1, k + 1), 1) })); });
-          T.snap(5, "DEPTH(" + nm(X) + ") = " + (path.length - 1) + " edges from the root.", S(mark(path, "is-path", mark([X], "is-cur")), { edgeHi: mark(path.slice(1), 1) }));
+          path.forEach(function (id, k) { T.snap(5, k === 0 ? "Start at the root " + nm(id) + ": depth 0." : "Go down to " + nm(id) + ": " + k + (k === 1 ? " edge" : " edges") + " so far.", S(mark(path.slice(0, k), "is-path", mark([id], "is-cur")), { edgeHi: mark(path.slice(1, k + 1), 1) })); });
+          T.snap(5, "DEPTH(" + nm(X) + ") = " + (path.length - 1) + (path.length === 2 ? " edge" : " edges") + " from the root.", S(mark(path, "is-path", mark([X], "is-cur")), { edgeHi: mark(path.slice(1), 1) }));
         } else {
           var sub = {}; ids.forEach(function (id) { sub[id] = "L" + gDepth(N, id); });
           var maxL = gHeight(N, R);
@@ -880,7 +880,7 @@ defSim("treetypes", {
     var bad = function (arr) { var h = {}; arr.forEach(function (id) { h[id] = "is-bad"; }); return h; };
     T.snap(-1, "Tree with " + ids.length + " nodes, height " + heightOf(N, R) + " (edges). Run the tests one by one.", S());
     var one = ids.filter(function (id) { return kids(id) === 1; });
-    res.full = !one.length; T.snap(0, res.full ? "FULL: every node has 0 or 2 children. ✓" : "Not full: " + one.map(function (id) { return N[id].k; }).join(", ") + " has exactly one child. ✗", S(bad(one)));
+    res.full = !one.length; T.snap(0, res.full ? "FULL: every node has 0 or 2 children. ✓" : "Not full: " + one.map(function (id) { return N[id].k; }).join(", ") + (one.length > 1 ? " each have" : " has") + " exactly one child. ✗", S(bad(one)));
     var last = -1, gap = -1; tr.ids.forEach(function (id, i) { if (id) last = i; });
     for (var i = 0; i <= last; i++) if (!tr.ids[i]) { gap = i; break; }
     res.complete = gap < 0; T.snap(1, res.complete ? "COMPLETE: slots 0.." + last + " of the level-order array have no gap. ✓" : "Not complete: slot " + gap + " is empty but a later slot (" + last + ") is used. ✗", S(gap < 0 ? {} : bad(tr.ids.slice(gap).filter(Boolean))));
@@ -987,7 +987,7 @@ defSim("graphterms", {
 defSim("ssh", {
   title: "Sorting, searching and hashing on the same data",
   sub: "Sort the keys, then look for one key three ways: sequential search, binary search on the sorted array, and a hash table. Compare the comparisons.",
-  inputs: [{ key: "a", label: "Keys", value: "54 26 93 17 77 31 44 55 20", wide: true }, { key: "k", label: "Search for", value: "44", num: true }, { key: "m", label: "Hash table size m", value: "13", num: true }],
+  inputs: [{ key: "a", label: "Keys", value: "54 26 93 17 77 31 44 55 20", wide: true }, { key: "k", label: "Search for", value: "77", num: true }, { key: "m", label: "Hash table size m", value: "13", num: true }],
   random: function () { var a = uniqRand(rint(7, 11), 10, 99); return { a: a.join(" "), k: String(a[rint(0, a.length - 1)]) }; },
   tasks: ["Count the comparisons of each method for the default key.", "Search for a key that is absent. Which method notices first?", "Make the table size 7: what happens to the probes?", "Why must the array be sorted before binary search?"],
   code: ["SORTING: arrange the keys in order (here: selection sort, one pass per frame)", "SEARCHING (sequential): compare with a[0], a[1], … until found", "SEARCHING (binary): halve the sorted range each probe", "HASHING: store K at H(K) = K mod m (linear probing on collision)", "hash search: go straight to H(K); usually 1 probe"],

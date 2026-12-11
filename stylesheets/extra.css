@@ -12,22 +12,22 @@
 
 /* ============================================================ 1. Tokens */
 :root {
-  --brand-1: #4f46e5;
-  --brand-2: #7c3aed;
-  --brand-3: #db2777;
+  --brand-1: #1e40af;
+  --brand-2: #1e40af;
+  --brand-3: #0f766e;
   --brand-4: #0891b2;
-  --grad: linear-gradient(120deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
-  --grad-soft: linear-gradient(120deg, color-mix(in srgb, #4f46e5 14%, transparent), color-mix(in srgb, #db2777 10%, transparent));
+  --grad: linear-gradient(0deg, #1e40af, #1e40af);
+  --grad-soft: linear-gradient(0deg, color-mix(in srgb, #1e40af 7%, transparent), color-mix(in srgb, #1e40af 7%, transparent));
   --radius: 16px;
   --radius-sm: 10px;
   --radius-xs: 7px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --c-concept: #4f46e5;
+  --c-concept: #1e40af;
   --c-exam: #d97706;
   --c-pitfall: #e11d48;
   --c-example: #0d9488;
   --c-added: #0284c7;
-  --c-question: #7c3aed;
+  --c-question: #475569;
   --c-success: #059669;
   --c-note: #475569;
   --md-admonition-icon--exam: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2 1 9l11 7 9-5.73V17h2V9L12 2M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82Z"/></svg>');
@@ -38,19 +38,19 @@
 }
 
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #4f46e5;
-  --md-primary-fg-color--light: #6366f1;
-  --md-primary-fg-color--dark: #4338ca;
+  --md-primary-fg-color: #1e40af;
+  --md-primary-fg-color--light: #2563eb;
+  --md-primary-fg-color--dark: #1e3a8a;
   --md-primary-bg-color: #ffffff;
-  --md-accent-fg-color: #7c3aed;
-  --md-default-bg-color: #fbfbfd;
-  --md-default-fg-color: #14142b;
+  --md-accent-fg-color: #0f766e;
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: #111827;
   --md-default-fg-color--light: #4a4d65;
   --md-default-fg-color--lighter: #8a8da3;
   --md-default-fg-color--lightest: #e4e5ee;
-  --md-typeset-color: #1d1d35;
-  --md-typeset-a-color: #4338ca;
-  --md-code-bg-color: #f4f5fa;
+  --md-typeset-color: #1f2937;
+  --md-typeset-a-color: #1d4ed8;
+  --md-code-bg-color: #f6f7f9;
   --md-code-fg-color: #24243e;
   --md-footer-bg-color: #ffffff;
   --md-footer-fg-color: #14142b;
@@ -62,10 +62,10 @@
   --card-bg: var(--surface);
   --card-border: var(--line);
   --soft: var(--surface-2);
-  --glass: rgba(251, 251, 253, .78);
+  --glass: rgba(255, 255, 255, .92);
   --shadow-1: 0 1px 2px rgba(17, 17, 51, .05), 0 4px 14px -6px rgba(17, 17, 51, .08);
-  --shadow-2: 0 2px 6px rgba(17, 17, 51, .05), 0 18px 40px -16px rgba(67, 56, 202, .28);
-  --shadow-3: 0 30px 80px -24px rgba(30, 27, 75, .35);
+  --shadow-2: 0 1px 3px rgba(17, 24, 39, .08), 0 6px 18px -10px rgba(17, 24, 39, .18);
+  --shadow-3: 0 12px 30px -16px rgba(17, 24, 39, .25);
 }
 [data-md-color-scheme="slate"] {
   --md-hue: 232;
@@ -752,3 +752,49 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .md-typeset ol.concept-strip a { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem .4rem .4rem; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--md-default-fg-color); font-size: .74rem; font-weight: 600; transition: transform .2s, box-shadow .2s, color .2s; }
 .md-typeset ol.concept-strip a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--md-primary-fg-color), var(--shadow-1); color: var(--md-primary-fg-color); }
 .md-typeset ol.concept-strip b { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--grad); color: #fff; font-size: .62rem; }
+
+
+/* ============================================================ 15. Academic structure (v4)
+   Core / supplementary / enrichment labels, teaching plan, lab manual tags, unit facts, academic home page. */
+:root {
+  --c-supp: #64748b;
+  --c-enrich: #7c3aed;
+  --c-teacher: #0f766e;
+  --md-admonition-icon--supp: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5Z"/></svg>');
+  --md-admonition-icon--enrich: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12 17.27 6.18 3.73-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21 12 17.27Z"/></svg>');
+  --md-admonition-icon--teacher: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 17a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H9.46c.35.61.54 1.3.54 2h10v11h-9v2m4-10v2H9v13H7v-6H5v6H3v-8H1.5V9a2 2 0 0 1 2-2H15M8 4a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2 2 2 0 0 1 2 2Z"/></svg>');
+}
+[data-md-color-scheme="slate"] { --c-supp: #94a3b8; --c-enrich: #c4b5fd; --c-teacher: #5eead4; }
+.md-typeset :is(.admonition, details).supplementary { --c: var(--c-supp); }
+.md-typeset :is(.admonition, details).supplementary > :is(.admonition-title, summary)::before { -webkit-mask-image: var(--md-admonition-icon--supp); mask-image: var(--md-admonition-icon--supp); }
+.md-typeset :is(.admonition, details).enrich { --c: var(--c-enrich); }
+.md-typeset :is(.admonition, details).enrich > :is(.admonition-title, summary)::before { -webkit-mask-image: var(--md-admonition-icon--enrich); mask-image: var(--md-admonition-icon--enrich); }
+.md-typeset :is(.admonition, details).teacher { --c: var(--c-teacher); }
+.md-typeset :is(.admonition, details).teacher > :is(.admonition-title, summary)::before { -webkit-mask-image: var(--md-admonition-icon--teacher); mask-image: var(--md-admonition-icon--teacher); }
+
+.md-typeset .core-badge, .md-typeset .lab-tag {
+  display: inline-block; font-size: .62rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: .1rem .5rem; border-radius: 4px; vertical-align: .1em; margin-right: .35rem;
+  color: #fff; background: var(--md-primary-fg-color);
+}
+.md-typeset .lab-tag--req { background: #166534; }
+.md-typeset .lab-tag--extra { background: var(--c-supp); }
+[data-md-color-scheme="slate"] .md-typeset .core-badge { color: #0a0d16; }
+.md-typeset .unit-facts table { font-size: .76rem; }
+
+/* Gradient text and decorative glows from v3 are neutralised for a plain academic look */
+.md-typeset .grad-text, .grad-text { background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit !important; }
+
+/* ---------- Academic home page ---------- */
+.ahome { max-width: 62rem; margin: 0 auto; }
+.ahome h1 { font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.2rem); margin-bottom: .2em; }
+.ahome .ahome__kicker { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--md-primary-fg-color); margin: 0 0 .4rem; }
+.ahome .ahome__lead { font-size: .92rem; color: var(--ink-muted); max-width: 46rem; }
+.ahome .ahome__facts { width: 100%; display: table; font-size: .76rem; }
+.ahome .ahome__links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .4rem; }
+.ahome .ahome__links .md-button { margin: 0; font-size: .74rem; }
+.ahome .ahome__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; margin: .8rem 0 1.2rem; }
+.ahome .ahome__card { border: 1px solid var(--line); border-radius: 8px; padding: .8rem .95rem; background: var(--surface); }
+.ahome .ahome__card h3 { margin: 0 0 .3rem; font-size: .9rem; }
+.ahome .ahome__card p { margin: 0; font-size: .76rem; color: var(--ink-muted); }
+.ahome .ahome__note { font-size: .72rem; color: var(--ink-muted); }
