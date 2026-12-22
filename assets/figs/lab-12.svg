@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" role="img" aria-label="BST built from 50 30 70 20 40 60 80"><rect x="1" y="1" width="758" height="288" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">BST built from 50 30 70 20 40 60 80</text>
+<line x1="102" y1="154" x2="50" y2="228" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="102" y1="154" x2="154" y2="228" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="310" y1="154" x2="258" y2="228" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="310" y1="154" x2="362" y2="228" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="206" y1="80" x2="102" y2="154" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="206" y1="80" x2="310" y2="154" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="50" cy="228" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="50" y="233.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="102" cy="154" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="102" y="159.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="154" cy="228" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="154" y="233.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<circle cx="206" cy="80" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="206" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">50</text>
+<circle cx="258" cy="228" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="258" y="233.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60</text>
+<circle cx="310" cy="154" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="310" y="159.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">70</text>
+<circle cx="362" cy="228" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="362" y="233.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">80</text>
+<text x="206" y="278" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">smaller keys left, larger keys right</text>
+<text x="430" y="62" text-anchor="start" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Pre-order</text>
+<text x="520" y="62" text-anchor="start" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">node, left, right</text>
+<rect x="430" y="72" width="43" height="32" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="451.5" y="92.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">50</text>
+<rect x="473" y="72" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="494.5" y="92.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="516" y="72" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="537.5" y="92.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="559" y="72" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="580.5" y="92.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="602" y="72" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="623.5" y="92.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">70</text>
+<rect x="645" y="72" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="666.5" y="92.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">60</text>
+<rect x="688" y="72" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="709.5" y="92.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">80</text>
+<text x="430" y="136" text-anchor="start" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">In-order</text>
+<text x="520" y="136" text-anchor="start" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">left, node, right: sorted</text>
+<rect x="430" y="146" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="451.5" y="166.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="473" y="146" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="494.5" y="166.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="516" y="146" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="537.5" y="166.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="559" y="146" width="43" height="32" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="580.5" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">50</text>
+<rect x="602" y="146" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="623.5" y="166.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">60</text>
+<rect x="645" y="146" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="666.5" y="166.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">70</text>
+<rect x="688" y="146" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="709.5" y="166.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">80</text>
+<text x="430" y="210" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Post-order</text>
+<text x="520" y="210" text-anchor="start" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">left, right, node</text>
+<rect x="430" y="220" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="451.5" y="240.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="473" y="220" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="494.5" y="240.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="516" y="220" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="537.5" y="240.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="559" y="220" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="580.5" y="240.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">60</text>
+<rect x="602" y="220" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="623.5" y="240.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">80</text>
+<rect x="645" y="220" width="43" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="666.5" y="240.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">70</text>
+<rect x="688" y="220" width="43" height="32" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="709.5" y="240.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">50</text></svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" role="img" aria-label="A circular queue of capacity 3: rear wraps from 2 to 0"><rect x="1" y="1" width="758" height="260" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A circular queue of capacity 3: rear wraps from 2 to 0</text>
+<text x="130" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Enqueue 10, 20, 30</text>
+<circle cx="130" cy="146" r="48" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="130.0" cy="98.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="130.0" y="103.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<text x="130.0" y="133.0" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="157.0" y="103.0" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<circle cx="171.56921938165306" cy="170.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="171.56921938165306" y="175.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<text x="144.72243186433545" y="158.5" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<circle cx="88.43078061834694" cy="170.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="88.43078061834694" y="175.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="115.27756813566454" y="158.5" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="61.430780618346944" y="175.0" text-anchor="end" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="130" y="236" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">count = 3</text>
+<text x="380" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Dequeue</text>
+<circle cx="380" cy="146" r="48" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="380.0" cy="98.0" r="21" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="380.0" y="133.0" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<circle cx="421.56921938165306" cy="170.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="421.56921938165306" y="175.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<text x="394.7224318643355" y="158.5" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<text x="448.56921938165306" y="175.0" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<circle cx="338.43078061834694" cy="170.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="338.43078061834694" y="175.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="365.2775681356645" y="158.5" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="311.43078061834694" y="175.0" text-anchor="end" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="380" y="236" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10 leaves, count = 2</text>
+<text x="630" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Enqueue 40</text>
+<circle cx="630" cy="146" r="48" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="630.0" cy="98.0" r="21" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="630.0" y="103.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<text x="630.0" y="133.0" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="657.0" y="103.0" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<circle cx="671.569219381653" cy="170.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="671.569219381653" y="175.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<text x="644.7224318643355" y="158.5" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<text x="698.569219381653" y="175.0" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<circle cx="588.430780618347" cy="170.0" r="21" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="588.430780618347" y="175.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<text x="615.2775681356645" y="158.5" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="630" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear = (2 + 1) % 3 = 0</text>
+<line x1="238" y1="146" x2="266" y2="146" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="266,146 257.9,149.9 257.9,142.1" fill="#475569"/>
+<line x1="488" y1="146" x2="516" y2="146" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="516,146 507.9,149.9 507.9,142.1" fill="#475569"/></svg>

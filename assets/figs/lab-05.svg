@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 334" width="760" role="img" aria-label="The linear queue: front only moves right"><rect x="1" y="1" width="758" height="332" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The linear queue: front only moves right</text>
+<text x="190" y="76" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Enqueue 10, 20, 30</text>
+<rect x="210" y="52" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="240.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="270" y="52" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="330" y="52" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="360.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="390" y="52" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="450" y="52" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<line x1="240" y1="116" x2="240" y2="92" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="240,92 243.9,100.1 236.1,100.1" fill="#ec4899"/>
+<text x="240" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<line x1="360" y1="116" x2="360" y2="92" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="360,92 363.9,100.1 356.1,100.1" fill="#4f46e5"/>
+<text x="360" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="530" y="76" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="190" y="170" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Dequeue</text>
+<rect x="210" y="146" width="60" height="38" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<rect x="270" y="146" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300.0" y="170.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="330" y="146" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="360.0" y="170.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="390" y="146" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="450" y="146" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<line x1="300" y1="210" x2="300" y2="186" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300,186 303.9,194.1 296.1,194.1" fill="#ec4899"/>
+<text x="300" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<line x1="360" y1="210" x2="360" y2="186" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="360,186 363.9,194.1 356.1,194.1" fill="#4f46e5"/>
+<text x="360" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="530" y="170" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10 leaves first (FIFO)</text>
+<text x="190" y="256" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Test 2: full, but</text>
+<text x="190" y="272" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">two cells are free</text>
+<rect x="210" y="240" width="60" height="38" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<rect x="270" y="240" width="60" height="38" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<rect x="330" y="240" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="360.0" y="264.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="390" y="240" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="420.0" y="264.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="450" y="240" width="60" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="480.0" y="264.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<line x1="360" y1="304" x2="360" y2="280" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="360,280 363.9,288.1 356.1,288.1" fill="#ec4899"/>
+<text x="360" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<line x1="480" y1="304" x2="480" y2="280" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="480,280 483.9,288.1 476.1,288.1" fill="#4f46e5"/>
+<text x="480" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="530" y="256" text-anchor="start" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">enqueue 6: overflow,</text>
+<text x="530" y="272" text-anchor="start" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear = MAX - 1 = 4</text></svg>

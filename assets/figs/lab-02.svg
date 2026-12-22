@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" role="img" aria-label="The stack after each operation of the sample run (MAX = 5)"><rect x="1" y="1" width="758" height="260" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The stack after each operation of the sample run (MAX = 5)</text>
+<path d="M50,58 V206 H134 V58" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="53" y="177" width="78" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="92.0" y="194.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<text x="92" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">top = 0</text>
+<text x="92" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push 10</text>
+<path d="M192,58 V206 H276 V58" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="195" y="177" width="78" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="234.0" y="194.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="195" y="149" width="78" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="234.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="234" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">top = 1</text>
+<text x="234" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push 20</text>
+<path d="M334,58 V206 H418 V58" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="337" y="177" width="78" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="376.0" y="194.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="337" y="149" width="78" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="376.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="337" y="121" width="78" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="376.0" y="138.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="376" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">top = 2</text>
+<text x="376" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push 30</text>
+<path d="M476,58 V206 H560 V58" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="479" y="177" width="78" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="518.0" y="194.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="479" y="149" width="78" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="518.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="479" y="121" width="78" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="518.0" y="138.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="518" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">top = 2</text>
+<text x="518" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stack top</text>
+<path d="M618,58 V206 H702 V58" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="621" y="177" width="78" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="660.0" y="194.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="621" y="149" width="78" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="660.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="660" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">top = 1</text>
+<text x="660" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pop</text>
+<text x="518" y="52" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">reads 30, top stays</text>
+<text x="660" y="52" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">returns 30</text></svg>

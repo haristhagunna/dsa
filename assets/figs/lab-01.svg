@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" role="img" aria-label="Insert 25 at position 3, then delete position 1"><rect x="1" y="1" width="758" height="328" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Insert 25 at position 3, then delete position 1</text>
+<text x="170" y="76" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Start, n = 4</text>
+<rect x="190" y="52" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="218.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="246" y="52" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="274.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="302" y="52" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="330.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="358" y="52" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="386.0" y="76.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="414" y="52" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="490" y="76" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="170" y="136" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Shift right</text>
+<rect x="190" y="112" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="218.0" y="136.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="246" y="112" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="274.0" y="136.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="302" y="112" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="358" y="112" width="56" height="38" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="386.0" y="136.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="414" y="112" width="56" height="38" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="442.0" y="136.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<text x="490" y="136" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40 moves first, then 30</text>
+<text x="170" y="196" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Store 25, n = 5</text>
+<rect x="190" y="172" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="218.0" y="196.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="246" y="172" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="274.0" y="196.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="302" y="172" width="56" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="330.0" y="196.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="358" y="172" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="386.0" y="196.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="414" y="172" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="442.0" y="196.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<text x="490" y="196" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the hole is index pos - 1 = 2</text>
+<text x="170" y="256" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Shift left, n = 4</text>
+<rect x="190" y="232" width="56" height="38" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="218.0" y="256.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="246" y="232" width="56" height="38" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="274.0" y="256.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="302" y="232" width="56" height="38" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="330.0" y="256.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="358" y="232" width="56" height="38" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="386.0" y="256.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="414" y="232" width="56" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="490" y="256" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">every item moves over the deleted 10</text>
+<text x="218" y="292" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="218" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pos 1</text>
+<text x="274" y="292" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<text x="274" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pos 2</text>
+<text x="330" y="292" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="330" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pos 3</text>
+<text x="386" y="292" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="386" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pos 4</text>
+<text x="442" y="292" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="442" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pos 5</text>
+<text x="170" y="292" text-anchor="end" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">index</text></svg>

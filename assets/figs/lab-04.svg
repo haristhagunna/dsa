@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 292" width="760" role="img" aria-label="Converting A+B*C-(D/E+F)*G: the operator stack after each symbol"><rect x="1" y="1" width="758" height="290" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Converting A+B*C-(D/E+F)*G: the operator stack after each symbol</text>
+<text x="36" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">A</text>
+<path d="M16,94 V206 H56 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<text x="36" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">A</text>
+<text x="85" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<path d="M65,94 V206 H105 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="68" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="85.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<text x="85" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace"></text>
+<text x="134" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">B</text>
+<path d="M114,94 V206 H154 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="117" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="134.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<text x="134" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">B</text>
+<text x="183" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<path d="M163,94 V206 H203 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="166" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="183.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<rect x="166" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="183.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<text x="183" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace"></text>
+<text x="232" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">C</text>
+<path d="M212,94 V206 H252 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="215" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="232.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<rect x="215" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="232.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<text x="232" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">C</text>
+<text x="281" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<path d="M261,94 V206 H301 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="264" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="281.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<text x="281" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">*+</text>
+<text x="330" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<path d="M310,94 V206 H350 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="313" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="330.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="313" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="330.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<text x="330" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace"></text>
+<text x="379" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">D</text>
+<path d="M359,94 V206 H399 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="362" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="379.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="362" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="379.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<text x="379" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">D</text>
+<text x="428" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">/</text>
+<path d="M408,94 V206 H448 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="411" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="428.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="411" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="428.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<rect x="411" y="127" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="428.0" y="143.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">/</text>
+<text x="428" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace"></text>
+<text x="477" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">E</text>
+<path d="M457,94 V206 H497 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="460" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="477.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="460" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="477.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<rect x="460" y="127" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="477.0" y="143.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">/</text>
+<text x="477" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">E</text>
+<text x="526" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<path d="M506,94 V206 H546 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="509" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="526.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="509" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="526.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<rect x="509" y="127" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="526.0" y="143.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<text x="526" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">/</text>
+<text x="575" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">F</text>
+<path d="M555,94 V206 H595 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="558" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="575.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="558" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="575.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(</text>
+<rect x="558" y="127" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="575.0" y="143.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<text x="575" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">F</text>
+<text x="624" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">)</text>
+<path d="M604,94 V206 H644 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="607" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="624.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<text x="624" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<text x="673" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<path d="M653,94 V206 H693 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="656" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="673.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="656" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="673.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<text x="673" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace"></text>
+<text x="722" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">G</text>
+<path d="M702,94 V206 H742 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="705" y="179" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="722.0" y="195.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<rect x="705" y="153" width="34" height="24" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="722.0" y="169.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<text x="722" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">G</text>
+<text x="380.0" y="254" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Green: what each step adds to the output. At the end the stack is popped: * then -</text>
+<text x="380.0" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">Postfix: ABC*+DE/F+G*-</text></svg>

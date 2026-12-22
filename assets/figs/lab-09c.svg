@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" role="img" aria-label="Circular list: the last node points back to the first"><rect x="1" y="1" width="758" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Circular list: the last node points back to the first</text>
+<rect x="70" y="74" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="93.0" y="95.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="116" y="74" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="127" cy="91" r="4" fill="#4f46e5"/>
+<line x1="127" y1="91" x2="228" y2="91" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="228,91 219.9,94.9 219.9,87.1" fill="#475569"/>
+<rect x="230" y="74" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="253.0" y="95.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="276" y="74" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="287" cy="91" r="4" fill="#4f46e5"/>
+<line x1="287" y1="91" x2="388" y2="91" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="388,91 379.9,94.9 379.9,87.1" fill="#475569"/>
+<rect x="390" y="74" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="413.0" y="95.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="436" y="74" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="447" cy="91" r="4" fill="#4f46e5"/>
+<line x1="447" y1="91" x2="548" y2="91" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="548,91 539.9,94.9 539.9,87.1" fill="#475569"/>
+<rect x="550" y="74" width="46" height="34" rx="4" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="573.0" y="95.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="596" y="74" width="22" height="34" rx="4" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="607" cy="91" r="4" fill="#ec4899"/>
+<path d="M607,91 H660 V150 H94 V114" fill="none" stroke="#ec4899" stroke-width="3" stroke-linejoin="round"/>
+<line x1="94" y1="126" x2="94" y2="110" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="94,110 97.9,118.1 90.1,118.1" fill="#ec4899"/>
+<text x="584" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">tail</text>
+<line x1="584" y1="52" x2="584" y2="72" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+<polygon points="584,72 580.1,63.9 587.9,63.9" fill="#ec4899"/>
+<text x="377" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">tail-&gt;next = first node</text>
+<text x="377" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Traverse from tail-&gt;next and stop when you meet it again. There is no NULL.</text></svg>

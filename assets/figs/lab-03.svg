@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" role="img" aria-label="Evaluating 5 6 2 + * 12 4 / -"><rect x="1" y="1" width="758" height="268" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Evaluating 5 6 2 + * 12 4 / -</text>
+<circle cx="60" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="60" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<path d="M28,94 V214 H92 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="31" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="60.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<text x="60" y="236" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">push</text>
+<circle cx="140" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="140" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<path d="M108,94 V214 H172 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="111" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="140.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="111" y="157" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="140.0" y="174.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<text x="140" y="236" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">push</text>
+<circle cx="220" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="220" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<path d="M188,94 V214 H252 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="191" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="220.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="191" y="157" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="220.0" y="174.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<rect x="191" y="129" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="220.0" y="146.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="220" y="236" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">push</text>
+<circle cx="300" cy="66" r="17" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="300" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">+</text>
+<path d="M268,94 V214 H332 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="271" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="271" y="157" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="300.0" y="174.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="300" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">6 + 2</text>
+<circle cx="380" cy="66" r="17" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="380" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">*</text>
+<path d="M348,94 V214 H412 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="351" y="185" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="380.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<text x="380" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">5 * 8</text>
+<circle cx="460" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="460" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<path d="M428,94 V214 H492 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="431" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="460.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="431" y="157" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="460.0" y="174.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<text x="460" y="236" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">push</text>
+<circle cx="540" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="540" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<path d="M508,94 V214 H572 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="511" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="540.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="511" y="157" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="540.0" y="174.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<rect x="511" y="129" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="540.0" y="146.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="540" y="236" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">push</text>
+<circle cx="620" cy="66" r="17" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="620" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">/</text>
+<path d="M588,94 V214 H652 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="591" y="185" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="620.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="591" y="157" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="620.0" y="174.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="620" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">12 / 4</text>
+<circle cx="700" cy="66" r="17" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="700" y="71.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">-</text>
+<path d="M668,94 V214 H732 V94" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="671" y="185" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="700.0" y="202.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<text x="700" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">40 - 3</text>
+<text x="380.0" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The first value popped is the RIGHT operand. One value is left: the result, 37.</text></svg>

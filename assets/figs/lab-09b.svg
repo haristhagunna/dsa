@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" role="img" aria-label="Doubly list: insert 20 between 10 and 30 with four links"><rect x="1" y="1" width="758" height="278" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Doubly list: insert 20 between 10 and 30 with four links</text>
+<rect x="130" y="70" width="26" height="40" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="156" y="70" width="50" height="40" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="181.0" y="95.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="206" y="70" width="26" height="40" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="143" y="64" text-anchor="middle" font-size="10" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">prev</text>
+<text x="219" y="64" text-anchor="middle" font-size="10" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">next</text>
+<rect x="530" y="70" width="26" height="40" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="556" y="70" width="50" height="40" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="581.0" y="95.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="606" y="70" width="26" height="40" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="543" y="64" text-anchor="middle" font-size="10" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">prev</text>
+<text x="619" y="64" text-anchor="middle" font-size="10" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">next</text>
+<rect x="330" y="176" width="26" height="40" rx="4" fill="#fff" stroke="#059669" stroke-width="2"/>
+<rect x="356" y="176" width="50" height="40" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="381.0" y="201.25" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="406" y="176" width="26" height="40" rx="4" fill="#fff" stroke="#059669" stroke-width="2"/>
+<text x="343" y="229" text-anchor="middle" font-size="10" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">prev</text>
+<text x="419" y="229" text-anchor="middle" font-size="10" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">next</text>
+<text x="181" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p</text>
+<text x="381" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n (new node)</text>
+<line x1="130" y1="90" x2="92" y2="90" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="92,90 100.1,86.1 100.1,93.9" fill="#475569"/>
+<text x="68" y="95" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<line x1="632" y1="90" x2="670" y2="90" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="670,90 661.9,93.9 661.9,86.1" fill="#475569"/>
+<text x="694" y="95" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<line x1="234" y1="80" x2="528" y2="80" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="381" y="72" text-anchor="middle" font-size="11" font-weight="500" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">old links, replaced</text>
+<line x1="419" y1="196" x2="592" y2="113" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="592,113 586.4,120.0 583.0,113.0" fill="#059669"/>
+<rect x="493.28" y="148" width="23.439999999999998" height="22" rx="11" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="505.0" y="163.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<line x1="343" y1="196" x2="170" y2="113" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="170,113 179.0,113.0 175.6,120.0" fill="#059669"/>
+<rect x="245.28" y="148" width="23.439999999999998" height="22" rx="11" fill="#059669" stroke="#059669" stroke-width="0"/>
+<text x="257.0" y="163.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<line x1="543" y1="100" x2="400" y2="173" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="400,173 405.4,165.8 409.0,172.8" fill="#4f46e5"/>
+<rect x="458.28" y="129" width="23.439999999999998" height="22" rx="11" fill="#4f46e5" stroke="#4f46e5" stroke-width="0"/>
+<text x="470.0" y="144.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<line x1="219" y1="100" x2="362" y2="173" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="362,173 353.0,172.8 356.6,165.8" fill="#ec4899"/>
+<rect x="280.28" y="129" width="23.439999999999998" height="22" rx="11" fill="#ec4899" stroke="#ec4899" stroke-width="0"/>
+<text x="292.0" y="144.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<text x="24" y="196" text-anchor="start" font-size="12" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">1 n-&gt;next = p-&gt;next</text>
+<text x="24" y="218" text-anchor="start" font-size="12" font-weight="700" fill="#059669" font-family="'JetBrains Mono', Consolas, monospace">2 n-&gt;prev = p</text>
+<text x="520" y="196" text-anchor="start" font-size="12" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">3 p-&gt;next-&gt;prev = n</text>
+<text x="520" y="218" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="'JetBrains Mono', Consolas, monospace">4 p-&gt;next = n</text>
+<text x="380.0" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Change the new node first, the old nodes last: no address is lost.</text></svg>
