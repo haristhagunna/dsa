@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" width="760" role="img" aria-label="Two questions about every algorithm"><rect x="1" y="1" width="758" height="148" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Two questions about every algorithm</text>
+<rect x="14" y="66" width="110" height="46" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="69.0" y="93.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Problem</text>
+<rect x="160" y="66" width="120" height="46" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="220.0" y="93.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Algorithm</text>
+<rect x="330" y="44" width="180" height="40" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="420.0" y="68.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Is it a proper algorithm?</text>
+<rect x="330" y="96" width="180" height="40" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="420.0" y="120.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Is it efficient?</text>
+<line x1="124" y1="89" x2="156" y2="89" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="156,89 147.9,92.9 147.9,85.1" fill="#475569"/>
+<line x1="280" y1="84" x2="326" y2="66" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="326,66 319.9,72.6 317.0,65.3" fill="#475569"/>
+<line x1="280" y1="94" x2="326" y2="114" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="326,114 317.0,114.4 320.1,107.2" fill="#475569"/>
+<text x="524" y="69" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5 characteristics</text>
+<text x="524" y="114" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">time and space, written</text>
+<text x="524" y="130" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">with O, Θ and Ω</text></svg>

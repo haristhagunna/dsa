@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" role="img" aria-label="Directories are nodes, files are leaves"><rect x="1" y="1" width="758" height="208" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Directories are nodes, files are leaves</text>
+<line x1="380" y1="62" x2="240" y2="108" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+<line x1="380" y1="62" x2="540" y2="108" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="108" x2="140" y2="152" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+<line x1="240" y1="108" x2="330" y2="152" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="540" y1="108" x2="540" y2="152" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="140" y1="152" x2="80" y2="194" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+<line x1="140" y1="152" x2="210" y2="194" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<rect x="332" y="49" width="96" height="26" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="380.0" y="66.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">/</text>
+<rect x="192" y="95" width="96" height="26" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="240.0" y="112.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">home</text>
+<rect x="492" y="95" width="96" height="26" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="540.0" y="112.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">etc</text>
+<rect x="92" y="139" width="96" height="26" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="140.0" y="156.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">ram</text>
+<rect x="282" y="139" width="96" height="26" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="330.0" y="156.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">sita</text>
+<rect x="492" y="139" width="96" height="26" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="540.0" y="156.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">hosts</text>
+<rect x="32" y="181" width="96" height="26" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="80.0" y="198.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">notes.txt</text>
+<rect x="162" y="181" width="96" height="26" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="210.0" y="198.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">marks.c</text>
+<text x="620" y="60" text-anchor="start" font-size="13" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">amber: directory</text>
+<text x="620" y="80" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">green: file</text>
+<text x="330" y="199" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pink path: /home/ram/notes.txt</text></svg>

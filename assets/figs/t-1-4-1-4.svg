@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 116" width="380" role="img" aria-label="Output: at least one result"><rect x="1" y="1" width="378" height="114" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Output: at least one result</text>
+<text x="62" y="78" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">7 2 9 5</text>
+<line x1="100" y1="73" x2="126" y2="73" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="126,73 117.9,76.9 117.9,69.1" fill="#94a3b8"/>
+<rect x="130" y="52" width="130" height="42" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="195.0" y="77.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">largest number</text>
+<line x1="260" y1="73" x2="304" y2="73" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="304,73 295.9,76.9 295.9,69.1" fill="#059669"/>
+<rect x="308" y="52" width="56" height="42" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="336.0" y="80.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9</text></svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" role="img" aria-label="Number of calls as n grows"><rect x="1" y="1" width="758" height="228" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Number of calls as n grows</text>
+<line x1="60" y1="190" x2="740" y2="190" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<rect x="74" y="188.95" width="22" height="1.05" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="85" y="183.95" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<rect x="100" y="188.95" width="22" height="1.05" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="111" y="183.95" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<rect x="126" y="188.95" width="22" height="1.05" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="137" y="183.95" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<text x="111" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 1</text>
+<rect x="170" y="186.85" width="22" height="3.1500000000000004" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="181" y="181.85" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<rect x="196" y="186.85" width="22" height="3.1500000000000004" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="207" y="181.85" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<rect x="222" y="187.9" width="22" height="2.1" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="233" y="182.9" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<text x="207" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 2</text>
+<rect x="266" y="182.65" width="22" height="7.3500000000000005" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="277" y="177.65" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">7</text>
+<rect x="292" y="184.75" width="22" height="5.25" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="303" y="179.75" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<rect x="318" y="186.85" width="22" height="3.1500000000000004" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="329" y="181.85" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<text x="303" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 3</text>
+<rect x="362" y="174.25" width="22" height="15.75" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="373" y="169.25" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">15</text>
+<rect x="388" y="180.55" width="22" height="9.450000000000001" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="399" y="175.55" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">9</text>
+<rect x="414" y="185.8" width="22" height="4.2" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="425" y="180.8" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4</text>
+<text x="399" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 4</text>
+<rect x="458" y="157.45" width="22" height="32.550000000000004" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="469" y="152.45" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">31</text>
+<rect x="484" y="174.25" width="22" height="15.75" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="495" y="169.25" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">15</text>
+<rect x="510" y="184.75" width="22" height="5.25" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="521" y="179.75" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5</text>
+<text x="495" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 5</text>
+<rect x="554" y="123.85" width="22" height="66.15" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="565" y="118.85" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">63</text>
+<rect x="580" y="163.75" width="22" height="26.25" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="591" y="158.75" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">25</text>
+<rect x="606" y="183.7" width="22" height="6.300000000000001" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="617" y="178.7" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">6</text>
+<text x="591" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 6</text>
+<rect x="650" y="56.650000000000006" width="22" height="133.35" rx="1" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<text x="661" y="51.650000000000006" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">127</text>
+<rect x="676" y="146.95" width="22" height="43.050000000000004" rx="1" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+<text x="687" y="141.95" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">41</text>
+<rect x="702" y="182.65" width="22" height="7.3500000000000005" rx="1" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+<text x="713" y="177.65" text-anchor="middle" font-size="11" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">7</text>
+<text x="687" y="208" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">n = 7</text>
+<rect x="80" y="51" width="14" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="102" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Tower of Hanoi moves: 2ⁿ − 1</text>
+<rect x="80" y="73" width="14" height="14" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="102" y="84" text-anchor="start" font-size="13" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">recursive Fibonacci calls</text>
+<rect x="80" y="95" width="14" height="14" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="102" y="106" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">multiplication calls: n</text></svg>

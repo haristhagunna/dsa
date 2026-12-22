@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" width="760" role="img" aria-label="One ADT, two concrete data structures"><rect x="1" y="1" width="758" height="212" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">One ADT, two concrete data structures</text>
+<rect x="20" y="86" width="170" height="62" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="105.0" y="113.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Stack ADT</text>
+<text x="105.0" y="129.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push, pop, isEmpty</text>
+<text x="105" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">WHAT: logical</text>
+<line x1="190" y1="105" x2="300" y2="78" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300,78 293.1,83.7 291.2,76.1" fill="#94a3b8"/>
+<line x1="190" y1="130" x2="300" y2="156" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300,156 291.2,157.9 293.0,150.3" fill="#94a3b8"/>
+<text x="306" y="60" text-anchor="start" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stored in an array</text>
+<rect x="306" y="70" width="48" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="330.0" y="91.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="354" y="70" width="48" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="378.0" y="91.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="402" y="70" width="48" height="34" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="426.0" y="91.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="450" y="70" width="48" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="498" y="70" width="48" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="426" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">top</text>
+<text x="306" y="144" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stored in linked nodes</text>
+<rect x="306" y="154" width="46" height="34" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="329.0" y="175.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="352" y="154" width="22" height="34" rx="4" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="363" cy="171" r="4" fill="#059669"/>
+<line x1="363" y1="171" x2="402" y2="171" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="402,171 393.9,174.9 393.9,167.1" fill="#475569"/>
+<rect x="404" y="154" width="46" height="34" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="427.0" y="175.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="450" y="154" width="22" height="34" rx="4" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="461" cy="171" r="4" fill="#059669"/>
+<line x1="461" y1="171" x2="500" y2="171" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="500,171 491.9,174.9 491.9,167.1" fill="#475569"/>
+<rect x="502" y="154" width="46" height="34" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="525.0" y="175.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="548" y="154" width="22" height="34" rx="4" fill="#fff" stroke="#059669" stroke-width="2"/>
+<circle cx="559" cy="171" r="4" fill="#059669"/>
+<line x1="559" y1="171" x2="590" y2="171" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="590,171 581.9,174.9 581.9,167.1" fill="#475569"/>
+<text x="594" y="176" text-anchor="start" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="340" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">top</text>
+<text x="660" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">HOW: physical</text></svg>

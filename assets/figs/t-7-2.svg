@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 130" width="760" role="img" aria-label="What a search does"><rect x="1" y="1" width="758" height="128" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">What a search does</text>
+<rect x="20" y="54" width="110" height="46" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="75.0" y="81.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">key 56</text>
+<line x1="130" y1="77" x2="176" y2="77" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="176,77 167.9,80.9 167.9,73.1" fill="#475569"/>
+<rect x="180" y="54" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="203.0" y="78.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<text x="203.0" y="109" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="226" y="54" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="249.0" y="78.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<text x="249.0" y="109" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="272" y="54" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="295.0" y="78.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<text x="295.0" y="109" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="318" y="54" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="341.0" y="78.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">48</text>
+<text x="341.0" y="109" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="364" y="54" width="46" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="387.0" y="78.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">56</text>
+<text x="387.0" y="109" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="410" y="54" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="433.0" y="78.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">71</text>
+<text x="433.0" y="109" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<line x1="460" y1="68" x2="520" y2="58" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="520,58 512.6,63.2 511.4,55.5" fill="#059669"/>
+<line x1="460" y1="84" x2="520" y2="104" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<polygon points="520,104 511.1,105.2 513.5,97.7" fill="#dc2626"/>
+<text x="530" y="63" text-anchor="start" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">present: return the index 4</text>
+<text x="530" y="110" text-anchor="start" font-size="14" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">absent: return −1</text></svg>

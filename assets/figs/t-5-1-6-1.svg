@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 226" width="380" role="img" aria-label="Left-left: one right rotation"><rect x="1" y="1" width="378" height="224" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Left-left: one right rotation</text>
+<line x1="104" y1="72" x2="66" y2="116" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="104" y1="72" x2="142" y2="110" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="116" x2="40" y2="152" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="66" y1="116" x2="92" y2="152" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="104" cy="72" r="15" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="104" y="77.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">y</text>
+<circle cx="66" cy="116" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="66" y="121.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x</text>
+<polygon points="142,110 122.0,146 162.0,146" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="142" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">T3</text>
+<polygon points="40,152 20.0,188 60.0,188" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="40" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">T1</text>
+<polygon points="92,152 72.0,188 112.0,188" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="92" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">T2</text>
+<text x="124" y="66" text-anchor="start" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">BF +2</text>
+<line x1="256" y1="72" x2="218" y2="110" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="256" y1="72" x2="294" y2="116" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="294" y1="116" x2="268" y2="152" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="294" y1="116" x2="320" y2="152" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="256" cy="72" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="256" y="77.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">x</text>
+<circle cx="294" cy="116" r="15" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="294" y="121.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">y</text>
+<polygon points="218,110 198.0,146 238.0,146" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="218" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">T1</text>
+<polygon points="268,152 248.0,188 288.0,188" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="268" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">T2</text>
+<polygon points="320,152 300.0,188 340.0,188" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="320" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">T3</text>
+<text x="190" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rotate y to the right, T2 changes parent</text>
+<line x1="170" y1="88" x2="212" y2="88" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="212,88 203.9,91.9 203.9,84.1" fill="#4f46e5"/></svg>

@@ -350,6 +350,13 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
   background: #fff; box-shadow: 0 0 0 1px var(--line), var(--shadow-1);
 }
 [data-md-color-scheme="slate"] .md-typeset img.note-fig, [data-md-color-scheme="slate"] .md-typeset img.fig, [data-md-color-scheme="slate"] .md-typeset figure img { padding: .4rem; }
+/* class pages: a small figure beside the text it explains, full width on a phone */
+.md-typeset img.fig.side { width: 100%; max-width: 20rem; }
+@media screen and (min-width: 48em) {
+  .md-typeset p:has(> img.fig.side) { float: right; width: 45%; margin: .2rem 0 .8rem 1.4rem; }
+  .md-typeset p:has(> img.fig.side) img.fig.side { margin: .2rem 0 0; max-width: 100%; }
+  .md-typeset :is(p:has(> img.fig.side)) ~ :is(h2, h3, h4, details, .admonition, .md-typeset__scrollwrap, .highlight) { clear: both; }
+}
 .md-typeset img.zoomable { cursor: zoom-in; transition: box-shadow .2s, transform .2s var(--ease); }
 .md-typeset img.zoomable:hover { box-shadow: 0 0 0 1px var(--line-strong), var(--shadow-2); }
 .md-typeset figure { margin: 1.6rem auto; }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 140" width="760" role="img" aria-label="Hashing calculates the address instead of searching for it"><rect x="1" y="1" width="758" height="138" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Hashing calculates the address instead of searching for it</text>
+<rect x="20" y="60" width="130" height="46" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="85.0" y="87.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">key 37</text>
+<line x1="150" y1="83" x2="206" y2="83" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="206,83 197.9,86.9 197.9,79.1" fill="#475569"/>
+<rect x="210" y="56" width="170" height="54" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="295.0" y="79.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">hash function</text>
+<text x="295.0" y="95.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">37 mod 10 = 7</text>
+<line x1="380" y1="83" x2="436" y2="83" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="436,83 427.9,86.9 427.9,79.1" fill="#475569"/>
+<rect x="444" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="459.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="474" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="489.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="504" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="519.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="534" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="549.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="564" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="579.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="594" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="609.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="624" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="639.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<rect x="654" y="62" width="30" height="38" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="669.0" y="85.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<text x="669.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="684" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="699.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<rect x="714" y="62" width="30" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="729.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">9</text></svg>

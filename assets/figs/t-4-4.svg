@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" width="760" role="img" aria-label="Nodes from the heap build many structures"><rect x="1" y="1" width="758" height="158" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Nodes from the heap build many structures</text>
+<rect x="20" y="62" width="120" height="60" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="80.0" y="88.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Heap</text>
+<text x="80.0" y="104.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">malloc / free</text>
+<line x1="140" y1="92" x2="184" y2="92" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="184,92 175.9,95.9 175.9,88.1" fill="#475569"/>
+<rect x="190" y="75" width="60" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="220.0" y="96.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">data</text>
+<rect x="250" y="75" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="261" cy="92" r="4" fill="#4f46e5"/>
+<text x="231" y="134" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">one node at a time</text>
+<line x1="278" y1="92" x2="346" y2="58" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="346,58 340.5,65.1 337.0,58.1" fill="#94a3b8"/>
+<rect x="350" y="42" width="380" height="32" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="540.0" y="62.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Stack: link and unlink at top</text>
+<line x1="278" y1="92" x2="346" y2="96" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="346,96 337.7,99.4 338.1,91.6" fill="#94a3b8"/>
+<rect x="350" y="80" width="380" height="32" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="540.0" y="100.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Queue: link at rear, unlink at front</text>
+<line x1="278" y1="92" x2="346" y2="134" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="346,134 337.0,133.1 341.2,126.4" fill="#94a3b8"/>
+<rect x="350" y="118" width="380" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="540.0" y="138.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Polynomial: one node for each term</text></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" role="img" aria-label="The BST property"><rect x="1" y="1" width="758" height="188" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The BST property</text>
+<circle cx="170" cy="70" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="170" y="75.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">50</text>
+<line x1="154" y1="86" x2="104" y2="108" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="186" y1="86" x2="236" y2="108" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="94,108 49.0,170 139.0,170" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="94" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">&lt; 50</text>
+<polygon points="246,108 201.0,170 291.0,170" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="246" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">&gt; 50</text>
+<text x="170" y="184" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">true for every node</text>
+<line x1="370" y1="48" x2="370" y2="176" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="486" y1="102" x2="440" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="486" y1="102" x2="532" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="670" y1="102" x2="624" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="670" y1="102" x2="716" y2="142" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="578" y1="62" x2="486" y2="102" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="578" y1="62" x2="670" y2="102" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="440" cy="142" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="440" y="146.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="486" cy="102" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="486" y="106.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="532" cy="142" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="532" y="146.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<circle cx="578" cy="62" r="14" fill="#fce7f3" stroke="#ec4899" stroke-width="3"/>
+<text x="578" y="66.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">50</text>
+<circle cx="624" cy="142" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="624" y="146.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60</text>
+<circle cx="670" cy="102" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="670" y="106.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">70</text>
+<circle cx="716" cy="142" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="716" y="146.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">80</text>
+<text x="578" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">in-order: 20 30 40 50 60 70 80</text></svg>

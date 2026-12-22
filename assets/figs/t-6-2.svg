@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" width="760" role="img" aria-label="Two ways to keep a graph in memory"><rect x="1" y="1" width="758" height="148" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Two ways to keep a graph in memory</text>
+<line x1="70" y1="66" x2="150" y2="66" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="70" y1="66" x2="110" y2="122" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="70" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="70" y="71.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="150" cy="66" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="150" y="71.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="110" cy="122" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="110" y="127.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<line x1="180" y1="84" x2="248" y2="66" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="248,66 241.2,71.9 239.2,64.3" fill="#475569"/>
+<line x1="180" y1="104" x2="248" y2="122" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="248,122 239.2,123.7 241.2,116.1" fill="#475569"/>
+<rect x="252" y="46" width="200" height="40" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="352.0" y="70.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Adjacency matrix</text>
+<rect x="252" y="102" width="200" height="40" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="352.0" y="126.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Adjacency list</text>
+<text x="470" y="71" text-anchor="start" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">a table: one cell for every pair</text>
+<text x="470" y="127" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">one list of neighbours per vertex</text></svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" role="img" aria-label="Delete the node 30 when only its address p is known"><rect x="1" y="1" width="758" height="218" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Delete the node 30 when only its address p is known</text>
+<text x="20" y="62" text-anchor="start" font-size="14" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Singly: who is before p? Walk from head: O(n)</text>
+<rect x="90" y="90" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="113.0" y="111.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="136" y="90" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="147" cy="107" r="4" fill="#4f46e5"/>
+<line x1="147" y1="107" x2="208" y2="107" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="208,107 199.9,110.9 199.9,103.1" fill="#475569"/>
+<rect x="210" y="90" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="233.0" y="111.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="256" y="90" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="267" cy="107" r="4" fill="#4f46e5"/>
+<line x1="267" y1="107" x2="328" y2="107" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="328,107 319.9,110.9 319.9,103.1" fill="#475569"/>
+<rect x="330" y="90" width="46" height="34" rx="4" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="353.0" y="111.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="376" y="90" width="22" height="34" rx="4" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<circle cx="387" cy="107" r="4" fill="#ec4899"/>
+<line x1="387" y1="107" x2="448" y2="107" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="448,107 439.9,110.9 439.9,103.1" fill="#475569"/>
+<rect x="450" y="90" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="473.0" y="111.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="496" y="90" width="22" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<circle cx="507" cy="107" r="4" fill="#4f46e5"/>
+<line x1="507" y1="107" x2="538" y2="107" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="538,107 529.9,110.9 529.9,103.1" fill="#475569"/>
+<text x="542" y="112" text-anchor="start" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">NULL</text>
+<text x="40" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">head</text>
+<line x1="62" y1="107" x2="88" y2="107" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="88,107 79.9,110.9 79.9,103.1" fill="#475569"/>
+<path d="M120,86 Q175.0,64.0 230,86" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<polygon points="230,86 221.0,86.6 223.9,79.4" fill="#dc2626"/>
+<text x="353" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p</text>
+<text x="20" y="154" text-anchor="start" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Doubly: p-&gt;prev is the node before p: O(1)</text>
+<rect x="70" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="90" y="168" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="113.0" y="189.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="136" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<line x1="148" y1="178" x2="188" y2="178" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="188,178 179.9,181.9 179.9,174.1" fill="#475569"/>
+<line x1="198" y1="193" x2="158" y2="193" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="158,193 166.1,189.1 166.1,196.9" fill="#475569"/>
+<rect x="190" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="210" y="168" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="233.0" y="189.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="256" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<line x1="268" y1="178" x2="308" y2="178" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="308,178 299.9,181.9 299.9,174.1" fill="#475569"/>
+<line x1="318" y1="193" x2="278" y2="193" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="278,193 286.1,189.1 286.1,196.9" fill="#059669"/>
+<rect x="310" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<rect x="330" y="168" width="46" height="34" rx="4" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="353.0" y="189.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="376" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<line x1="388" y1="178" x2="428" y2="178" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="428,178 419.9,181.9 419.9,174.1" fill="#475569"/>
+<line x1="438" y1="193" x2="398" y2="193" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="398,193 406.1,189.1 406.1,196.9" fill="#475569"/>
+<rect x="430" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="450" y="168" width="46" height="34" rx="4" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="473.0" y="189.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="496" y="168" width="20" height="34" rx="4" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="353" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">p</text></svg>

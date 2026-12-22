@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" role="img" aria-label="The heap and its free list"><rect x="1" y="1" width="758" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The heap and its free list</text>
+<rect x="60" y="100" width="110" height="46" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="115.0" y="127.55" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">used</text>
+<rect x="170" y="100" width="90" height="46" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="215.0" y="127.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40 free</text>
+<rect x="260" y="100" width="130" height="46" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="325.0" y="127.55" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">used</text>
+<rect x="390" y="100" width="140" height="46" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="460.0" y="127.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">100 free</text>
+<rect x="530" y="100" width="70" height="46" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="565.0" y="127.55" text-anchor="middle" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">used</text>
+<rect x="600" y="100" width="100" height="46" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="650.0" y="127.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60 free</text>
+<text x="64" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">free list</text>
+<path d="M100,68 Q157.5,60.0 215.0,96" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+<polygon points="215.0,96 206.1,95.0 210.2,88.4" fill="#059669"/>
+<path d="M227.0,98 Q341.5,41.5 456.0,97" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+<polygon points="456.0,97 447.0,97.0 450.4,89.9" fill="#059669"/>
+<path d="M472.0,98 Q559.0,41.5 646.0,97" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+<polygon points="646.0,97 637.1,95.9 641.3,89.3" fill="#059669"/>
+<text x="380" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">malloc(50): first fit takes the 100 block, best fit takes the 60 block</text>
+<text x="380" y="191" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">each free block holds its size and the address of the next free block</text></svg>

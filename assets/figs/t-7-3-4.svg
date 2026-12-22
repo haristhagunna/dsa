@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 170" width="380" role="img" aria-label="A collision"><rect x="1" y="1" width="378" height="168" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A collision</text>
+<rect x="30" y="52" width="70" height="34" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="65.0" y="73.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="30" y="116" width="70" height="34" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="65.0" y="137.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">35</text>
+<line x1="100" y1="69" x2="236" y2="92" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="236,92 227.4,94.5 228.7,86.8" fill="#4f46e5"/>
+<line x1="100" y1="133" x2="236" y2="112" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<polygon points="236,112 228.6,117.1 227.4,109.4" fill="#dc2626"/>
+<text x="168" y="66" text-anchor="middle" font-size="12" font-weight="500" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">25 mod 10</text>
+<text x="168" y="146" text-anchor="middle" font-size="12" font-weight="500" fill="#dc2626" font-family="'JetBrains Mono', Consolas, monospace">35 mod 10</text>
+<rect x="240" y="84" width="110" height="36" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="295.0" y="106.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">slot 5</text>
+<text x="295" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">one slot, two keys</text></svg>

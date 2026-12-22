@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 180" width="760" role="img" aria-label="Operations change the graph step by step"><rect x="1" y="1" width="758" height="178" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Operations change the graph step by step</text>
+<line x1="48" y1="80" x2="138" y2="80" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="48" y1="80" x2="48" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="48" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="48" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="138" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="138" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="48" cy="150" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="48" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<text x="93" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">start</text>
+<line x1="164" y1="115" x2="204" y2="115" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="204,115 195.9,118.9 195.9,111.1" fill="#94a3b8"/>
+<line x1="236" y1="80" x2="326" y2="80" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="236" y1="80" x2="236" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="236" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="326" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="326" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="236" cy="150" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="236" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="326" cy="150" r="17" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="326" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<text x="281" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">addVertex(D)</text>
+<line x1="352" y1="115" x2="392" y2="115" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="392,115 383.9,118.9 383.9,111.1" fill="#94a3b8"/>
+<line x1="424" y1="80" x2="514" y2="80" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="424" y1="80" x2="424" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="424" y1="150" x2="514" y2="150" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<circle cx="424" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="424" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="514" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="514" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="424" cy="150" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="424" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="514" cy="150" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="514" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<text x="469" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">addEdge(C, D)</text>
+<line x1="540" y1="115" x2="580" y2="115" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<polygon points="580,115 571.9,118.9 571.9,111.1" fill="#94a3b8"/>
+<line x1="612" y1="80" x2="702" y2="80" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<line x1="612" y1="80" x2="612" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="612" y1="150" x2="702" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="612" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="612" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="702" cy="80" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="702" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="612" cy="150" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="612" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="702" cy="150" r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="702" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<text x="657" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">removeEdge(A, B)</text></svg>

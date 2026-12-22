@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" role="img" aria-label="Binary search for 56: halve the range each time"><rect x="1" y="1" width="758" height="218" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Binary search for 56: halve the range each time</text>
+<rect x="150" y="60" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="176.0" y="80.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<rect x="202" y="60" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="228.0" y="80.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="254" y="60" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="280.0" y="80.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<rect x="306" y="60" width="52" height="32" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="332.0" y="80.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">48</text>
+<rect x="358" y="60" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="384.0" y="80.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">56</text>
+<rect x="410" y="60" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="436.0" y="80.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">71</text>
+<rect x="462" y="60" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="488.0" y="80.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">83</text>
+<text x="332" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mid</text>
+<text x="136" y="81" text-anchor="end" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">low 0, high 6</text>
+<text x="530" y="81" text-anchor="start" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">56 &gt; 48: go right</text>
+<rect x="150" y="112" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="176.0" y="132.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<rect x="202" y="112" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="228.0" y="132.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="254" y="112" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="280.0" y="132.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<rect x="306" y="112" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="332.0" y="132.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">48</text>
+<rect x="358" y="112" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="384.0" y="132.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">56</text>
+<rect x="410" y="112" width="52" height="32" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="436.0" y="132.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">71</text>
+<rect x="462" y="112" width="52" height="32" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="488.0" y="132.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">83</text>
+<text x="436" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mid</text>
+<text x="136" y="133" text-anchor="end" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">low 4, high 6</text>
+<text x="530" y="133" text-anchor="start" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">56 &lt; 71: go left</text>
+<rect x="150" y="164" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="176.0" y="184.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<rect x="202" y="164" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="228.0" y="184.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="254" y="164" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="280.0" y="184.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<rect x="306" y="164" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="332.0" y="184.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">48</text>
+<rect x="358" y="164" width="52" height="32" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="384.0" y="184.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">56</text>
+<rect x="410" y="164" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="436.0" y="184.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">71</text>
+<rect x="462" y="164" width="52" height="32" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<text x="488.0" y="184.9" text-anchor="middle" font-size="14" font-weight="500" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace">83</text>
+<text x="384" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">mid</text>
+<text x="136" y="185" text-anchor="end" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">low 4, high 4</text>
+<text x="530" y="185" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">56 = 56: found at 4</text></svg>

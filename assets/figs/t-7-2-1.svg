@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 130" width="760" role="img" aria-label="Sequential search for 9: look at every item in turn"><rect x="1" y="1" width="758" height="128" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Sequential search for 9: look at every item in turn</text>
+<rect x="210" y="66" width="56" height="34" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="238.0" y="87.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<text x="238.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="266" y="66" width="56" height="34" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="294.0" y="87.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="294.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="322" y="66" width="56" height="34" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="350.0" y="87.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<text x="350.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="378" y="66" width="56" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="406.0" y="87.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<text x="406.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="434" y="66" width="56" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="462.0" y="87.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="462.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="490" y="66" width="56" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="518.0" y="87.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<text x="518.0" y="115" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<text x="238" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no</text>
+<text x="294" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no</text>
+<text x="350" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no</text>
+<text x="406" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">yes</text>
+<text x="560" y="80" text-anchor="start" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4 comparisons</text>
+<text x="560" y="96" text-anchor="start" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">return index 3</text></svg>

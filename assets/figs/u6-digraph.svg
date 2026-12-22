@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" width="620" role="img" aria-label="Digraph: 1→2, 2→3, 3→1, 3→4"><rect x="1" y="1" width="618" height="248" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="310.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Digraph: 1→2, 2→3, 3→1, 3→4</text>
+<line x1="142.0" y1="80.0" x2="276.0" y2="80.0" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="276.0,80.0 267.9,83.9 267.9,76.1" fill="#4f46e5"/>
+<line x1="300.0" y1="102.0" x2="300.0" y2="176.0" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="300.0,176.0 296.1,167.9 303.9,167.9" fill="#4f46e5"/>
+<line x1="281.6948935245674" y1="187.79659568304496" x2="139.96920706410825" y2="93.3128047094055" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="139.96920706410825,93.3128047094055 148.9,94.6 144.5,101.1" fill="#4f46e5"/>
+<line x1="322.0" y1="200.0" x2="456.0" y2="200.0" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+<polygon points="456.0,200.0 447.9,203.9 447.9,196.1" fill="#4f46e5"/>
+<circle cx="120" cy="80" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="120" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1</text>
+<circle cx="300" cy="80" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2</text>
+<circle cx="300" cy="200" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300" y="205.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3</text>
+<circle cx="480" cy="200" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="480" y="205.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4</text></svg>

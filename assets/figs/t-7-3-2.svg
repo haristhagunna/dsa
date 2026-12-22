@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 140" width="760" role="img" aria-label="A hash table with m = 10 slots and n = 4 keys"><rect x="1" y="1" width="758" height="138" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A hash table with m = 10 slots and n = 4 keys</text>
+<rect x="40" y="56" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="63.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="86" y="56" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="109.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="132" y="56" width="46" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="155.0" y="80.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">62</text>
+<text x="155.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="178" y="56" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="201.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="224" y="56" width="46" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="247.0" y="80.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">44</text>
+<text x="247.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<rect x="270" y="56" width="46" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="293.0" y="80.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<text x="293.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">5</text>
+<rect x="316" y="56" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="339.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">6</text>
+<rect x="362" y="56" width="46" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="385.0" y="80.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<text x="385.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">7</text>
+<rect x="408" y="56" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="431.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">8</text>
+<rect x="454" y="56" width="46" height="40" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="477.0" y="111" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">9</text>
+<text x="530" y="74" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">load factor α = n / m</text>
+<text x="530" y="98" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">= 4 / 10 = 0.4</text></svg>

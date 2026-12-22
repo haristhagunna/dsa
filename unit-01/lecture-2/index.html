@@ -868,15 +868,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#syllabus-topics" class="md-nav__link">
+  <a href="#12-system-memory-model-and-pointers-continued" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus topics
+        1.2 System Memory Model and Pointers (continued)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Syllabus topics">
+    <nav class="md-nav" aria-label="1.2 System Memory Model and Pointers (continued)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -900,6 +900,23 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Structured Data Representation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Structured Data Representation">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#topic-1-3-1" class="md-nav__link">
@@ -1763,6 +1780,8 @@
       
         
       
+        
+      
     
     
     
@@ -1820,6 +1839,8 @@
       
         
           
+        
+      
         
       
         
@@ -1893,6 +1914,8 @@
       
         
       
+        
+      
     
     
     
@@ -1958,6 +1981,8 @@
       
         
       
+        
+      
     
     
     
@@ -2015,6 +2040,8 @@
       
         
           
+        
+      
         
       
         
@@ -2330,15 +2357,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#syllabus-topics" class="md-nav__link">
+  <a href="#12-system-memory-model-and-pointers-continued" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus topics
+        1.2 System Memory Model and Pointers (continued)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Syllabus topics">
+    <nav class="md-nav" aria-label="1.2 System Memory Model and Pointers (continued)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2362,6 +2389,23 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-1-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Structured Data Representation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Structured Data Representation">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#topic-1-3-1" class="md-nav__link">
@@ -2502,43 +2546,47 @@
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
 <p>Some memory has a fixed size, decided when the program is compiled. Other memory is requested while the program runs, when the size is known.</p>
 <p><img alt="Static array on the stack and dynamic array on the heap" class="fig" src="../../assets/figs/u1-static-dynamic.svg" /></p>
-<p>A running program has four memory areas (the <strong>system memory model</strong>):</p>
+<h2 id="12-system-memory-model-and-pointers-continued">1.2 System Memory Model and Pointers (continued)<a class="headerlink" href="#12-system-memory-model-and-pointers-continued" title="Permanent link">&para;</a></h2>
+<h3 id="topic-1-2-2">1.2.2 Static Allocation<a class="headerlink" href="#topic-1-2-2" title="Permanent link">&para;</a></h3>
+<p>In <strong>static allocation</strong> the size is fixed when the program is compiled, as in <code>int a[5];</code>. The memory is released automatically.</p>
+<p><img alt="Where the two variables of visit( ) live" class="fig" src="../../assets/figs/t-1-2-2.svg" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                        </span><span class="cm">/* static data area: one copy, keeps its value */</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span><span class="w">                              </span><span class="cm">/* stack: a new array on every call */</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">calls</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">++</span><span class="p">;</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"calls = %d, a[0] = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">calls</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
+</code></pre></div>
 <table>
 <thead>
 <tr>
-<th>Area</th>
-<th>Holds</th>
-<th>Released</th>
+<th>Call</th>
+<th>Prints</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Code</td>
-<td>the compiled instructions</td>
-<td>when the program ends</td>
+<td>first</td>
+<td><code>calls = 1, a[0] = 1</code></td>
+<td>both start at 0</td>
 </tr>
 <tr>
-<td>Static data</td>
-<td>global and <code>static</code> variables</td>
-<td>when the program ends</td>
-</tr>
-<tr>
-<td>Stack</td>
-<td>local variables and function calls</td>
-<td>when the function returns</td>
-</tr>
-<tr>
-<td>Heap</td>
-<td>blocks from <code>malloc</code></td>
-<td>when the program calls <code>free</code></td>
+<td>second</td>
+<td><code>calls = 2, a[0] = 1</code></td>
+<td><code>calls</code> was kept; <code>a</code> was created again</td>
 </tr>
 </tbody>
 </table>
-<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
-<h3 id="topic-1-2-2">1.2.2 Static Allocation<a class="headerlink" href="#topic-1-2-2" title="Permanent link">&para;</a></h3>
-<p>The size is fixed when the program is compiled, as in <code>int a[5];</code>. The memory is in the stack or static data area and is released automatically. It is simple and safe, but the array cannot grow, and unused cells are wasted.</p>
+<ul>
+<li><strong>Advantage:</strong> simple and fast, and nothing has to be freed.</li>
+<li><strong>Disadvantage:</strong> the array cannot grow, and unused cells are wasted.</li>
+</ul>
 <h3 id="topic-1-2-3">1.2.3 Dynamic Memory allocation<a class="headerlink" href="#topic-1-2-3" title="Permanent link">&para;</a></h3>
 <p>The program asks for memory while it runs. The block comes from the heap and stays until the program frees it.</p>
+<p><img alt="The life of a dynamic block" class="fig" src="../../assets/figs/t-1-2-3.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -2574,6 +2622,8 @@
 <summary>Open the pointer and memory simulation</summary>
 <p><div class="sim" data-sim="memory"></div></p>
 </details>
+<h2 id="topic-1-3">1.3 Structured Data Representation<a class="headerlink" href="#topic-1-3" title="Permanent link">&para;</a></h2>
+<p><img alt="Choose the representation that fits the data" class="fig" src="../../assets/figs/t-1-3.svg" /></p>
 <h3 id="topic-1-3-1">1.3.1 Dynamic multidimensional arrays and structures<a class="headerlink" href="#topic-1-3-1" title="Permanent link">&para;</a></h3>
 <p>A <strong>dynamic 2-D array</strong> is an array of row pointers, with one block for each row.</p>
 <p><img alt="A dynamic 2-D array as an array of row pointers" class="fig" src="../../assets/figs/u1-dyn2d.svg" /></p>
@@ -2600,7 +2650,38 @@
 </tbody>
 </table>
 <p>If the subscripts start at <code>L1</code> and <code>L2</code>, use <code>i - L1</code> and <code>j - L2</code> in place of <code>i</code> and <code>j</code>.</p>
-<p>A <strong>structure</strong> groups values of different types, such as a student's roll number, name and GPA. An array of structures can be allocated with <code>malloc</code> in the same way.</p>
+<p>A <strong>structure</strong> groups values of different types under one name. An array of structures can be allocated with <code>malloc</code> in the same way.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">roll</span><span class="p">;</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">30</span><span class="p">];</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">gpa</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="o">*</span><span class="n">createClass</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="p">));</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>After <code>struct Student *s = createClass(60);</code></p>
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s[0].roll = 1;</code></td>
+<td>use <code>.</code> with a structure</td>
+</tr>
+<tr>
+<td><code>(s + 1)-&gt;gpa = 3.6f;</code></td>
+<td>use <code>-&gt;</code> with a pointer to a structure; the same as <code>s[1].gpa</code></td>
+</tr>
+<tr>
+<td><code>sizeof(struct Student)</code></td>
+<td>40 bytes: 4 + 30 + 2 unused bytes for alignment + 4</td>
+</tr>
+<tr>
+<td>the whole class</td>
+<td>60 × 40 = 2400 bytes, released by <code>free(s)</code></td>
+</tr>
+</tbody>
+</table>
 <details class="added">
 <summary>Open the array address simulation</summary>
 <p><div class="sim" data-sim="address"></div></p>
@@ -2631,34 +2712,28 @@
 <p>With lower bounds: <code>A[1..3][1..4]</code> has the same size and base. For <code>A[2][3]</code> in row-major order, use i − 1 = 1 and j − 1 = 2. The address is 2000 + 4 × (1 × 4 + 2) = <strong>2024</strong>.</p>
 <h2 id="core-code">Core code<a class="headerlink" href="#core-code" title="Permanent link">&para;</a></h2>
 <p>A dynamic 2-D array: one block of row pointers, then one block for each row.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="nf">create</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cols</span><span class="p">)</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">rows</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">));</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">        </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">cols</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="cm">/* undo what was allocated */</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="o">--</span><span class="n">i</span><span class="p">]);</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">            </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="p">}</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                                    </span><span class="cm">/* use it as a[i][j] */</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">}</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="kt">void</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">{</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w">       </span><span class="cm">/* rows first */</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">                                     </span><span class="cm">/* then the row pointers */</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="p">}</span>
-</code></pre></div>
-<p>A <strong>structure</strong> groups different types, and an array of structures is allocated in the same way:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">roll</span><span class="p">;</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">30</span><span class="p">];</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">gpa</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="w"> </span><span class="o">*</span><span class="n">createClass</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">Student</span><span class="p">));</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="cm">/* s[0].roll = 1;   and   (s + 1)-&gt;gpa = 3.6f; */</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="nf">create</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">rows</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cols</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">rows</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">));</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">cols</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">));</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="cm">/* undo what was allocated */</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="o">--</span><span class="n">i</span><span class="p">]);</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">            </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                                    </span><span class="cm">/* use it as a[i][j] */</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">}</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="kt">void</span><span class="w"> </span><span class="nf">destroy</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">**</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">{</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span><span class="w">       </span><span class="cm">/* rows first */</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">                                     </span><span class="cm">/* then the row pointers */</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="exam-check">Exam check<a class="headerlink" href="#exam-check" title="Permanent link">&para;</a></h2>
 <details class="question">

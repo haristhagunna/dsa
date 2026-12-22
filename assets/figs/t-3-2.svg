@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="760" role="img" aria-label="Computing 4! in two ways"><rect x="1" y="1" width="758" height="208" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Computing 4! in two ways</text>
+<text x="190" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Recursion: one frame for each call</text>
+<rect x="110" y="160" width="160" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="190.0" y="177.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">fact(4) waits</text>
+<rect x="110" y="132" width="160" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="190.0" y="149.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">fact(3) waits</text>
+<rect x="110" y="104" width="160" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="190.0" y="121.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">fact(2) waits</text>
+<rect x="110" y="76" width="160" height="26" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="190.0" y="93.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">fact(1) returns 1</text>
+<text x="190" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">stack grows with n: O(n) memory</text>
+<line x1="380" y1="48" x2="380" y2="194" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="570" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Iteration: one frame, a loop</text>
+<rect x="470" y="84" width="200" height="84" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="570" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">i = 2, 3, 4</text>
+<text x="570" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">r = 2, 6, 24</text>
+<path d="M670,150 C722,150 722,100 676,100" fill="none" stroke="#4f46e5" stroke-width="3"/><polygon points="672,100 684,94 684,106" fill="#4f46e5"/>
+<text x="570" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">two variables: O(1) memory</text></svg>

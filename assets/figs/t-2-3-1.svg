@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" role="img" aria-label="Enqueue at the rear, dequeue from the front"><rect x="1" y="1" width="758" height="218" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Enqueue at the rear, dequeue from the front</text>
+<text x="130" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">start: 10 and 20 in the queue</text>
+<rect x="25" y="98" width="42" height="34" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="46.0" y="119.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<text x="46.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="67" y="98" width="42" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="88.0" y="119.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="88.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="109" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="130.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="151" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="172.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="193" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="214.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="46" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<text x="88" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">▲ rear</text>
+<text x="130" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">front = 0, rear = 1</text>
+<text x="378" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">enqueue(30)</text>
+<rect x="273" y="98" width="42" height="34" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="294.0" y="119.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<text x="294.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="315" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="336.0" y="119.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="336.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="357" y="98" width="42" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="378.0" y="119.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="378.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="399" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="420.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="441" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="462.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="294" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<text x="378" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">▲ rear</text>
+<text x="378" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">front = 0, rear = 2</text>
+<text x="626" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">dequeue( ) gives 10</text>
+<rect x="521" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="542.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="563" y="98" width="42" height="34" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="584.0" y="119.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="584.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="605" y="98" width="42" height="34" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="626.0" y="119.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="626.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="647" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="668.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="689" y="98" width="42" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="710.0" y="147" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="584" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<text x="626" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">▲ rear</text>
+<text x="626" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">front = 1, rear = 2</text></svg>

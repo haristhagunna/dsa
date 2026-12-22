@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 176" width="760" role="img" aria-label="Kinds of data type"><rect x="1" y="1" width="758" height="174" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Kinds of data type</text>
+<rect x="250.0" y="48" width="260" height="34" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="380.0" y="69.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Data type</text>
+<line x1="380.0" y1="82" x2="135.33333333333331" y2="110" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<rect x="20.0" y="110" width="230.66666666666666" height="56" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="135.33333333333331" y="134.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Primitive</text>
+<text x="135.33333333333331" y="150.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">int, float, double, char</text>
+<line x1="380.0" y1="82" x2="379.99999999999994" y2="110" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<rect x="264.66666666666663" y="110" width="230.66666666666666" height="56" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="379.99999999999994" y="134.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Derived</text>
+<text x="379.99999999999994" y="150.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">array, pointer</text>
+<line x1="380.0" y1="82" x2="624.6666666666666" y2="110" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<rect x="509.3333333333333" y="110" width="230.66666666666666" height="56" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="624.6666666666666" y="134.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">User-defined</text>
+<text x="624.6666666666666" y="150.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">struct, union, enum</text></svg>

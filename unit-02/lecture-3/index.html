@@ -965,15 +965,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#syllabus-topics" class="md-nav__link">
+  <a href="#22-stack-applications-continued" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus topics
+        2.2 Stack Applications (continued)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Syllabus topics">
+    <nav class="md-nav" aria-label="2.2 Stack Applications (continued)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1835,6 +1835,8 @@
       
         
       
+        
+      
     
     
     
@@ -1892,6 +1894,8 @@
       
         
           
+        
+      
         
       
         
@@ -1965,6 +1969,8 @@
       
         
       
+        
+      
     
     
     
@@ -2030,6 +2036,8 @@
       
         
       
+        
+      
     
     
     
@@ -2087,6 +2095,8 @@
       
         
           
+        
+      
         
       
         
@@ -2402,15 +2412,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#syllabus-topics" class="md-nav__link">
+  <a href="#22-stack-applications-continued" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus topics
+        2.2 Stack Applications (continued)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Syllabus topics">
+    <nav class="md-nav" aria-label="2.2 Stack Applications (continued)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2577,7 +2587,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h2 id="22-stack-applications-continued">2.2 Stack Applications (continued)<a class="headerlink" href="#22-stack-applications-continued" title="Permanent link">&para;</a></h2>
 <h3 id="topic-2-2-3">2.2.3 Conversion algorithm: infix to postfix, infix to prefix<a class="headerlink" href="#topic-2-2-3" title="Permanent link">&para;</a></h3>
 <p><img alt="Stack and output while converting A + B * C - D" class="fig" src="../../assets/figs/u2-infix-postfix.svg" /></p>
 <p><strong>Infix to postfix:</strong> scan from left to right.</p>
@@ -2705,12 +2715,73 @@
 <td><code>D - C * (B + A)</code></td>
 </tr>
 <tr>
-<td>2. Convert to postfix</td>
+<td>2. Convert to postfix (table below)</td>
 <td><code>D C B A + * -</code></td>
 </tr>
 <tr>
 <td>3. Reverse</td>
 <td><strong><code>- * + A B C D</code></strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Stack</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td></td>
+<td>D</td>
+</tr>
+<tr>
+<td>-</td>
+<td>-</td>
+<td>D</td>
+</tr>
+<tr>
+<td>C</td>
+<td>-</td>
+<td>D C</td>
+</tr>
+<tr>
+<td>*</td>
+<td>- *</td>
+<td>D C</td>
+</tr>
+<tr>
+<td>(</td>
+<td>- * (</td>
+<td>D C</td>
+</tr>
+<tr>
+<td>B</td>
+<td>- * (</td>
+<td>D C B</td>
+</tr>
+<tr>
+<td>+</td>
+<td>- * ( +</td>
+<td>D C B</td>
+</tr>
+<tr>
+<td>A</td>
+<td>- * ( +</td>
+<td>D C B A</td>
+</tr>
+<tr>
+<td>)</td>
+<td>- *</td>
+<td>D C B A +</td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td><strong>D C B A + * -</strong></td>
 </tr>
 </tbody>
 </table>

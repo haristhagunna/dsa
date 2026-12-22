@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 212" width="760" role="img" aria-label="Buckets with room for b = 2 keys"><rect x="1" y="1" width="758" height="210" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Buckets with room for b = 2 keys</text>
+<text x="130" y="64" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bucket 4</text>
+<rect x="144" y="44" width="70" height="30" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="179.0" y="63.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">44</text>
+<rect x="214" y="44" width="70" height="30" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="130" y="98" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bucket 5</text>
+<rect x="144" y="78" width="70" height="30" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="179.0" y="97.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">25</text>
+<rect x="214" y="78" width="70" height="30" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="249.0" y="97.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">35</text>
+<text x="130" y="132" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bucket 6</text>
+<rect x="144" y="112" width="70" height="30" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<rect x="214" y="112" width="70" height="30" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="130" y="166" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bucket 7</text>
+<rect x="144" y="146" width="70" height="30" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="179.0" y="165.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">37</text>
+<rect x="214" y="146" width="70" height="30" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="300" y="98" text-anchor="start" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">full</text>
+<line x1="334" y1="93" x2="408" y2="93" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="408,93 399.9,96.9 399.9,89.1" fill="#475569"/>
+<rect x="412" y="78" width="70" height="30" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="447.0" y="97.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">45</text>
+<rect x="482" y="78" width="70" height="30" rx="3" fill="#fff" stroke="#ec4899" stroke-width="2"/>
+<text x="568" y="90" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">overflow bucket for</text>
+<text x="568" y="106" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the third key</text>
+<text x="380" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">or store 45 in the next bucket that has room (bucket 6)</text></svg>

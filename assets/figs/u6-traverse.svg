@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" role="img" aria-label="Graph for the DFS and BFS example"><rect x="1" y="1" width="618" height="258" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="310.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Graph for the DFS and BFS example</text>
+<line x1="90" y1="140" x2="240" y2="70" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="90" y1="140" x2="240" y2="210" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="70" x2="390" y2="140" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="240" y1="210" x2="390" y2="140" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="390" y1="140" x2="530" y2="140" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="90" cy="140" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="90" y="145.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="240" cy="70" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="240" y="75.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="240" cy="210" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="240" y="215.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="390" cy="140" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="390" y="145.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<circle cx="530" cy="140" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="530" y="145.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">E</text></svg>

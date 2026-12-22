@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" role="img" aria-label="The same idea in different places"><rect x="1" y="1" width="758" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The same idea in different places</text>
+<line x1="70" y1="84" x2="198" y2="84" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="70" y1="84" x2="70" y2="146" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="198" y1="84" x2="198" y2="146" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="70" cy="84" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="70" y="87.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Jnk</text>
+<circle cx="198" cy="84" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="198" y="87.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Ktm</text>
+<circle cx="70" cy="146" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="70" y="149.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Brt</text>
+<circle cx="198" cy="146" r="22" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="198" y="149.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Pkr</text>
+<text x="134" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#d97706" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Road map</text>
+<text x="134" y="188" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">edge = road</text>
+<line x1="316" y1="84" x2="444" y2="84" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="316" y1="84" x2="316" y2="146" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="444" y1="84" x2="444" y2="146" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="316" cy="84" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="316" y="87.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Ram</text>
+<circle cx="444" cy="84" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="444" y="87.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Gita</text>
+<circle cx="316" cy="146" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="316" y="149.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Hari</text>
+<circle cx="444" cy="146" r="22" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="444" y="149.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Sita</text>
+<text x="380" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Social network</text>
+<text x="380" y="188" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">edge = friendship</text>
+<line x1="584.0" y1="84.0" x2="666.0" y2="84.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="666.0,84.0 657.9,87.9 657.9,80.1" fill="#475569"/>
+<line x1="562.0" y1="106.0" x2="562.0" y2="122.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="562.0,122.0 558.1,113.9 565.9,113.9" fill="#475569"/>
+<line x1="690.0" y1="106.0" x2="690.0" y2="122.0" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="690.0,122.0 686.1,113.9 693.9,113.9" fill="#475569"/>
+<circle cx="562" cy="84" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="562" y="87.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="690" cy="84" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="690" y="87.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DSA</text>
+<circle cx="562" cy="146" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="562" y="149.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DBMS</text>
+<circle cx="690" cy="146" r="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="690" y="149.96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Algo</text>
+<text x="626" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Course order</text>
+<text x="626" y="188" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">edge = needed before</text></svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" role="img" aria-label="Most nodes on each level"><rect x="1" y="1" width="378" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Most nodes on each level</text>
+<line x1="64" y1="116" x2="30" y2="166" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="64" y1="116" x2="98" y2="166" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="200" y1="116" x2="166" y2="166" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="200" y1="116" x2="234" y2="166" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="132" y1="66" x2="64" y2="116" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="132" y1="66" x2="200" y2="116" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="30" cy="166" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="30" y="170.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">D</text>
+<circle cx="64" cy="116" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="64" y="120.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">B</text>
+<circle cx="98" cy="166" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="98" y="170.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">E</text>
+<circle cx="132" cy="66" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="132" y="70.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">A</text>
+<circle cx="166" cy="166" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="166" y="170.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">F</text>
+<circle cx="200" cy="116" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="200" y="120.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">C</text>
+<circle cx="234" cy="166" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="234" y="170.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">G</text>
+<text x="262" y="71" text-anchor="start" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">level 0: 1</text>
+<text x="262" y="121" text-anchor="start" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">level 1: 2</text>
+<text x="262" y="171" text-anchor="start" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">level 2: 4</text>
+<text x="262" y="192" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">level i: 2ⁱ</text>
+<text x="88" y="52" text-anchor="end" font-size="11" font-weight="500" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">left child</text>
+<text x="176" y="52" text-anchor="start" font-size="11" font-weight="500" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">right child</text></svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" role="img" aria-label="Choose the representation that fits the data"><rect x="1" y="1" width="758" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Choose the representation that fits the data</text>
+<rect x="20" y="46" width="210" height="38" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="125.0" y="69.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">a table of marks</text>
+<line x1="232" y1="65" x2="268" y2="65" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="268,65 259.9,68.9 259.9,61.1" fill="#475569"/>
+<rect x="272" y="46" width="220" height="38" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="382.0" y="69.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">row pointers + rows</text>
+<text x="510" y="70" text-anchor="start" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">dynamic 2-D array</text>
+<rect x="20" y="96" width="210" height="38" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="125.0" y="119.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">a table with mostly zeros</text>
+<line x1="232" y1="115" x2="268" y2="115" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="268,115 259.9,118.9 259.9,111.1" fill="#475569"/>
+<rect x="272" y="96" width="220" height="38" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="382.0" y="119.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">(row, column, value)</text>
+<text x="510" y="120" text-anchor="start" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">sparse matrix as triples</text>
+<rect x="20" y="146" width="210" height="38" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="125.0" y="169.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4x³ + 3x + 7</text>
+<line x1="232" y1="165" x2="268" y2="165" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="268,165 259.9,168.9 259.9,161.1" fill="#475569"/>
+<rect x="272" y="146" width="220" height="38" rx="7" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="382.0" y="169.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">[7, 3, 0, 4]</text>
+<text x="510" y="170" text-anchor="start" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">coefficients in an array</text></svg>

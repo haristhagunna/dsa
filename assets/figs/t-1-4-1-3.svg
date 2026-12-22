@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 140" width="380" role="img" aria-label="Input: zero or more values"><rect x="1" y="1" width="378" height="138" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Input: zero or more values</text>
+<text x="66" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">n = 4</text>
+<text x="66" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">7 2 9 5</text>
+<line x1="112" y1="68" x2="176" y2="68" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="176,68 167.9,71.9 167.9,64.1" fill="#4f46e5"/>
+<rect x="180" y="48" width="180" height="40" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="270.0" y="72.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">largest number</text>
+<text x="66" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no input</text>
+<rect x="180" y="98" width="180" height="34" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="270.0" y="119.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">first ten primes</text></svg>

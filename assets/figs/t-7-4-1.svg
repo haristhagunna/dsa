@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" role="img" aria-label="Two stacks inside a running program"><rect x="1" y="1" width="758" height="218" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Two stacks inside a running program</text>
+<text x="200" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Evaluating 2 3 4 * +</text>
+<path d="M30,84 V176 H94 V84" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="33" y="147" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="62.0" y="164.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="33" y="119" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="62.0" y="136.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<rect x="33" y="91" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="62.0" y="108.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">4</text>
+<text x="62" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">push 2, 3, 4</text>
+<path d="M154,84 V176 H218 V84" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="157" y="147" width="58" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="186.0" y="164.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="157" y="119" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="186.0" y="136.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">12</text>
+<text x="186" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">* gives 12</text>
+<path d="M278,84 V176 H342 V84" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="281" y="147" width="58" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="310.0" y="164.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">14</text>
+<text x="310" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">+ gives 14</text>
+<line x1="400" y1="48" x2="400" y2="204" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="580" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">main calls sum, sum calls add</text>
+<path d="M450,84 V176 H580 V84" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="453" y="147" width="124" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="515.0" y="164.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">main( )</text>
+<rect x="453" y="119" width="124" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="515.0" y="136.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">sum( )</text>
+<rect x="453" y="91" width="124" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="515.0" y="108.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">add( )</text>
+<text x="592" y="112" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">◄ running now,</text>
+<text x="592" y="128" text-anchor="start" font-size="13" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">    returns first</text>
+<text x="515" y="202" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">function call stack</text></svg>

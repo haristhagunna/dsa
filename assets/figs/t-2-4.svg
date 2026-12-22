@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 206" width="760" role="img" aria-label="Three ways to build a queue"><rect x="1" y="1" width="758" height="204" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Three ways to build a queue</text>
+<text x="130" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Linear</text>
+<rect x="40" y="96" width="36" height="34" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<rect x="76" y="96" width="36" height="34" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<rect x="112" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="130.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="148" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="166.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="184" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="202.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">50</text>
+<text x="130" y="178" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">freed cells are wasted</text>
+<text x="380" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Circular</text>
+<circle cx="380.0" cy="88.0" r="16" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="380.0" y="92.32" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60</text>
+<circle cx="418.04226065180615" cy="114.257354213752" r="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="403.5114100916989" cy="156.742645786248" r="16" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="403.5114100916989" y="161.062645786248" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="356.4885899083011" cy="156.742645786248" r="16" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="356.4885899083011" y="161.062645786248" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<circle cx="341.95773934819385" cy="114.25735421375201" r="16" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="341.95773934819385" y="118.57735421375202" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">50</text>
+<text x="380" y="194" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">freed cells are used again</text>
+<text x="630" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Priority</text>
+<rect x="540" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="558.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">50</text>
+<rect x="576" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="594.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<rect x="612" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="630.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="648" y="96" width="36" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="666.0" y="117.9" text-anchor="middle" font-size="14" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="684" y="96" width="36" height="34" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="702.0" y="117.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<line x1="722" y1="113" x2="748" y2="113" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="748,113 739.9,116.9 739.9,109.1" fill="#ec4899"/>
+<text x="630" y="178" text-anchor="middle" font-size="13" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the most urgent item leaves</text></svg>

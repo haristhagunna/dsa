@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" role="img" aria-label="Left-right: two rotations"><rect x="1" y="1" width="378" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Left-right: two rotations</text>
+<line x1="72" y1="68" x2="38" y2="108" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="38" y1="108" x2="72" y2="148" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="72" cy="68" r="15" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="72" y="73.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="38" cy="108" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="38" y="113.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="72" cy="148" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="72" y="153.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<line x1="212" y1="68" x2="178" y2="108" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="178" y1="108" x2="144" y2="148" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="212" cy="68" r="15" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="212" y="73.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="178" cy="108" r="15" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="178" y="113.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="144" cy="148" r="15" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="144" y="153.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<line x1="318" y1="80" x2="288" y2="124" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="318" y1="80" x2="348" y2="124" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="318" cy="80" r="15" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="318" y="85.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="288" cy="124" r="15" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="288" y="129.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">10</text>
+<circle cx="348" cy="124" r="15" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="348" y="129.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<line x1="94" y1="90" x2="128" y2="90" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="128,90 119.9,93.9 119.9,86.1" fill="#4f46e5"/>
+<line x1="232" y1="90" x2="268" y2="90" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+<polygon points="268,90 259.9,93.9 259.9,86.1" fill="#4f46e5"/>
+<text x="110" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1. rotate 10 left</text>
+<text x="278" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2. rotate 30 right</text></svg>

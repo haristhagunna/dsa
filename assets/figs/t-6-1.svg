@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" width="760" role="img" aria-label="From a road map to a graph"><rect x="1" y="1" width="758" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">From a road map to a graph</text>
+<path d="M90,84 Q196.0,70.0 270,84" fill="none" stroke="#d97706" stroke-width="4" opacity=".55"/>
+<path d="M90,84 Q106.0,108.0 90,160" fill="none" stroke="#d97706" stroke-width="4" opacity=".55"/>
+<path d="M90,84 Q196.0,108.0 270,160" fill="none" stroke="#d97706" stroke-width="4" opacity=".55"/>
+<path d="M270,84 Q286.0,108.0 270,160" fill="none" stroke="#d97706" stroke-width="4" opacity=".55"/>
+<circle cx="90" cy="84" r="6" fill="#d97706"/>
+<text x="90" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Town P</text>
+<circle cx="270" cy="84" r="6" fill="#d97706"/>
+<text x="270" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Town Q</text>
+<circle cx="90" cy="160" r="6" fill="#d97706"/>
+<text x="90" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Town R</text>
+<circle cx="270" cy="160" r="6" fill="#d97706"/>
+<text x="270" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Town S</text>
+<line x1="370" y1="118" x2="430" y2="118" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+<polygon points="430,118 421.9,121.9 421.9,114.1" fill="#4f46e5"/>
+<line x1="500" y1="76" x2="650" y2="76" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="500" y1="76" x2="500" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="500" y1="76" x2="650" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="650" y1="76" x2="650" y2="150" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="500" cy="76" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="500" y="81.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P</text>
+<circle cx="650" cy="76" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="650" y="81.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Q</text>
+<circle cx="500" cy="150" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="500" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">R</text>
+<circle cx="650" cy="150" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="650" y="155.04" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">S</text>
+<text x="575" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">vertices = places, edges = roads</text></svg>

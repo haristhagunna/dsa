@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" role="img" aria-label="The two boundaries of a queue with MAX = 4"><rect x="1" y="1" width="758" height="188" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The two boundaries of a queue with MAX = 4</text>
+<text x="190" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Full: rear == MAX - 1</text>
+<rect x="102" y="80" width="44" height="34" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="124.0" y="101.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<text x="124.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="146" y="80" width="44" height="34" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="168.0" y="101.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="168.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="190" y="80" width="44" height="34" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="212.0" y="101.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="212.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="234" y="80" width="44" height="34" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="256.0" y="101.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<text x="256.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="320" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">◄ 50</text>
+<rect x="115.04" y="154" width="149.92" height="22" rx="11" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<text x="190.0" y="169.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">enqueue → OVERFLOW</text>
+<line x1="390" y1="48" x2="390" y2="176" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+<text x="580" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Empty: front &gt; rear</text>
+<rect x="492" y="80" width="44" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="514.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<rect x="536" y="80" width="44" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="558.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<rect x="580" y="80" width="44" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="602.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<rect x="624" y="80" width="44" height="34" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="646.0" y="129" text-anchor="middle" font-size="11" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="480" y="102" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">nothing ◄</text>
+<rect x="501.32" y="154" width="157.35999999999999" height="22" rx="11" fill="#dc2626" stroke="#dc2626" stroke-width="0"/>
+<text x="580.0" y="169.2" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">dequeue → UNDERFLOW</text></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" role="img" aria-label="Round robin: each process gets one quantum in turn"><rect x="1" y="1" width="758" height="168" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Round robin: each process gets one quantum in turn</text>
+<text x="210" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ready queue</text>
+<rect x="90" y="74" width="60" height="40" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="120.0" y="98.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">P4</text>
+<rect x="150" y="74" width="60" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="180.0" y="98.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">P3</text>
+<rect x="210" y="74" width="60" height="40" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="240.0" y="98.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">P2</text>
+<rect x="270" y="74" width="60" height="40" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="300.0" y="98.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">P1</text>
+<text x="120" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">rear</text>
+<text x="300" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">front</text>
+<line x1="332" y1="94" x2="420" y2="94" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+<polygon points="420,94 411.9,97.9 411.9,90.1" fill="#ec4899"/>
+<rect x="424" y="70" width="110" height="48" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="479.0" y="99.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">CPU</text>
+<line x1="534" y1="94" x2="610" y2="94" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+<polygon points="610,94 601.9,97.9 601.9,90.1" fill="#059669"/>
+<text x="618" y="99" text-anchor="start" font-size="13" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">finished: leaves</text>
+<path d="M479,118 V146 H60 V94 H84" fill="none" stroke="#4f46e5" stroke-width="3"/><polygon points="89,94 78,88 78,100" fill="#4f46e5"/>
+<text x="270" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">time is over but not finished: back to the rear</text></svg>

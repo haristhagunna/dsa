@@ -993,15 +993,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#syllabus-topics" class="md-nav__link">
+  <a href="#topic-2-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus topics
+        2.3 The Queue as ADT
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Syllabus topics">
+    <nav class="md-nav" aria-label="2.3 The Queue as ADT">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1025,6 +1025,23 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-2-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Queue Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Queue Architecture">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#topic-2-4-1" class="md-nav__link">
@@ -1857,6 +1874,8 @@
       
         
       
+        
+      
     
     
     
@@ -1914,6 +1933,8 @@
       
         
           
+        
+      
         
       
         
@@ -1987,6 +2008,8 @@
       
         
       
+        
+      
     
     
     
@@ -2052,6 +2075,8 @@
       
         
       
+        
+      
     
     
     
@@ -2109,6 +2134,8 @@
       
         
           
+        
+      
         
       
         
@@ -2424,15 +2451,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#syllabus-topics" class="md-nav__link">
+  <a href="#topic-2-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Syllabus topics
+        2.3 The Queue as ADT
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Syllabus topics">
+    <nav class="md-nav" aria-label="2.3 The Queue as ADT">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2456,6 +2483,23 @@
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#topic-2-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Queue Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 Queue Architecture">
+      <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#topic-2-4-1" class="md-nav__link">
@@ -2595,9 +2639,11 @@
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
 <p>A <strong>queue</strong> is like the line at a ticket counter: people join at the back and leave from the front, so the first in is the first out (<strong>FIFO</strong>).</p>
-<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h2 id="topic-2-3">2.3 The Queue as ADT<a class="headerlink" href="#topic-2-3" title="Permanent link">&para;</a></h2>
+<p><img alt="A queue is like a line at a ticket counter: first in, first out" class="fig" src="../../assets/figs/t-2-3.svg" /></p>
 <h3 id="topic-2-3-1">2.3.1 Definition, properties and standard operations: insert/enqueue and remove/dequeue<a class="headerlink" href="#topic-2-3-1" title="Permanent link">&para;</a></h3>
 <p>A <strong>queue</strong> is an ordered list where items are added at the <strong>rear</strong> and removed from the <strong>front</strong>.</p>
+<p><img alt="Enqueue at the rear, dequeue from the front" class="fig" src="../../assets/figs/t-2-3-1.svg" /></p>
 <p><strong>Properties</strong></p>
 <ul>
 <li>Only the front item can be removed, and new items join only at the rear.</li>
@@ -2658,6 +2704,7 @@
 </tbody>
 </table>
 <h3 id="topic-2-3-2">2.3.2 Queue boundaries: Overflow and Underflow conditions<a class="headerlink" href="#topic-2-3-2" title="Permanent link">&para;</a></h3>
+<p><img alt="The two boundaries of a queue with MAX = 4" class="fig" src="../../assets/figs/t-2-3-2.svg" /></p>
 <table>
 <thead>
 <tr>
@@ -2683,6 +2730,8 @@
 <p class="admonition-title">Two conventions</p>
 <p>Many books, and the full notes, start with <code>front = rear = -1</code>; the queue is then empty when <code>front == -1</code>. Both are correct. State the one you use in the exam.</p>
 </div>
+<h2 id="topic-2-4">2.4 Queue Architecture<a class="headerlink" href="#topic-2-4" title="Permanent link">&para;</a></h2>
+<p><img alt="Three ways to build a queue" class="fig" src="../../assets/figs/t-2-4.svg" /></p>
 <h3 id="topic-2-4-1">2.4.1 Array representation and implementations of Linear Queues<a class="headerlink" href="#topic-2-4-1" title="Permanent link">&para;</a></h3>
 <p>The queue is an array with two indices. The number of items is <code>rear - front + 1</code>. There are two implementations:</p>
 <table>
@@ -2711,6 +2760,8 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Fixed front:</strong> the queue 10 20 30 has <code>rear = 2</code>. On dequeue, 10 is removed, 20 and 30 move one cell left, and <code>rear</code> becomes 1.</p>
+<p><strong>Moving front:</strong> the same dequeue moves only <code>front</code>, from 0 to 1. Cell 0 is then wasted:</p>
 <p><img alt="A linear queue whose front cells are wasted" class="fig" src="../../assets/figs/u2-queue-drift.svg" /></p>
 <details class="added">
 <summary>Open the linear queue simulation</summary>
@@ -2793,6 +2844,16 @@
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">    </span><span class="n">front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">front</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">}</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="kt">int</span><span class="w"> </span><span class="nf">dequeueFixedFront</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">value</span><span class="p">)</span><span class="w">               </span><span class="cm">/* the other version: front is always 0 */</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="p">{</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rear</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">"Queue Underflow</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="o">*</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queue</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">rear</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">queue</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queue</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w">   </span><span class="cm">/* shift left */</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="n">rear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rear</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="exam-check">Exam check<a class="headerlink" href="#exam-check" title="Permanent link">&para;</a></h2>
 <details class="question">

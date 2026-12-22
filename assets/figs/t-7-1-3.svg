@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 226" width="760" role="img" aria-label="Divide, conquer, combine"><rect x="1" y="1" width="758" height="224" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Divide, conquer, combine</text>
+<rect x="290" y="44" width="180" height="32" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="380.0" y="64.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Problem of size n</text>
+<line x1="380" y1="76" x2="230" y2="98" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="230,98 237.5,93.0 238.6,100.7" fill="#475569"/>
+<rect x="140" y="100" width="180" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="230.0" y="120.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Problem of size n / 2</text>
+<line x1="230" y1="132" x2="230" y2="146" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="230,146 226.1,137.9 233.9,137.9" fill="#475569"/>
+<rect x="140" y="148" width="180" height="28" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="230.0" y="166.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">solved part</text>
+<line x1="230" y1="176" x2="335.0" y2="192" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="335.0,192 326.4,194.6 327.6,186.9" fill="#475569"/>
+<line x1="380" y1="76" x2="530" y2="98" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="530,98 521.4,100.7 522.5,93.0" fill="#475569"/>
+<rect x="440" y="100" width="180" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="530.0" y="120.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Problem of size n / 2</text>
+<line x1="530" y1="132" x2="530" y2="146" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="530,146 526.1,137.9 533.9,137.9" fill="#475569"/>
+<rect x="440" y="148" width="180" height="28" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="530.0" y="166.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">solved part</text>
+<line x1="530" y1="176" x2="425.0" y2="192" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="425.0,192 432.4,186.9 433.6,194.6" fill="#475569"/>
+<rect x="290" y="188" width="180" height="30" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="380.0" y="207.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Whole solution</text>
+<text x="20" y="92" text-anchor="start" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1. divide</text>
+<text x="20" y="143" text-anchor="start" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2. conquer</text>
+<text x="20" y="206" text-anchor="start" font-size="14" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3. combine</text></svg>

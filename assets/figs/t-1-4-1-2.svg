@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 140" width="380" role="img" aria-label="Definiteness"><rect x="1" y="1" width="378" height="138" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Definiteness</text>
+<rect x="14" y="44" width="190" height="36" rx="7" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="109.0" y="66.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">if x &gt; max, max = x</text>
+<line x1="204" y1="62" x2="242" y2="62" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="242,62 233.9,65.9 233.9,58.1" fill="#475569"/>
+<rect x="246" y="44" width="120" height="36" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="306.0" y="66.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">one meaning</text>
+<rect x="14" y="92" width="190" height="36" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="109.0" y="114.55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">take a large number</text>
+<line x1="204" y1="106" x2="242" y2="98" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="242,98 234.9,103.5 233.3,95.8" fill="#475569"/>
+<line x1="204" y1="114" x2="242" y2="122" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+<polygon points="242,122 233.3,124.2 234.9,116.5" fill="#475569"/>
+<text x="250" y="103" text-anchor="start" font-size="14" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">100?</text>
+<text x="250" y="127" text-anchor="start" font-size="14" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1 000 000?</text></svg>

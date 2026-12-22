@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" role="img" aria-label="Searching for 60"><rect x="1" y="1" width="378" height="198" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="190.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Searching for 60</text>
+<line x1="74" y1="112" x2="36" y2="162" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="74" y1="112" x2="112" y2="162" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="226" y1="112" x2="188" y2="162" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<line x1="226" y1="112" x2="264" y2="162" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="150" y1="62" x2="74" y2="112" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+<line x1="150" y1="62" x2="226" y2="112" stroke="#059669" stroke-width="4" stroke-linecap="round"/>
+<circle cx="36" cy="162" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="36" y="166.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">20</text>
+<circle cx="74" cy="112" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="74" y="116.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">30</text>
+<circle cx="112" cy="162" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="112" y="166.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40</text>
+<circle cx="150" cy="62" r="14" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+<text x="150" y="66.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">50</text>
+<circle cx="188" cy="162" r="14" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+<text x="188" y="166.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60</text>
+<circle cx="226" cy="112" r="14" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+<text x="226" y="116.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">70</text>
+<circle cx="264" cy="162" r="14" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="264" y="166.68" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">80</text>
+<text x="370" y="67" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="370" y="117" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="370" y="167" text-anchor="middle" font-size="12" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<text x="168" y="50" text-anchor="start" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60 &gt; 50, go right</text>
+<text x="248" y="100" text-anchor="start" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60 &lt; 70, go left</text>
+<text x="188" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">60 = 60, found</text></svg>

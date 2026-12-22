@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 214" width="760" role="img" aria-label="The four stack operations"><rect x="1" y="1" width="758" height="212" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="380.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The four stack operations</text>
+<text x="95" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">push(stack, 30)</text>
+<path d="M60,86 V178 H130 V86" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="63" y="149" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="95.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="63" y="121" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="95.0" y="138.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="63" y="93" width="64" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="95.0" y="110.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<text x="140" y="112" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">◄ top</text>
+<text x="95" y="202" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">top: 1 → 2</text>
+<text x="281" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">pop(stack)</text>
+<path d="M246,86 V178 H316 V86" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="249" y="149" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="281.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="249" y="121" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="281.0" y="138.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="326" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">◄ top</text>
+<rect x="200" y="74" width="34" height="24" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="217.0" y="90.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<line x1="276" y1="116" x2="236" y2="92" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+<polygon points="236,92 245.0,92.8 240.9,99.5" fill="#dc2626"/>
+<text x="281" y="202" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">gives 30, top: 2 → 1</text>
+<text x="467" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">stackTop(stack)</text>
+<path d="M432,86 V178 H502 V86" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="435" y="149" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="467.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="435" y="121" width="64" height="26" rx="3" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+<text x="467.0" y="138.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="512" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">◄ top</text>
+<text x="467" y="202" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">gives 20, top stays 1</text>
+<text x="653" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5" font-family="'JetBrains Mono', Consolas, monospace">isEmpty(stack)</text>
+<path d="M618,86 V178 H688 V86" fill="none" stroke="#475569" stroke-width="3"/>
+<rect x="621" y="149" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="653.0" y="166.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="621" y="121" width="64" height="26" rx="3" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="653.0" y="138.9" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<text x="698" y="140" text-anchor="start" font-size="12" font-weight="700" fill="#ec4899" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">◄ top</text>
+<text x="653" y="202" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">false, top is not -1</text></svg>
