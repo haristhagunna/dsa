@@ -993,24 +993,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-3-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 Definition, properties and standard operations: insert/enqueue and remove/dequeue
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-3-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        2.3.2 Queue boundaries: Overflow and Underflow conditions
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-4-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 Array representation and implementations of Linear Queues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2396,24 +2424,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-3-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3.1 Definition, properties and standard operations: insert/enqueue and remove/dequeue
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-3-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        2.3.2 Queue boundaries: Overflow and Underflow conditions
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-4-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.1 Array representation and implementations of Linear Queues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2535,20 +2591,20 @@
 
 <h1 id="lecture-4-the-linear-queue">Lecture 4: The linear queue<a class="headerlink" href="#lecture-4-the-linear-queue" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.3.1, 2.3.2 and 2.4.1</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.3.1, 2.3.2 and 2.4.1</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<p>A <strong>queue</strong> is an ordered list where items are added at the <strong>rear</strong> and removed from the <strong>front</strong>. The first item in is the first item out (<strong>FIFO</strong>).</p>
-<p><strong>Examples:</strong> a ticket counter, print jobs, and processes waiting for the CPU.</p>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
-<p><img alt="A linear queue whose front cells are wasted" class="fig" src="../../assets/figs/u2-queue-drift.svg" /></p>
-<p>Both <code>front</code> and <code>rear</code> only move to the right. Cells freed at the left are never used again. This is called <strong>data drifting</strong>.</p>
-<details class="added">
-<summary>Open the linear queue simulation</summary>
-<p><div class="sim" data-sim="queue"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
-<p>Start with <code>front = 0</code> and <code>rear = -1</code>.</p>
+<p>A <strong>queue</strong> is like the line at a ticket counter: people join at the back and leave from the front, so the first in is the first out (<strong>FIFO</strong>).</p>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-2-3-1">2.3.1 Definition, properties and standard operations: insert/enqueue and remove/dequeue<a class="headerlink" href="#topic-2-3-1" title="Permanent link">&para;</a></h3>
+<p>A <strong>queue</strong> is an ordered list where items are added at the <strong>rear</strong> and removed from the <strong>front</strong>.</p>
+<p><strong>Properties</strong></p>
+<ul>
+<li>Only the front item can be removed, and new items join only at the rear.</li>
+<li>Items leave in the order in which they arrived (FIFO).</li>
+</ul>
+<p><strong>Examples:</strong> print jobs, and processes waiting for the CPU.</p>
+<p><strong>Standard operations:</strong> start with <code>front = 0</code> and <code>rear = -1</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2559,22 +2615,107 @@
 </thead>
 <tbody>
 <tr>
-<td><code>enqueue(value)</code></td>
-<td><code>rear == MAX - 1</code> → <strong>Overflow</strong>, stop</td>
+<td>insert / <code>enqueue(value)</code></td>
+<td>is it full?</td>
 <td><code>rear = rear + 1</code>, then <code>queue[rear] = value</code></td>
 </tr>
 <tr>
-<td><code>dequeue()</code></td>
-<td><code>front &gt; rear</code> → <strong>Underflow</strong>, stop</td>
+<td>remove / <code>dequeue()</code></td>
+<td>is it empty?</td>
 <td><code>value = queue[front]</code>, then <code>front = front + 1</code></td>
 </tr>
 </tbody>
 </table>
-<p>Both take O(1) time. The number of items is <code>rear - front + 1</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Stack</th>
+<th>Queue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Order</td>
+<td>LIFO</td>
+<td>FIFO</td>
+</tr>
+<tr>
+<td>Insert at</td>
+<td>top</td>
+<td>rear</td>
+</tr>
+<tr>
+<td>Delete from</td>
+<td>top</td>
+<td>front</td>
+</tr>
+<tr>
+<td>Index variables</td>
+<td>one</td>
+<td>two</td>
+</tr>
+</tbody>
+</table>
+<h3 id="topic-2-3-2">2.3.2 Queue boundaries: Overflow and Underflow conditions<a class="headerlink" href="#topic-2-3-2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Happens when</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overflow</strong></td>
+<td><code>enqueue</code> on a full queue</td>
+<td><code>rear == MAX - 1</code></td>
+</tr>
+<tr>
+<td><strong>Underflow</strong></td>
+<td><code>dequeue</code> on an empty queue</td>
+<td><code>front &gt; rear</code></td>
+</tr>
+</tbody>
+</table>
 <div class="admonition note">
 <p class="admonition-title">Two conventions</p>
 <p>Many books, and the full notes, start with <code>front = rear = -1</code>; the queue is then empty when <code>front == -1</code>. Both are correct. State the one you use in the exam.</p>
 </div>
+<h3 id="topic-2-4-1">2.4.1 Array representation and implementations of Linear Queues<a class="headerlink" href="#topic-2-4-1" title="Permanent link">&para;</a></h3>
+<p>The queue is an array with two indices. The number of items is <code>rear - front + 1</code>. There are two implementations:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Moving front</th>
+<th>Fixed front</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On dequeue</td>
+<td><code>front</code> moves one cell right</td>
+<td><code>front</code> stays at 0 and every item shifts one cell left</td>
+</tr>
+<tr>
+<td>Dequeue time</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Drawback</td>
+<td><strong>data drifting:</strong> freed cells at the left are never used again</td>
+<td>slow for a long queue</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="A linear queue whose front cells are wasted" class="fig" src="../../assets/figs/u2-queue-drift.svg" /></p>
+<details class="added">
+<summary>Open the linear queue simulation</summary>
+<p><div class="sim" data-sim="queue"></div></p>
+</details>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p>Linear queue of size 5 (<code>MAX = 5</code>). A dot is a cell that holds no queue item.</p>
 <table>
@@ -2653,37 +2794,6 @@
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">}</span>
 </code></pre></div>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Stack</th>
-<th>Queue</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Order</td>
-<td>LIFO</td>
-<td>FIFO</td>
-</tr>
-<tr>
-<td>Insert at</td>
-<td>top</td>
-<td>rear</td>
-</tr>
-<tr>
-<td>Delete from</td>
-<td>top</td>
-<td>front</td>
-</tr>
-<tr>
-<td>Index variables</td>
-<td>one</td>
-<td>two</td>
-</tr>
-</tbody>
-</table>
 <h2 id="exam-check">Exam check<a class="headerlink" href="#exam-check" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>5 marks: Write the enqueue and dequeue algorithms for a linear queue. What is its main drawback?</summary>

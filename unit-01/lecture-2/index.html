@@ -868,24 +868,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-2-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.2 Static Allocation
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-2-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        1.2.3 Dynamic Memory allocation
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-3-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 Dynamic multidimensional arrays and structures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2302,24 +2330,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-2-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.2 Static Allocation
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-2-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        1.2.3 Dynamic Memory allocation
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-3-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 Dynamic multidimensional arrays and structures
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2441,25 +2497,48 @@
 
 <h1 id="lecture-2-memory-allocation-and-2-d-arrays">Lecture 2: Memory allocation and 2-D arrays<a class="headerlink" href="#lecture-2-memory-allocation-and-2-d-arrays" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>1.2.2, 1.2.3 and 1.3.1</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>1.2.2, 1.2.3 and 1.3.1</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Static allocation:</strong> the size is fixed when the program is compiled, as in <code>int a[5];</code>.</li>
-<li><strong>Dynamic allocation:</strong> the program asks for memory while it runs, using <code>malloc</code>. The block comes from the <strong>heap</strong> and stays until the program calls <code>free</code>.</li>
-</ul>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
+<p>Some memory has a fixed size, decided when the program is compiled. Other memory is requested while the program runs, when the size is known.</p>
 <p><img alt="Static array on the stack and dynamic array on the heap" class="fig" src="../../assets/figs/u1-static-dynamic.svg" /></p>
-<p><img alt="A dynamic 2-D array as an array of row pointers" class="fig" src="../../assets/figs/u1-dyn2d.svg" /></p>
-<details class="added">
-<summary>Open the pointer and memory simulation</summary>
-<p><div class="sim" data-sim="memory"></div></p>
-</details>
-<details class="added">
-<summary>Open the array address simulation</summary>
-<p><div class="sim" data-sim="address"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<p>A running program has four memory areas (the <strong>system memory model</strong>):</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Holds</th>
+<th>Released</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>the compiled instructions</td>
+<td>when the program ends</td>
+</tr>
+<tr>
+<td>Static data</td>
+<td>global and <code>static</code> variables</td>
+<td>when the program ends</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>local variables and function calls</td>
+<td>when the function returns</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>blocks from <code>malloc</code></td>
+<td>when the program calls <code>free</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-1-2-2">1.2.2 Static Allocation<a class="headerlink" href="#topic-1-2-2" title="Permanent link">&para;</a></h3>
+<p>The size is fixed when the program is compiled, as in <code>int a[5];</code>. The memory is in the stack or static data area and is released automatically. It is simple and safe, but the array cannot grow, and unused cells are wasted.</p>
+<h3 id="topic-1-2-3">1.2.3 Dynamic Memory allocation<a class="headerlink" href="#topic-1-2-3" title="Permanent link">&para;</a></h3>
+<p>The program asks for memory while it runs. The block comes from the heap and stays until the program frees it.</p>
 <table>
 <thead>
 <tr>
@@ -2491,6 +2570,13 @@
 <p class="admonition-title">Common mistakes</p>
 <p><strong>Memory leak:</strong> losing the only pointer to a block before freeing it. <strong>Dangling pointer:</strong> using a pointer after <code>free</code>.</p>
 </div>
+<details class="added">
+<summary>Open the pointer and memory simulation</summary>
+<p><div class="sim" data-sim="memory"></div></p>
+</details>
+<h3 id="topic-1-3-1">1.3.1 Dynamic multidimensional arrays and structures<a class="headerlink" href="#topic-1-3-1" title="Permanent link">&para;</a></h3>
+<p>A <strong>dynamic 2-D array</strong> is an array of row pointers, with one block for each row.</p>
+<p><img alt="A dynamic 2-D array as an array of row pointers" class="fig" src="../../assets/figs/u1-dyn2d.svg" /></p>
 <p><strong>Address of <code>A[i][j]</code></strong> in an array with <code>M</code> rows and <code>N</code> columns, base address <code>B</code>, element size <code>w</code>, and subscripts starting at 0:</p>
 <table>
 <thead>
@@ -2514,6 +2600,11 @@
 </tbody>
 </table>
 <p>If the subscripts start at <code>L1</code> and <code>L2</code>, use <code>i - L1</code> and <code>j - L2</code> in place of <code>i</code> and <code>j</code>.</p>
+<p>A <strong>structure</strong> groups values of different types, such as a student's roll number, name and GPA. An array of structures can be allocated with <code>malloc</code> in the same way.</p>
+<details class="added">
+<summary>Open the array address simulation</summary>
+<p><div class="sim" data-sim="address"></div></p>
+</details>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p><code>int A[3][4]</code> starts at address 2000 and each <code>int</code> takes 4 bytes. Find the address of <code>A[2][1]</code>.</p>
 <table>

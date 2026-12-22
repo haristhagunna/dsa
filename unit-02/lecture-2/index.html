@@ -937,24 +937,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-2-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 Definition of infix, prefix and postfix (suffix) expressions
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-2-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        2.2.2 Evaluation of arithmetic expression using stack
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2396,24 +2413,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-2-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1 Definition of infix, prefix and postfix (suffix) expressions
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-2-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        2.2.2 Evaluation of arithmetic expression using stack
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2535,10 +2569,13 @@
 
 <h1 id="lecture-2-expressions-and-evaluation">Lecture 2: Expressions and evaluation<a class="headerlink" href="#lecture-2-expressions-and-evaluation" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.2.1 and 2.2.2</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.2.1 and 2.2.2</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<p>An expression can be written in three ways. They differ only in where the operator goes.</p>
+<p>We write <code>A + B</code>. A computer prefers <code>A B +</code>, because it can then evaluate any expression in one pass with one stack.</p>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-2-2-1">2.2.1 Definition of infix, prefix and postfix (suffix) expressions<a class="headerlink" href="#topic-2-2-1" title="Permanent link">&para;</a></h3>
+<p>The three notations differ only in where the operator goes.</p>
 <table>
 <thead>
 <tr>
@@ -2565,14 +2602,9 @@
 </tr>
 </tbody>
 </table>
-<p>Prefix and postfix need no brackets and no precedence rules, so a computer can evaluate them in one pass with one stack.</p>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
+<p>Prefix and postfix need no brackets and no precedence rules.</p>
+<h3 id="topic-2-2-2">2.2.2 Evaluation of arithmetic expression using stack<a class="headerlink" href="#topic-2-2-2" title="Permanent link">&para;</a></h3>
 <p><img alt="Stack contents while evaluating 5 6 2 + * 12 4 / -" class="fig" src="../../assets/figs/u2-postfix-eval.svg" /></p>
-<details class="added">
-<summary>Open the evaluation simulation</summary>
-<p><div class="sim" data-sim="evaluate"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <p><strong>Evaluating postfix</strong></p>
 <ol>
 <li>Scan from <strong>left to right</strong>.</li>
@@ -2585,6 +2617,10 @@
 <p class="admonition-title">Common mistake</p>
 <p>In postfix, the first value popped is the <strong>right</strong> operand. For <code>12 4 /</code>, pop 4, then 12, and compute 12 / 4.</p>
 </div>
+<details class="added">
+<summary>Open the evaluation simulation</summary>
+<p><div class="sim" data-sim="evaluate"></div></p>
+</details>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p>Evaluate the postfix expression <code>5 6 2 + * 12 4 / -</code>.</p>
 <table>

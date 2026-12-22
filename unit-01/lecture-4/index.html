@@ -924,24 +924,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-4-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1 Formulating algorithmic characteristics
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-4-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        1.4.2 Algorithmic efficiency and complexity
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-4-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3 Asymptotic notations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2302,24 +2330,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-4-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1 Formulating algorithmic characteristics
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-4-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        1.4.2 Algorithmic efficiency and complexity
       
     </span>
   </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-4-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3 Asymptotic notations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2441,49 +2497,50 @@
 
 <h1 id="lecture-4-algorithm-analysis">Lecture 4: Algorithm analysis<a class="headerlink" href="#lecture-4-algorithm-analysis" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>1.4.1 to 1.4.3</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>1.4.1 to 1.4.3</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
 <p>An <strong>algorithm</strong> is a finite list of clear steps that solves a problem. To compare algorithms, count how their steps (<strong>time</strong>) and memory (<strong>space</strong>) grow as the input size <code>n</code> grows.</p>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-1-4-1">1.4.1 Formulating algorithmic characteristics<a class="headerlink" href="#topic-1-4-1" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
+<th>Code</th>
 <th>Characteristic</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>1.4.1.1</td>
 <td><strong>Finiteness</strong></td>
 <td>it stops after a finite number of steps</td>
 </tr>
 <tr>
+<td>1.4.1.2</td>
 <td><strong>Definiteness</strong></td>
 <td>every step has one clear meaning</td>
 </tr>
 <tr>
+<td>1.4.1.3</td>
 <td><strong>Input</strong></td>
 <td>it takes zero or more values</td>
 </tr>
 <tr>
+<td>1.4.1.4</td>
 <td><strong>Output</strong></td>
 <td>it gives at least one result</td>
 </tr>
 <tr>
+<td>1.4.1.5</td>
 <td><strong>Effectiveness</strong></td>
 <td>every step is simple enough to be done exactly</td>
 </tr>
 </tbody>
 </table>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
-<p><img alt="Big-O as an upper bound, Omega as a lower bound, Theta as both" class="fig" src="../../assets/figs/u1-asymptotic.svg" /></p>
-<p><img alt="Growth of common functions" class="fig" src="../../assets/figs/u1-growth.svg" /></p>
-<details class="added">
-<summary>Open the growth simulation</summary>
-<p><div class="sim" data-sim="growth"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
-<p><strong>Finding the time complexity</strong></p>
+<h3 id="topic-1-4-2">1.4.2 Algorithmic efficiency and complexity<a class="headerlink" href="#topic-1-4-2" title="Permanent link">&para;</a></h3>
+<p><strong>1.4.2.1 Time complexity analysis</strong></p>
 <ol>
 <li>Count how many times each line runs, in terms of <code>n</code>.</li>
 <li>Add the counts to get T(n).</li>
@@ -2511,11 +2568,46 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Space complexity</strong> = fixed part (simple variables) + variable part (arrays and recursion that grow with <code>n</code>).</p>
-<p><strong>The three notations.</strong> There are positive constants c and n₀ such that, for all n ≥ n₀:</p>
+<p><strong>1.4.2.2 Space complexity analysis</strong></p>
+<p>Space = fixed part (simple variables and constants) + variable part (memory that grows with <code>n</code>).</p>
 <table>
 <thead>
 <tr>
+<th>Algorithm</th>
+<th>Extra memory</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum of an array</td>
+<td>two variables, <code>i</code> and <code>s</code></td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Copying an array of n items</td>
+<td>a second array of n items</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Recursive factorial of n</td>
+<td>n function calls on the stack</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Growth of common functions" class="fig" src="../../assets/figs/u1-growth.svg" /></p>
+<p>From slowest to fastest growth: 1, log n, n, n log n, n², 2ⁿ.</p>
+<details class="added">
+<summary>Open the growth simulation</summary>
+<p><div class="sim" data-sim="growth"></div></p>
+</details>
+<h3 id="topic-1-4-3">1.4.3 Asymptotic notations<a class="headerlink" href="#topic-1-4-3" title="Permanent link">&para;</a></h3>
+<p>There are positive constants c and n₀ such that, for all n ≥ n₀:</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
 <th>Notation</th>
 <th>Condition</th>
 <th>Meaning</th>
@@ -2523,23 +2615,26 @@
 </thead>
 <tbody>
 <tr>
-<td>f(n) = <strong>O</strong>(g(n))</td>
+<td>1.4.3.1</td>
+<td><strong>Big-O:</strong> f(n) = O(g(n))</td>
 <td>f(n) ≤ c · g(n)</td>
 <td>upper bound</td>
 </tr>
 <tr>
-<td>f(n) = <strong>Ω</strong>(g(n))</td>
-<td>f(n) ≥ c · g(n)</td>
-<td>lower bound</td>
-</tr>
-<tr>
-<td>f(n) = <strong>Θ</strong>(g(n))</td>
+<td>1.4.3.2</td>
+<td><strong>Theta:</strong> f(n) = Θ(g(n))</td>
 <td>c₁ · g(n) ≤ f(n) ≤ c₂ · g(n)</td>
 <td>tight bound: both O and Ω</td>
 </tr>
+<tr>
+<td>1.4.3.3</td>
+<td><strong>Omega:</strong> f(n) = Ω(g(n))</td>
+<td>f(n) ≥ c · g(n)</td>
+<td>lower bound</td>
+</tr>
 </tbody>
 </table>
-<p>From slowest to fastest growth: 1, log n, n, n log n, n², 2ⁿ.</p>
+<p><img alt="Big-O as an upper bound, Omega as a lower bound, Theta as both" class="fig" src="../../assets/figs/u1-asymptotic.svg" /></p>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p><strong>1. Step count</strong> of the <code>sum</code> function below, for an array of <code>n</code> items.</p>
 <table>

@@ -896,24 +896,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-3-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 Representations of sparse matrices and optimized multi-dimensional arrays
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-3-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        1.3.3 Polynomial representation and operations using dynamic arrays
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2302,24 +2319,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-3-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 Representations of sparse matrices and optimized multi-dimensional arrays
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-1-3-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        1.3.3 Polynomial representation and operations using dynamic arrays
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2441,30 +2475,21 @@
 
 <h1 id="lecture-3-sparse-matrices-and-polynomials">Lecture 3: Sparse matrices and polynomials<a class="headerlink" href="#lecture-3-sparse-matrices-and-polynomials" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>1.3.2 and 1.3.3</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>1.3.2 and 1.3.3</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<p>Do not store what you already know. A <strong>sparse matrix</strong> is mostly zeros, so store only the non-zero items. A <strong>triangular</strong> or <strong>tridiagonal</strong> matrix has zeros in known places, so pack the rest into a 1-D array. A <strong>polynomial</strong> needs only its coefficients.</p>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
+<p>Do not store what you already know. Leave out the zeros of a matrix, and store only the coefficients of a polynomial.</p>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-1-3-2">1.3.2 Representations of sparse matrices and optimized multi-dimensional arrays<a class="headerlink" href="#topic-1-3-2" title="Permanent link">&para;</a></h3>
+<p>A <strong>sparse matrix</strong> is mostly zeros, so store only the non-zero items as <strong>3-tuples</strong>.</p>
 <p><img alt="A sparse matrix and its table of row, column and value" class="fig" src="../../assets/figs/u1-sparse.svg" /></p>
-<p><img alt="A polynomial stored with the exponent as the index" class="fig" src="../../assets/figs/u1-poly.svg" /></p>
-<details class="added">
-<summary>Open the sparse matrix simulation</summary>
-<p><div class="sim" data-sim="sparse"></div></p>
-</details>
-<details class="added">
-<summary>Open the polynomial addition simulation</summary>
-<p><div class="sim" data-sim="poly"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
-<p><strong>Sparse matrix as 3-tuples</strong></p>
 <ol>
 <li>Row 0 holds the number of rows, columns and non-zero items.</li>
 <li>Scan the matrix row by row. For each non-zero item, add one line: row, column, value.</li>
 <li>For <code>t</code> non-zero items the table needs 3(t + 1) cells instead of m × n.</li>
 </ol>
 <p><strong>Transpose:</strong> swap the row and column of every line, then arrange the lines in order of the new row.</p>
-<p><strong>Packed matrices</strong> of size n × n, with subscripts starting at 0:</p>
+<p><strong>Optimized arrays:</strong> a triangular or tridiagonal matrix has zeros in known places, so the rest is packed into a 1-D array. For size n × n, with subscripts starting at 0:</p>
 <table>
 <thead>
 <tr>
@@ -2489,7 +2514,43 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Polynomial addition:</strong> make a zero-filled array for the larger degree, then add the coefficients that have the same index.</p>
+<details class="added">
+<summary>Open the sparse matrix simulation</summary>
+<p><div class="sim" data-sim="sparse"></div></p>
+</details>
+<h3 id="topic-1-3-3">1.3.3 Polynomial representation and operations using dynamic arrays<a class="headerlink" href="#topic-1-3-3" title="Permanent link">&para;</a></h3>
+<p>Store the coefficient of xⁱ at index <code>i</code> of a dynamic array of size degree + 1.</p>
+<p><img alt="A polynomial stored with the exponent as the index" class="fig" src="../../assets/figs/u1-poly.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Method</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addition</td>
+<td>add the coefficients that have the same index</td>
+<td>O(m + n)</td>
+</tr>
+<tr>
+<td>Multiplication</td>
+<td>add <code>p[i] * q[j]</code> into <code>r[i + j]</code> for every i and j</td>
+<td>O(mn)</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>from the highest index down: <code>v = v * x + p[i]</code> (Horner's rule)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<details class="added">
+<summary>Open the polynomial addition simulation</summary>
+<p><div class="sim" data-sim="poly"></div></p>
+</details>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p><strong>1. Transpose</strong> the sparse matrix in the figure.</p>
 <table>

@@ -965,24 +965,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-2-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.3 Conversion algorithm: infix to postfix, infix to prefix
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Steps
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2396,24 +2402,30 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-2-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.3 Conversion algorithm: infix to postfix, infix to prefix
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Steps
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2535,7 +2547,7 @@
 
 <h1 id="lecture-3-infix-to-postfix-and-prefix">Lecture 3: Infix to postfix and prefix<a class="headerlink" href="#lecture-3-infix-to-postfix-and-prefix" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.2.3</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.2.3</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
 <p>Operands go straight to the output. Operators <strong>wait on a stack</strong> until every operator that must be done before them has been written.</p>
@@ -2565,13 +2577,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-2-2-3">2.2.3 Conversion algorithm: infix to postfix, infix to prefix<a class="headerlink" href="#topic-2-2-3" title="Permanent link">&para;</a></h3>
 <p><img alt="Stack and output while converting A + B * C - D" class="fig" src="../../assets/figs/u2-infix-postfix.svg" /></p>
-<details class="added">
-<summary>Open the conversion simulation</summary>
-<p><div class="sim" data-sim="infix"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <p><strong>Infix to postfix:</strong> scan from left to right.</p>
 <ol>
 <li><strong>Operand:</strong> write it to the output.</li>
@@ -2586,6 +2594,10 @@
 <li>Convert it to postfix, with one change: pop only for <strong>higher</strong> precedence, not equal. For an incoming <code>^</code>, pop an equal <code>^</code> as well.</li>
 <li>Reverse the result.</li>
 </ol>
+<details class="added">
+<summary>Open the conversion simulation</summary>
+<p><div class="sim" data-sim="infix"></div></p>
+</details>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p>Convert <code>A + B * C - (D / E + F) * G</code> to postfix.</p>
 <table>

@@ -1021,24 +1021,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-4-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 Circular Queues using dynamic arrays to solve data drifting limitations
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-4-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        2.4.3 Priority Queues: Ascending and Descending priority implementations
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2396,24 +2413,41 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-it" class="md-nav__link">
+  <a href="#syllabus-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See it
+        Syllabus topics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Syllabus topics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-4-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4.2 Circular Queues using dynamic arrays to solve data drifting limitations
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#steps" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#topic-2-4-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Steps
+        2.4.3 Priority Queues: Ascending and Descending priority implementations
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2535,25 +2569,15 @@
 
 <h1 id="lecture-5-circular-and-priority-queues">Lecture 5: Circular and priority queues<a class="headerlink" href="#lecture-5-circular-and-priority-queues" title="Permanent link">&para;</a></h1>
 <div class="part-meta">
-<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.4.2 and 2.4.3</strong> · 60 minutes: idea 5, figure 10, steps 10, example 15, code 10, exam check 10</p>
+<p><span class="core-badge">Core syllabus</span> Syllabus <strong>2.4.2 and 2.4.3</strong> · 60 minutes: idea 5, topics 20, example 15, code 10, exam check 10</p>
 </div>
 <h2 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h2>
-<ul>
-<li>A <strong>circular queue</strong> joins the end of the array to its start. After the last cell comes cell 0, so freed cells are used again.</li>
-<li>A <strong>priority queue</strong> removes items by priority, not by arrival. <strong>Ascending:</strong> the smallest item leaves first. <strong>Descending:</strong> the largest item leaves first.</li>
-</ul>
-<h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
+<p>A circular queue uses its free cells again. A priority queue serves the most important item first.</p>
+<h2 id="syllabus-topics">Syllabus topics<a class="headerlink" href="#syllabus-topics" title="Permanent link">&para;</a></h2>
+<h3 id="topic-2-4-2">2.4.2 Circular Queues using dynamic arrays to solve data drifting limitations<a class="headerlink" href="#topic-2-4-2" title="Permanent link">&para;</a></h3>
+<p>A <strong>circular queue</strong> joins the end of the array to its start. After the last cell comes cell 0, so freed cells are used again and there is no data drifting.</p>
 <p><img alt="A circular queue drawn as a ring, with the wrap-around formulas" class="fig" src="../../assets/figs/u2-circular.svg" /></p>
-<details class="added">
-<summary>Open the circular queue simulation</summary>
-<p><div class="sim" data-sim="cqueue"></div></p>
-</details>
-<details class="added">
-<summary>Open the priority queue simulation</summary>
-<p><div class="sim" data-sim="pqueue"></div></p>
-</details>
-<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
-<p><strong>Circular queue.</strong> Start with <code>front = 0</code>, <code>rear = -1</code>, <code>count = 0</code>.</p>
+<p>Start with <code>front = 0</code>, <code>rear = -1</code>, <code>count = 0</code>.</p>
 <table>
 <thead>
 <tr>
@@ -2576,12 +2600,26 @@
 </tbody>
 </table>
 <p>When a <strong>dynamic</strong> circular queue is full, allocate a block of double the size, copy the items in queue order starting from <code>front</code>, free the old block, and set <code>front = 0</code>, <code>rear = count - 1</code>.</p>
-<p><strong>Priority queue on a sorted array</strong></p>
+<details class="added">
+<summary>Open the circular queue simulation</summary>
+<p><div class="sim" data-sim="cqueue"></div></p>
+</details>
+<h3 id="topic-2-4-3">2.4.3 Priority Queues: Ascending and Descending priority implementations<a class="headerlink" href="#topic-2-4-3" title="Permanent link">&para;</a></h3>
+<p>A <strong>priority queue</strong> removes items by priority, not by arrival.</p>
+<ul>
+<li><strong>Ascending:</strong> the smallest item leaves first.</li>
+<li><strong>Descending:</strong> the largest item leaves first.</li>
+</ul>
+<p><strong>On a sorted array:</strong></p>
 <ol>
 <li><strong>Insert:</strong> shift items to open the right place, then store the new item. This takes O(n) time.</li>
 <li><strong>Delete:</strong> remove the item with the highest priority from the end of the array. This takes O(1) time.</li>
 </ol>
 <p>For an ascending queue, keep the array in decreasing order, so the smallest item is at the end. For a descending queue, keep it in increasing order. If the array is unsorted, insertion is O(1) and deletion is O(n).</p>
+<details class="added">
+<summary>Open the priority queue simulation</summary>
+<p><div class="sim" data-sim="pqueue"></div></p>
+</details>
 <h2 id="worked-example">Worked example<a class="headerlink" href="#worked-example" title="Permanent link">&para;</a></h2>
 <p>Circular queue with capacity 5.</p>
 <table>
