@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 160" width="580" role="img" aria-label="Search for 30: compare from the left"><rect x="1" y="1" width="578" height="158" rx="14" fill="#ffffff" stroke="#e2e4f3" stroke-width="2"/><text x="290.0" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Search for 30: compare from the left</text>
+<text x="79" y="97" text-anchor="end" font-size="13" font-weight="700" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif"></text>
+<rect x="95" y="72" width="58" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="124.0" y="96.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">10</text>
+<rect x="153" y="72" width="58" height="38" rx="3" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="182.0" y="96.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">20</text>
+<rect x="211" y="72" width="58" height="38" rx="3" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="240.0" y="96.6" text-anchor="middle" font-size="16" font-weight="700" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">30</text>
+<rect x="269" y="72" width="58" height="38" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+<text x="298.0" y="96.6" text-anchor="middle" font-size="16" font-weight="500" fill="#1e1b3a" font-family="'JetBrains Mono', Consolas, monospace">40</text>
+<text x="124.0" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no</text>
+<text x="182.0" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">no</text>
+<text x="240.0" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">yes: stop</text>
+<text x="79" y="128" text-anchor="end" font-size="12" font-weight="500" fill="#475569" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">index</text>
+<text x="124.0" y="128" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">0</text>
+<text x="182.0" y="128" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">1</text>
+<text x="240.0" y="128" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">2</text>
+<text x="298.0" y="128" text-anchor="middle" font-size="12" font-weight="500" fill="#475569" font-family="'JetBrains Mono', Consolas, monospace">3</text>
+<text x="351" y="96" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">found at i = 2,</text>
+<text x="351" y="114" text-anchor="start" font-size="13" font-weight="500" fill="#1e1b3a" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">so position 3</text></svg>
